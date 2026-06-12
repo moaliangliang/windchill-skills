@@ -1,0 +1,120 @@
+-- ============================================================
+-- 根据物料编号查询相关文档
+-- 物料 (WTPart) 与文档的关联有三种类型：
+--   1. 描述链接 (WTPARTDESCRIBELINK)  - 物料描述文档
+--   2. 参考链接 (WTPARTREFERENCELINK)  - 物料参考文档
+--   3. CAD 图纸  (MPMWTPARTTOEPMDOCUMENTLINK) - CAD 关联
+--
+-- 使用说明:
+--   将 '80000001' 替换为实际的物料编号
+-- ============================================================
+
+
+-- 方案A（推荐）：一次性查所有关联文档
+-- ============================================================
+WITH PART AS (
+    -- 取物料最新版本
+    SELECT p.IDA2A2, pm.WTPARTNUMBER, pm.NAME AS PARTNAME,
+           p.VERSIONIDA2VERSIONINFO AS PARTVERSION, p.STATESTATE AS PARTSTATE
+    FROM WTPARTMASTER pm
+    JOIN WTPART p ON p.IDA3MASTERREFERENCE = pm.IDA2A2 AND p.LATESTITERATIONINFO = 1
+    WHERE pm.WTPARTNUMBER = '80000001'     -- ← 替换为实际物料编号
+      AND pm.MARKFORDELETEA2 = 0
+),
+-- 描述链接 → WTDocument
+DESCRIBE_DOCS AS (
+    SELECT '描述文档' AS 关联类型, l.IDA3B5 AS doc_oid
+    FROM PART, WTPARTDESCRIBELINK l
+    WHERE l.IDA3A5 = PART.IDA2A2 AND l.MARKFORDELETEA2 = 0
+),
+-- 参考链接 → WTDocument
+REFERENCE_DOCS AS (
+    SELECT '参考文档' AS 关联类型, l.IDA3B5 AS doc_oid
+    FROM PART, WTPARTREFERENCELINK l
+    WHERE l.IDA3A5 = PART.IDA2A2 AND l.MARKFORDELETEA2 = 0
+),
+-- CAD 图纸链接 → EPMDocument
+CAD_DOCS AS (
+    SELECT 'CAD图纸' AS 关联类型, l.IDA3B5 AS doc_oid
+    FROM PART, MPMWTPARTTOEPMDOCUMENTLINK l
+    WHERE l.IDA3A5 = PART.IDA2A2 AND l.MARKFORDELETEA2 = 0
+)
+SELECT
+    PART.WTPARTNUMBER  AS 物料编号,
+    PART.PARTNAME      AS 物料名称,
+    PART.PARTVERSION   AS 物料版本,
+    PART.PARTSTATE     AS 物料状态,
+    docs.关联类型,
+    dm.WTDOCUMENTNUMBER AS 文档编号,
+    dm.NAME             AS 文档名称,
+    d.VERSIONIDA2VERSIONINFO AS 文档版本,
+    d.STATESTATE        AS 文档状态,
+    d.CREATESTAMPA2     AS 创建时间
+FROM PART
+JOIN (
+    SELECT 关联类型, doc_oid FROM DESCRIBE_DOCS
+    UNION ALL
+    SELECT 关联类型, doc_oid FROM REFERENCE_DOCS
+) docs ON 1=1
+JOIN WTDOCUMENT d ON d.IDA2A2 = docs.doc_oid AND d.LATESTITERATIONINFO = 1 AND d.MARKFORDELETEA2 = 0
+JOIN WTDOCUMENTMASTER dm ON dm.IDA2A2 = d.IDA3MASTERREFERENCE
+
+UNION ALL
+
+SELECT
+    PART.WTPARTNUMBER   AS 物料编号,
+    PART.PARTNAME       AS 物料名称,
+    PART.PARTVERSION    AS 物料版本,
+    PART.PARTSTATE      AS 物料状态,
+    docs.关联类型,
+    em.DOCUMENTNUMBER   AS 文档编号,
+    em.NAME             AS 文档名称,
+    ed.VERSIONIDA2VERSIONINFO AS 文档版本,
+    ed.STATESTATE       AS 文档状态,
+    ed.CREATESTAMPA2    AS 创建时间
+FROM PART
+JOIN (
+    SELECT 关联类型, doc_oid FROM CAD_DOCS
+) docs ON 1=1
+JOIN EPMDOCUMENT ed ON ed.IDA2A2 = docs.doc_oid AND ed.LATESTITERATIONINFO = 1 AND ed.MARKFORDELETEA2 = 0
+JOIN EPMDOCUMENTMASTER em ON em.IDA2A2 = ed.IDA3MASTERREFERENCE
+
+ORDER BY 关联类型, 文档编号;
+
+
+-- 方案B：只看有多少个关联文档（统计版）
+-- ============================================================
+WITH PART AS (
+    SELECT p.IDA2A2
+    FROM WTPARTMASTER pm
+    JOIN WTPART p ON p.IDA3MASTERREFERENCE = pm.IDA2A2 AND p.LATESTITERATIONINFO = 1
+    WHERE pm.WTPARTNUMBER = '80000001'
+      AND pm.MARKFORDELETEA2 = 0
+)
+SELECT '描述文档' AS 关联类型, COUNT(*) AS 数量 FROM PART, WTPARTDESCRIBELINK l WHERE l.IDA3A5 = PART.IDA2A2 AND l.MARKFORDELETEA2 = 0
+UNION ALL
+SELECT '参考文档', COUNT(*) FROM PART, WTPARTREFERENCELINK l WHERE l.IDA3A5 = PART.IDA2A2 AND l.MARKFORDELETEA2 = 0
+UNION ALL
+SELECT 'CAD图纸', COUNT(*) FROM PART, MPMWTPARTTOEPMDOCUMENTLINK l WHERE l.IDA3A5 = PART.IDA2A2 AND l.MARKFORDELETEA2 = 0;
+
+
+-- 方案C：只查描述文档（最常见的需求）
+-- ============================================================
+SELECT
+    pm.WTPARTNUMBER            AS 物料编号,
+    pm.NAME                    AS 物料名称,
+    dm.WTDOCUMENTNUMBER        AS 文档编号,
+    dm.NAME                    AS 文档名称,
+    d.VERSIONIDA2VERSIONINFO   AS 文档版本,
+    d.STATESTATE               AS 文档状态
+FROM
+    WTPARTMASTER pm
+    JOIN WTPART p ON p.IDA3MASTERREFERENCE = pm.IDA2A2 AND p.LATESTITERATIONINFO = 1
+    JOIN WTPARTDESCRIBELINK l ON l.IDA3A5 = p.IDA2A2 AND l.MARKFORDELETEA2 = 0
+    JOIN WTDOCUMENT d ON d.IDA2A2 = l.IDA3B5 AND d.LATESTITERATIONINFO = 1 AND d.MARKFORDELETEA2 = 0
+    JOIN WTDOCUMENTMASTER dm ON dm.IDA2A2 = d.IDA3MASTERREFERENCE
+WHERE
+    pm.WTPARTNUMBER = '80000001'
+    AND pm.MARKFORDELETEA2 = 0
+ORDER BY
+    dm.WTDOCUMENTNUMBER;

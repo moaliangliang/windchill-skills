@@ -1,0 +1,107 @@
+// ================================================================
+// 包: wt.workflow
+// 类总数: 11
+// 来源: /ptc/Windchill_11.0/Windchill/codebase/wt/workflow
+// ================================================================
+
+Compiled from "SortedEnumByPrincipal.java"
+public class wt.workflow.SortedEnumByPrincipal implements java.util.Enumeration,java.io.Serializable {
+  public static final int ASCENDING;
+  public static final int DESCENDING;
+  public wt.workflow.SortedEnumByPrincipal(java.util.Enumeration, wt.util.CollationKeyFactory);
+  public wt.workflow.SortedEnumByPrincipal(java.util.Enumeration, wt.util.CollationKeyFactory, int);
+  public boolean hasMoreElements();
+  public java.lang.Object nextElement();
+  public wt.workflow.SortedEnumByPrincipal(java.util.Enumeration, boolean, int);
+  public int size();
+  public static java.lang.String getLastNameFirstName(wt.org.WTUser);
+}
+
+Compiled from "TableField.java"
+public interface wt.workflow.TableField {
+  public abstract java.lang.String getColumnName();
+  public abstract java.lang.String getValue();
+  public abstract void setContextObject(wt.fc.WTObject);
+}
+
+Compiled from "TableLoaderAction.java"
+public abstract class wt.workflow.TableLoaderAction extends wt.clients.beans.table.WTTableAction implements java.io.Serializable {
+  public void loadTableItems(java.util.Enumeration, wt.clients.beans.table.WTTableModel, java.lang.String, java.util.Vector, java.util.Locale);
+  public void loadTableItems(java.util.Enumeration, wt.clients.beans.table.WTTableModel, java.lang.String, java.util.Locale);
+  public void loadTableItems(java.util.Enumeration, wt.clients.beans.table.WTTableModel, java.lang.String);
+  public void setupTableItem(wt.fc.WTObject, wt.clients.beans.table.WTTableModel, java.util.Vector, wt.workflow.engine.WfProcess, wt.workflow.engine.WfActivity, wt.fc.WTObject);
+  public wt.workflow.TableLoaderAction(java.lang.String);
+}
+
+Compiled from "TableProcessor.java"
+public interface wt.workflow.TableProcessor extends java.io.Serializable {
+  public abstract wt.clients.beans.table.WTTableModel getModel(java.util.Locale) throws wt.util.WTException;
+}
+
+Compiled from "TableTemplateProcessor.java"
+public abstract class wt.workflow.TableTemplateProcessor extends wt.workflow.WorkflowProcessor implements wt.workflow.TableProcessor {
+  public static final java.lang.String SORTBY_SELECTOR;
+  public static final java.lang.String GROUPBY_SELECTOR;
+  public static final java.lang.String MODEL;
+  public static final java.lang.String LOCALE;
+  public static final java.lang.String COLUMN_DEFINITION;
+  public wt.workflow.TableTemplateProcessor();
+  public void tableItems(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public java.lang.String formatSeparatorRow(java.lang.String);
+  public void groupBySelector(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void sortBySelector(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void setSortKey(java.lang.String);
+  public java.lang.String getSortKey();
+  public void setGroupKey(java.lang.String);
+  public java.lang.String getGroupKey();
+  public void setDataSetKey(java.lang.String);
+  public java.lang.String getDataSetKey();
+  public void setSortableAttributes(java.util.Vector);
+  public java.util.Vector getSortableAttributes();
+  public void setNumberOfColumns(int);
+  public int getNumberOfColumns();
+}
+
+Compiled from "WfException.java"
+public class wt.workflow.WfException extends wt.util.WTException implements java.io.Serializable {
+  public boolean isRegistered();
+  public void setRegistered(boolean);
+  public wt.workflow.WfException();
+  public wt.workflow.WfException(java.lang.String);
+  public wt.workflow.WfException(java.lang.Exception);
+  public wt.workflow.WfException(java.lang.String, java.lang.String, java.lang.Object[]);
+  public wt.workflow.WfException(java.lang.Exception, java.lang.String);
+  public wt.workflow.WfException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "WorkflowNotificationTemplateProcessor.java"
+public abstract class wt.workflow.WorkflowNotificationTemplateProcessor extends wt.notify.templateProcessor.BasicNotificationTemplateProcessor {
+  public wt.workflow.WorkflowNotificationTemplateProcessor();
+  public abstract wt.workflow.engine.WfActivity getActivity();
+  public abstract void setActivity(wt.workflow.engine.WfActivity);
+  public wt.workflow.engine.WfProcess getProcess();
+  public void getInitSubject(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getActivityName(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getProcessName(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getPrimaryBusinessObjectName(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getProcessVariable(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getActivityVariable(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void addText(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void endSubject(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public final void processValues(java.util.Locale, java.io.OutputStream, java.lang.String);
+  public java.lang.String translateToHtml(java.lang.String);
+}
+
+Compiled from "WorkflowProcessor.java"
+public abstract class wt.workflow.WorkflowProcessor extends wt.templateutil.processor.GenerateFormProcessor {
+  public wt.workflow.WorkflowProcessor();
+  public java.lang.String columnLabel(java.lang.String) throws wt.util.WTException;
+  public java.lang.String tableCell(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String tableOddCell(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String tableCell(java.lang.Object, int) throws wt.util.WTException;
+  public java.lang.String tableCellBold(java.lang.Object, int) throws wt.util.WTException;
+  public java.lang.String createActionButton(java.lang.String, java.lang.String) throws wt.util.WTException;
+  public java.lang.String createObjectLink(wt.fc.WTObject) throws wt.util.WTException;
+  public void getStyleSheetProps(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+}
+

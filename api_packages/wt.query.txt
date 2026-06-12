@@ -1,0 +1,2375 @@
+// ================================================================
+// 包: wt.query
+// 类总数: 121
+// 来源: /ptc/Windchill_11.0/Windchill/codebase/wt/query
+// ================================================================
+
+Compiled from "AbstractClassTableExpression.java"
+public abstract class wt.query.AbstractClassTableExpression extends wt.query.AbstractTableExpression implements wt.query.PageableTableExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Class getTableClass();
+  public boolean isAccessControlRequired();
+  public void setAccessControlRequired(boolean);
+  public boolean isOuterJoin();
+  public void setOuterJoin(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isDescendantsIncluded();
+  public void setDescendantsIncluded(boolean);
+  public java.util.List getExcludedDescendants();
+  public void setExcludedDescendants(java.util.List) throws wt.util.WTPropertyVetoException;
+  public void setExcludedDescendants(java.util.List<java.lang.Class>, boolean) throws wt.util.WTException;
+  public boolean isEmptyTableOptimzationEnabled();
+  public void setEmptyTableOptimzationEnabled(boolean) throws wt.util.WTPropertyVetoException;
+  public java.util.Vector getColumns();
+  public void setColumns(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public java.util.List getOrderAttributeList();
+  public void setOrderAttributeList(java.util.List) throws wt.util.WTPropertyVetoException;
+  public wt.query.AbstractClassTableExpression();
+  public wt.query.AbstractClassTableExpression(java.lang.Class);
+  public boolean isAccessControlled() throws wt.util.WTException;
+  public abstract boolean isAutoNavigate() throws wt.util.WTException;
+  public abstract wt.pds.ItemBuilder getColumnAccessItemBuilder(java.lang.Class, int) throws wt.pom.PersistenceException;
+  public abstract void appendClassAttribute(wt.query.ClassAttribute);
+  public void setIncludedInterfaces(java.util.List);
+  public java.lang.Class[] getValidClasses() throws wt.util.WTException;
+  public int[] getAutoNaviTableOrder(java.lang.Class) throws wt.util.WTException, wt.pom.PersistenceException, wt.introspection.WTIntrospectionException;
+  public abstract java.lang.String getJoinCondition(java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public abstract void setAppendedJoinConditions(wt.query.WhereClause, wt.query.WhereExpression);
+  public abstract java.lang.Object getAppendedJoinConditionsBindParamter(java.lang.String, java.util.Vector, int, boolean) throws wt.query.QueryException;
+  public void columnsReset();
+  public abstract int getReferencedViewClassCount();
+  public abstract java.lang.Object setAppendedJoinConditions(wt.query.WhereClause, wt.query.WhereExpression, java.lang.String, java.util.Vector, int, boolean, boolean) throws wt.query.QueryException;
+  public abstract boolean isUseViewTableAlias();
+  public void appendSnapshotSelectId(wt.query.QuerySpec, int) throws wt.util.WTException;
+  public void appendSnapshotSelectName(wt.query.QuerySpec, int) throws wt.util.WTException;
+  public abstract wt.query.PageableTableExpression pagingClone() throws wt.util.WTException;
+  public wt.query.PageableTableExpression pagingClone(wt.query.AbstractClassTableExpression) throws wt.util.WTException;
+  public java.lang.Object clone();
+  public static java.util.Vector filterEmptyTables(java.util.Vector) throws wt.util.WTException;
+  public static java.util.Set<java.lang.Class> buildDescendentSet(java.util.Collection<java.lang.Class>) throws wt.util.WTException;
+  public static void filterExcluded(java.util.ArrayList<wt.introspection.ClassInfo>, java.util.Collection<java.lang.Class>) throws wt.util.WTException;
+  public static boolean getClassAccessControlRequired(java.util.Vector);
+  public java.lang.String toString();
+}
+
+Compiled from "AbstractSubSelectTableExpression.java"
+public abstract class wt.query.AbstractSubSelectTableExpression extends wt.query.AbstractTableExpression implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.pds.StatementSpec getSubSelect();
+  public java.lang.Class getTableClass();
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public wt.query.AbstractSubSelectTableExpression();
+  public wt.query.AbstractSubSelectTableExpression(wt.pds.StatementSpec);
+  public java.lang.Class[] getValidClasses() throws wt.util.WTException;
+  public java.lang.Object clone();
+  public java.lang.String getExpression(wt.pds.AttributeMapInfo, wt.pds.AccessControllerProcessor, java.lang.String, int, boolean, boolean, boolean) throws wt.util.WTException;
+  public void setUseBind(boolean);
+  public java.lang.String toString();
+}
+
+Compiled from "AbstractTableExpression.java"
+public abstract class wt.query.AbstractTableExpression implements wt.query.TableExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.AbstractTableExpression();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public boolean isUseBind();
+  public void setUseBind(boolean);
+  public boolean isDefaultSetting();
+  public java.util.Vector getTables() throws wt.query.QueryException;
+  public boolean isAccessControlled() throws wt.util.WTException;
+  public boolean isAutoNavigate() throws wt.util.WTException;
+  public java.lang.String getJoinCondition(java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public wt.pds.ItemBuilder getColumnAccessItemBuilder(java.lang.Class, int) throws wt.pom.PersistenceException;
+  public void appendClassAttribute(wt.query.ClassAttribute);
+  public java.lang.Class[] getValidClasses() throws wt.util.WTException;
+  public void columnsReset();
+  public boolean isUseViewTableAlias();
+  public abstract java.lang.String getExpression(wt.pds.AttributeMapInfo, wt.pds.AccessControllerProcessor, java.lang.String, int, boolean, boolean, boolean) throws wt.util.WTException;
+  public java.lang.Object clone();
+  public java.lang.Class getTableClass();
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public boolean isAccessControlRequired();
+  public void setAccessControlRequired(boolean);
+  public boolean isDescendantsIncluded();
+  public void setDescendantsIncluded(boolean);
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+}
+
+Compiled from "AnalyticFunction.java"
+public class wt.query.AnalyticFunction extends wt.query.SQLFunction implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.util.List getPartitionBy();
+  public void setPartitionBy(java.util.List);
+  public java.util.List getOrderBy();
+  public void setOrderBy(java.util.List);
+  public static wt.query.AnalyticFunction newAnalyticFunction(java.lang.String, wt.query.ColumnExpression[], wt.query.ColumnExpression[], wt.query.OrderBy[]) throws wt.query.QueryException;
+  public static wt.query.AnalyticFunction newAnalyticFunction(java.lang.String, wt.query.ColumnExpression[], wt.query.ColumnExpression, wt.query.OrderBy) throws wt.query.QueryException;
+  public static wt.query.AnalyticFunction newAnalyticFunction(java.lang.String, wt.query.ColumnExpression[], wt.query.ColumnExpression[]) throws wt.query.QueryException;
+  public static wt.query.AnalyticFunction newAnalyticFunction(java.lang.String, wt.query.ColumnExpression, wt.query.OrderBy) throws wt.query.QueryException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+  public java.util.List getClassAttributes();
+  public wt.query.AnalyticFunction(java.lang.String);
+  public static wt.query.AnalyticFunction newAnalyticFunction(java.lang.String, wt.query.ColumnExpression[], wt.query.OrderBy[]) throws wt.query.QueryException;
+  public wt.query.AnalyticFunction();
+  public int getFromCount();
+  public boolean isAdvancedQuery();
+}
+
+Compiled from "ArrayExpression.java"
+public class wt.query.ArrayExpression implements wt.query.RelationalExpression,wt.pds.ArrayChunkProcessor,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Object[] getValue();
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public boolean isBindOptimizationEnabled();
+  public void setBindOptimizationEnabled(boolean) throws wt.util.WTPropertyVetoException;
+  public int getBindOptimizationThreshold();
+  public void setBindOptimizationThreshold(int) throws wt.util.WTPropertyVetoException;
+  public wt.query.ArrayExpression();
+  public wt.query.ArrayExpression(long[]);
+  public wt.query.ArrayExpression(java.lang.String[]);
+  public wt.query.ArrayExpression(long[], int);
+  public wt.query.ArrayExpression(java.lang.String[], int);
+  public wt.query.ArrayExpression(java.lang.Object[]);
+  public wt.query.ArrayExpression(java.lang.Object[], int);
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+  public int getSize();
+  public int getChunkCount();
+  public int getChunkSize();
+  public void setChunkSize(int) throws wt.util.WTPropertyVetoException;
+  public java.util.List getChunkBindParameters(int) throws wt.util.WTException;
+  public static int getChunkCount(int, int);
+  public java.lang.String toString();
+  public wt.query.ArrayExpression(java.lang.Object[], java.lang.String) throws wt.util.WTException;
+  public wt.query.ArrayExpression(java.lang.Object[], int, java.lang.String) throws wt.util.WTException;
+  public static int getFixedLength(int);
+  public static wt.query.ArrayExpression newArrayExpression(java.lang.String, java.lang.String, boolean);
+  public static wt.query.ArrayExpression newArrayExpression(java.lang.String, java.lang.String, java.lang.String);
+}
+
+Compiled from "ArrayTableExpression.java"
+public class wt.query.ArrayTableExpression extends wt.query.AbstractTableExpression implements wt.query.RelationalExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Class getType();
+  public void setType(java.lang.Class) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getSelectList();
+  public void setSelectList(java.lang.String);
+  public java.lang.Object getValues();
+  public void setValues(java.lang.Object) throws wt.util.WTPropertyVetoException;
+  public boolean isDescendantsIncluded();
+  public void setDescendantsIncluded(boolean);
+  public wt.query.ArrayTableExpression();
+  public wt.query.ArrayTableExpression(java.lang.Class, java.lang.String, java.lang.Object) throws wt.util.WTPropertyVetoException;
+  public java.lang.Object clone();
+  public java.lang.String getExpression(wt.pds.AttributeMapInfo, wt.pds.AccessControllerProcessor, java.lang.String, int, boolean, boolean, boolean) throws wt.util.WTException;
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+}
+
+Compiled from "AttributeRange.java"
+public class wt.query.AttributeRange implements wt.query.specification.BinaryValue,java.io.Serializable {
+  public java.lang.Object getStart();
+  public void setStart(java.lang.Object) throws wt.util.WTPropertyVetoException;
+  public java.lang.Object getEnd();
+  public void setEnd(java.lang.Object) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getJavaType();
+  public void setJavaType(java.lang.String);
+  public wt.query.AttributeRange(long, long);
+  public wt.query.AttributeRange(java.lang.Long, java.lang.Long);
+  public wt.query.AttributeRange(int, int);
+  public wt.query.AttributeRange(java.lang.Integer, java.lang.Integer);
+  public wt.query.AttributeRange(float, float);
+  public wt.query.AttributeRange(java.lang.Float, java.lang.Float);
+  public wt.query.AttributeRange(java.sql.Timestamp, java.sql.Timestamp);
+  public wt.query.AttributeRange(java.lang.String, java.lang.String) throws java.text.ParseException;
+  public void initialize(java.lang.Object, java.lang.Object, java.lang.String);
+  public wt.query.AttributeRange();
+}
+
+Compiled from "AttributeRangeSearch.java"
+public abstract class wt.query.AttributeRangeSearch extends wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public wt.query.AttributeRangeSearch(java.lang.String, java.lang.String);
+  public wt.query.AttributeRangeSearch(java.lang.String);
+  public void setValue(java.lang.String, java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+  public java.lang.String toString(java.lang.String, java.lang.String);
+  public java.lang.String toString();
+}
+
+Compiled from "AttributeSearchSpecification.java"
+public abstract class wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public boolean isFalseSearch();
+  public void setFalseSearch(boolean) throws wt.util.WTPropertyVetoException;
+  public java.lang.Object getValue();
+  public java.lang.String getAttributeName();
+  public java.lang.String getSearchExpression();
+  public wt.query.AttributeSearchSpecification(java.lang.String, java.lang.String);
+  public void setValue(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getSearchType();
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+  public java.lang.String toString();
+  public java.lang.String getQueryName(java.lang.Class) throws wt.introspection.WTIntrospectionException;
+  public wt.util.CaseKind getStringCase(java.lang.Class) throws wt.introspection.WTIntrospectionException;
+  public void appendToClassSearchSpec(wt.query.specification.DefaultClassSearchSpec, java.lang.Class) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public static wt.query.specification.SearchExpression getSearchExpression(wt.query.SearchCondition, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public static java.lang.String convertWildcardValue(java.lang.String);
+  public java.lang.String processWildCards(java.lang.String);
+  public static boolean areThereWildCards(java.lang.String);
+  public static boolean areThereDBWildCards(java.lang.String);
+}
+
+Compiled from "BasicPageableQuerySpec.java"
+public class wt.query.BasicPageableQuerySpec extends wt.query.PageableQuerySpec implements wt.query.PageableSessionQuerySpec,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.BasicPageableQuerySpec();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.pds.StatementSpec getSnapshotSpec() throws wt.util.WTException;
+  public int getGroupFromIndex();
+  public void setGroupFromIndex(int) throws wt.util.WTPropertyVetoException;
+  public int getPageThreshold();
+  public void setPageThreshold(int) throws wt.util.WTPropertyVetoException;
+  public int getPagingSnapshotQueryLimit();
+  public void setPagingSnapshotQueryLimit(int) throws wt.util.WTPropertyVetoException;
+  public boolean isLimitModeEnabled();
+  public void setLimitModeEnabled(boolean);
+  public java.lang.Object getFetchInfo();
+  public void setFetchInfo(java.lang.Object);
+  public boolean isBackgroundThreadEnabled();
+  public void setBackgroundThreadEnabled(boolean);
+  public boolean isPagingRuleHintEnabled();
+  public void setPagingRuleHintEnabled(boolean);
+  public wt.query.PagingSessionSpec getPagingSessionSpec(long, int, java.util.List, int) throws wt.util.WTException;
+  public wt.query.PagingSessionSpec getPagingSessionSpec(long, int) throws wt.util.WTException;
+  public wt.pds.StatementSpec getPrimaryStatement();
+  public void setPrimaryStatement(wt.pds.StatementSpec) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+}
+
+Compiled from "BooleanSearch.java"
+public class wt.query.BooleanSearch extends wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public static final java.lang.String TRUE_VALUE;
+  public static final java.lang.String FALSE_VALUE;
+  public wt.query.BooleanSearch(java.lang.String, java.lang.String);
+  public wt.query.BooleanSearch(java.lang.String);
+  public void setValue(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+}
+
+Compiled from "ClassAttribute.java"
+public class wt.query.ClassAttribute implements wt.query.ColumnExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getAttributeName();
+  public void setAttributeName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.introspection.ColumnDescriptor getColumnDescriptor() throws wt.pom.PersistenceException;
+  public java.lang.String getViewTableAlias();
+  public void setViewTableAlias(java.lang.String);
+  public java.lang.Class getViewTableClass();
+  public void setViewTableClass(java.lang.Class);
+  public boolean isUseViewTableAlias();
+  public void setUseViewTableAlias(boolean);
+  public boolean isCorrelated();
+  public void setCorrelated(boolean);
+  public wt.query.TableExpression getCorrelatedTable();
+  public void setCorrelatedTable(wt.query.TableExpression);
+  public java.lang.Class getTargetClass();
+  public void setTargetClass(java.lang.Class) throws wt.util.WTPropertyVetoException;
+  public wt.query.ClassAttribute(java.lang.Class, java.lang.String) throws wt.query.QueryException;
+  public wt.query.ClassAttribute(java.lang.Class, java.lang.String, java.lang.String) throws wt.query.QueryException;
+  public wt.query.ClassAttribute();
+  public java.lang.String getFromAlias();
+  public java.lang.String getColumnAlias();
+  public void setColumnAlias(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Class getJavaType() throws wt.util.WTException;
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public java.lang.Class getActualTargetClass(java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public java.lang.String getTableAliasInView(java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public java.lang.String getActualTableAlias(java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public java.lang.String getClassnameConstant(java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public java.lang.String toString();
+}
+
+Compiled from "ClassTableExpression.java"
+public class wt.query.ClassTableExpression extends wt.query.AbstractClassTableExpression implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.query.ClassTableExpression();
+  public wt.query.ClassTableExpression(java.lang.Class);
+  public java.util.Vector getTables() throws wt.query.QueryException;
+  public java.lang.String getExpression(wt.pds.AttributeMapInfo, wt.pds.AccessControllerProcessor, java.lang.String, int, boolean, boolean, boolean) throws wt.util.WTException;
+  public boolean isAutoNavigate() throws wt.util.WTException;
+  public wt.pds.ItemBuilder getColumnAccessItemBuilder(java.lang.Class, int) throws wt.pom.PersistenceException;
+  public void appendClassAttribute(wt.query.ClassAttribute);
+  public java.lang.String getJoinCondition(java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public void setAppendedJoinConditions(wt.query.WhereClause, wt.query.WhereExpression);
+  public java.lang.Object getAppendedJoinConditionsBindParamter(java.lang.String, java.util.Vector, int, boolean) throws wt.query.QueryException;
+  public int getReferencedViewClassCount();
+  public java.lang.Object setAppendedJoinConditions(wt.query.WhereClause, wt.query.WhereExpression, java.lang.String, java.util.Vector, int, boolean, boolean) throws wt.query.QueryException;
+  public boolean isUseViewTableAlias();
+  public wt.query.PageableTableExpression pagingClone() throws wt.util.WTException;
+  public java.lang.String getViewTableAlias();
+}
+
+Compiled from "ClassViewExpression.java"
+public class wt.query.ClassViewExpression extends wt.query.AbstractClassTableExpression implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.query.WhereExpression getWhere();
+  public void setWhere(wt.query.WhereExpression) throws wt.util.WTPropertyVetoException;
+  public wt.query.ClassViewExpression();
+  public wt.query.ClassViewExpression(java.lang.Class);
+  public java.util.Vector getTables() throws wt.query.QueryException;
+  public java.lang.String getExpression(wt.pds.AttributeMapInfo, wt.pds.AccessControllerProcessor, java.lang.String, int, boolean, boolean, boolean) throws wt.util.WTException;
+  public boolean isAutoNavigate() throws wt.util.WTException;
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public wt.pds.ItemBuilder getColumnAccessItemBuilder(java.lang.Class, int) throws wt.pom.PersistenceException;
+  public void appendClassAttribute(wt.query.ClassAttribute);
+  public java.lang.String getJoinCondition(java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public void setAppendedJoinConditions(wt.query.WhereClause, wt.query.WhereExpression);
+  public java.lang.Object getAppendedJoinConditionsBindParamter(java.lang.String, java.util.Vector, int, boolean) throws wt.query.QueryException;
+  public int getReferencedViewClassCount();
+  public java.lang.Object setAppendedJoinConditions(wt.query.WhereClause, wt.query.WhereExpression, java.lang.String, java.util.Vector, int, boolean, boolean) throws wt.query.QueryException;
+  public boolean isUseViewTableAlias();
+  public wt.query.PageableTableExpression pagingClone() throws wt.util.WTException;
+  public void checkAutoNavigateAttributes() throws wt.util.WTException;
+}
+
+Compiled from "CloneableStatementSpec.java"
+public interface wt.query.CloneableStatementSpec extends wt.pds.StatementSpec,java.lang.Cloneable {
+  public abstract wt.query.CloneableStatementSpec clone();
+}
+
+Compiled from "ColumnExpression.java"
+public interface wt.query.ColumnExpression extends wt.query.OrderByExpression,wt.query.RelationalExpression {
+  public static final java.lang.String COLUMN_ALIAS;
+  public static final java.lang.String JAVA_TYPE;
+  public static final java.lang.String ADVANCED_QUERY;
+  public static final java.lang.String ADVANCED_QUERY_ENABLED;
+  public abstract java.lang.String getColumnAlias();
+  public abstract void setColumnAlias(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public abstract java.lang.Class getJavaType() throws wt.util.WTException;
+  public abstract boolean isAdvancedQuery() throws wt.util.WTException;
+  public abstract boolean isAdvancedQueryEnabled();
+  public abstract void setAdvancedQueryEnabled(boolean);
+}
+
+Compiled from "ColumnListExpression.java"
+public class wt.query.ColumnListExpression implements wt.query.RelationalExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.util.List getColumns();
+  public void setColumns(java.util.List) throws wt.util.WTPropertyVetoException;
+  public wt.query.ColumnListExpression();
+  public void addColumn(wt.query.ColumnExpression);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+}
+
+Compiled from "ColumnSubSelectExpression.java"
+public class wt.query.ColumnSubSelectExpression extends wt.query.SubSelectExpression implements wt.query.ColumnExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.query.ColumnSubSelectExpression();
+  public wt.query.ColumnSubSelectExpression(wt.pds.StatementSpec) throws wt.util.WTException;
+  public java.lang.String getColumnAlias();
+  public void setColumnAlias(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Class getJavaType() throws wt.util.WTException;
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+}
+
+Compiled from "CompositeQuerySpec.java"
+public class wt.query.CompositeQuerySpec implements wt.query.CloneableStatementSpec,wt.query.CompoundComponentStatementSpec,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.CompositeQuerySpec();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public boolean isConvertedFromCompound();
+  public void setConvertedFromCompound(boolean);
+  public wt.pds.ResultCursor getResultCursor();
+  public void setResultCursor(wt.pds.ResultCursor) throws wt.util.WTPropertyVetoException;
+  public wt.pds.StatementBuilder getStatementBuilder();
+  public java.util.Vector getComponents();
+  public void setComponents(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public wt.pds.ResultBuilder getResultBuilder();
+  public void addComponent(wt.pds.StatementSpec);
+  public wt.query.CloneableStatementSpec clone();
+  public java.lang.Class getPrimaryClass();
+  public boolean isSingleResultCompatible();
+  public int getQueryLimit();
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAggregateSelect();
+  public java.util.List getCorrelatedClassAttributes();
+  public boolean isUseBind();
+  public void setUseBind(boolean) throws wt.util.WTPropertyVetoException;
+  public int getFetchSize();
+  public void setFetchSize(int) throws wt.util.WTPropertyVetoException;
+  public void setLocale(java.util.Locale) throws wt.util.WTException;
+  public void setBindParameterAt(java.lang.Object, int);
+  public int getBindParameterCount();
+  public void setConcurrentEnabled(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isConcurrentEnabled();
+  public int assignCompoundUnionAllPrefix(wt.pds.CompoundResultBuilder, int);
+  public void assignCompoundNonUnionAllResultBuilder(wt.pds.HomogeneousCompoundResultBuilder);
+  public void bindPagingSessionId(long);
+  public boolean isDistinct();
+  public wt.query.QuerySpec getFirstQuerySpecComponent();
+  public java.util.Vector getCompoundPagingFetchComponent();
+  public java.lang.Object clone() throws java.lang.CloneNotSupportedException;
+}
+
+Compiled from "CompositeWhereExpression.java"
+public class wt.query.CompositeWhereExpression implements wt.query.WhereExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.util.Vector getExpressions();
+  public wt.query.LogicalOperator getOperator();
+  public void setOperator(wt.query.LogicalOperator);
+  public wt.query.CompositeWhereExpression();
+  public wt.query.CompositeWhereExpression(wt.query.LogicalOperator);
+  public void append(wt.query.WhereExpression, int[]);
+  public void append(wt.query.WhereExpression);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public int getFromCount();
+  public int[] getFromIndicies();
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public java.util.List getCorrelatedClassAttributes();
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setAliases(java.lang.String[], int) throws wt.query.QueryException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector) throws wt.query.QueryException;
+  public int setFromIndicies(int[], int);
+  public java.util.List getClassAttributes();
+  public wt.query.WhereExpression getJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public boolean isAllJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public java.util.Set getJoinIndex();
+  public wt.query.WhereExpression getJoinConditions(wt.query.JoinIndex);
+  public boolean isAllOuterNonJoinConditions();
+  public java.lang.Object getBindParameterFrom(java.util.Vector);
+  public int setBindParameterIndicies(int);
+  public wt.query.WhereExpression getJoinConditions(java.util.Set);
+  public boolean isAllJoinConditions(java.util.Set);
+  public boolean isAllJoinConditions(wt.query.JoinIndex);
+  public wt.query.WhereExpression getJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public boolean isAllJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public wt.query.WhereExpression getJoinConditions(java.lang.String, int, boolean) throws wt.query.QueryException;
+  public void handleCorrelatedAttributes(java.util.Vector, java.util.Vector);
+  public java.lang.Object clone();
+  public java.lang.String toString();
+  public static void setAliases(wt.query.WhereExpression, java.util.Vector) throws wt.util.WTException;
+  public void setAliases(java.util.Vector) throws wt.util.WTException;
+  public wt.query.WhereExpression getComponentAt(int);
+  public void removeComponentAt(int);
+  public int getComponentCount();
+  public void clear();
+}
+
+Compiled from "CompoundComponentStatementSpec.java"
+public interface wt.query.CompoundComponentStatementSpec {
+  public abstract int assignCompoundUnionAllPrefix(wt.pds.CompoundResultBuilder, int);
+  public abstract void assignCompoundNonUnionAllResultBuilder(wt.pds.HomogeneousCompoundResultBuilder);
+  public abstract void bindPagingSessionId(long);
+  public abstract boolean isDistinct();
+  public abstract wt.query.QuerySpec getFirstQuerySpecComponent();
+  public abstract java.util.Vector getCompoundPagingFetchComponent();
+}
+
+Compiled from "CompoundQuerySpec.java"
+public class wt.query.CompoundQuerySpec implements wt.query.CloneableStatementSpec,wt.query.CompoundComponentStatementSpec,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.CompoundQuerySpec();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public boolean isUseComponentOrderBy();
+  public void setUseComponentOrderBy(boolean);
+  public wt.pds.ResultCursor getResultCursor();
+  public void setResultCursor(wt.pds.ResultCursor) throws wt.util.WTPropertyVetoException;
+  public wt.query.SetOperator getSetOperator();
+  public void setSetOperator(wt.query.SetOperator) throws wt.util.WTPropertyVetoException;
+  public wt.pds.StatementBuilder getStatementBuilder();
+  public wt.pds.ResultBuilder getResultBuilder();
+  public java.util.Vector getComponents();
+  public void setComponents(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public void addComponent(wt.pds.StatementSpec);
+  public void appendOrderBy(wt.query.OrderBy) throws wt.query.QueryException;
+  public boolean isQueryChunkSupported();
+  public java.util.ArrayList getChunkableComponents() throws wt.util.WTException;
+  public wt.query.CloneableStatementSpec clone();
+  public java.lang.Class getPrimaryClass();
+  public boolean isSingleResultCompatible();
+  public int getQueryLimit();
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAggregateSelect();
+  public java.util.List getCorrelatedClassAttributes();
+  public boolean isUseBind();
+  public void setUseBind(boolean) throws wt.util.WTPropertyVetoException;
+  public int getFetchSize();
+  public void setFetchSize(int) throws wt.util.WTPropertyVetoException;
+  public void setLocale(java.util.Locale) throws wt.util.WTException;
+  public void setBindParameterAt(java.lang.Object, int);
+  public int getBindParameterCount();
+  public boolean isIncludeNestedParantheses();
+  public void setIncludeNestedParantheses(boolean);
+  public void setConcurrentEnabled(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isConcurrentEnabled();
+  public java.lang.String toString();
+  public java.util.List getAllComponentQuerySpecs();
+  public java.util.List getAllComponentQuerySpecs(wt.pds.StatementSpec, java.util.List);
+  public boolean hasTheSameClassTables() throws wt.util.WTException;
+  public int assignCompoundUnionAllPrefix(wt.pds.CompoundResultBuilder, int);
+  public void assignCompoundNonUnionAllResultBuilder(wt.pds.HomogeneousCompoundResultBuilder);
+  public void bindPagingSessionId(long);
+  public boolean isDistinct();
+  public wt.query.QuerySpec getFirstQuerySpecComponent();
+  public java.util.Vector getCompoundPagingFetchComponent();
+  public java.lang.Object clone() throws java.lang.CloneNotSupportedException;
+}
+
+Compiled from "ConditionsClause.java"
+public class wt.query.ConditionsClause implements wt.query.SQLClause,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.ConditionsClause();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.query.JoinIndex getJoinIndex();
+  public void setJoinIndex(wt.query.JoinIndex);
+  public java.lang.Object append(wt.query.WhereExpression, int[], wt.query.FromClause) throws wt.query.QueryException;
+  public void setClassViewColumn(int, wt.query.FromClause) throws wt.query.QueryException;
+  public java.lang.String getClause(wt.query.FromClause, boolean, java.util.Vector, java.util.Vector) throws wt.query.QueryException;
+  public java.lang.Object append(wt.query.WhereExpression, wt.query.TableExpression[], java.lang.String[], int[]) throws wt.query.QueryException;
+  public wt.query.WhereExpression getWhereExpression(int);
+  public void appendAnd();
+  public void appendOr();
+  public void appendNot();
+  public void appendCloseParen();
+  public void appendOpenParen();
+  public void appendSpace();
+  public int getWhereIndex(int);
+  public int getCount();
+  public void append(wt.query.WhereExpression, int);
+  public java.lang.StringBuffer getStructureBuffer();
+  public void setStructureBuffer(java.lang.StringBuffer);
+  public java.lang.String getLogicalString(int, int);
+  public void deleteLogicalString(int, int);
+  public void resetWhereIndex(int, int);
+  public void deleteItemAt(int);
+  public java.util.List getWhereExpressionFromIndicies();
+  public java.util.List getWhereExpressions();
+  public java.util.List getAllSearchConditions();
+  public static java.util.List getAllSearchConditions(java.util.List, boolean);
+  public static java.util.List getAllSearchConditions(wt.query.WhereExpression, boolean, java.util.List);
+  public java.lang.Object clone();
+  public java.lang.String toString();
+}
+
+Compiled from "ConstantExpression.java"
+public class wt.query.ConstantExpression implements wt.query.ColumnExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Object getValue();
+  public boolean isUseEscape();
+  public void setUseEscape(boolean);
+  public boolean isUseBind();
+  public void setUseBind(boolean);
+  public wt.query.ConstantExpression();
+  public wt.query.ConstantExpression(java.lang.Object);
+  public wt.query.ConstantExpression(java.lang.String);
+  public static wt.query.ColumnExpression newExpression(java.lang.Object, java.lang.String);
+  public static wt.query.ColumnExpression newExpression(java.lang.Object);
+  public java.lang.String getColumnAlias();
+  public void setColumnAlias(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Class getJavaType() throws wt.util.WTException;
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public static boolean isUnescaped(java.lang.String, char);
+  public static int unescapedFirstIndex(java.lang.String, char);
+  public static boolean isEscapeNeeded(java.lang.String);
+  public static boolean isStringBased(java.lang.String) throws wt.util.WTException;
+  public static boolean isStringBased(java.lang.Class);
+  public boolean isEscapeNeeded();
+  public boolean isUnescapedMatcher();
+  public java.lang.String toString();
+  public static boolean isStringBased(java.lang.Object);
+  public wt.query.ConstantExpression(java.lang.Object, boolean);
+}
+
+Compiled from "DatabaseSearch.java"
+public class wt.query.DatabaseSearch implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static wt.fc.PagingQueryResult databaseSearch(java.util.Vector, java.util.Hashtable, java.util.Vector, java.util.Vector, int, int, java.lang.String, java.util.HashMap, java.util.Locale) throws wt.util.WTException;
+  public static wt.fc.PagingQueryResult limitedDatabaseSearch(java.util.Vector, java.util.Hashtable, java.util.Vector, java.util.Vector, int, int, java.lang.String, java.util.HashMap, java.util.Locale) throws wt.util.WTException;
+}
+
+Compiled from "DateExpression.java"
+public class wt.query.DateExpression extends wt.query.ConstantExpression implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String DATE_JAVA_FORMAT;
+  public static final java.lang.String TIME_JAVA_FORMAT;
+  public static final java.lang.String TIMESTAMP_JAVA_FORMAT;
+  public static final java.lang.String DATE_JAVA_PARSE;
+  public static final java.lang.String TIME_JAVA_PARSE;
+  public static final java.lang.String TIMESTAMP_JAVA_PARSE;
+  public static final java.lang.String UTIL_DATE_JAVA_PARSE;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public wt.query.DateExpression();
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public wt.query.DateExpression(java.util.Date);
+  public static wt.query.ColumnExpression newExpression(java.lang.Object, java.lang.String);
+}
+
+Compiled from "DateHelper.java"
+public class wt.query.DateHelper implements java.io.Serializable {
+  public static int lastInstant;
+  public static int firstInstant;
+  public static int NONE;
+  public java.util.Date date;
+  public int last_digit;
+  public static final java.lang.String DATE_PROPERTY_NAME;
+  public wt.query.DateHelper(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.DateHelper(java.lang.String, java.util.TimeZone) throws wt.util.WTPropertyVetoException;
+  public wt.query.DateHelper(java.lang.String, java.util.Locale) throws wt.util.WTPropertyVetoException;
+  public wt.query.DateHelper(java.lang.String, java.util.TimeZone, java.util.Locale) throws wt.util.WTPropertyVetoException;
+  public wt.query.DateHelper(java.lang.String, java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.DateHelper(java.lang.String, java.lang.String, java.util.Locale) throws wt.util.WTPropertyVetoException;
+  public boolean fullDate();
+  public java.util.Date getDate();
+  public java.util.Date instantOfDate(int);
+  public void dateEquals(java.util.Date, java.util.Date);
+  public void dateGreater(java.util.Date);
+  public void dateLess(java.util.Date);
+}
+
+Compiled from "dateHelperResource.java"
+public class wt.query.dateHelperResource extends java.util.ListResourceBundle {
+  public static final java.lang.String MILLISECOND;
+  public static final java.lang.String SECOND;
+  public static final java.lang.String MINUTE;
+  public static final java.lang.String HOUR;
+  public static final java.lang.String TIME;
+  public static final java.lang.String DAY;
+  public static final java.lang.String DAY1;
+  public static final java.lang.String MONTH;
+  public static final java.lang.String YEAR;
+  public static final java.lang.String DATE_INPUT_FORMAT;
+  public static final java.lang.String DATE_OUTPUT_FORMAT;
+  public static final java.lang.String DATE_MINUTES_DISPLAY_FORMAT;
+  public static final java.lang.String MINUTE_WITH_12HOUR_FORMAT;
+  public wt.query.dateHelperResource();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "dateHelperResource_en_GB.java"
+public class wt.query.dateHelperResource_en_GB extends java.util.ListResourceBundle {
+  public static final java.lang.String MINUTE_WITH_12HOUR_FORMAT;
+  public wt.query.dateHelperResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "dateHelperResource_en_US.java"
+public class wt.query.dateHelperResource_en_US extends java.util.ListResourceBundle {
+  public wt.query.dateHelperResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "dateHelperResource_zh_CN.java"
+public class wt.query.dateHelperResource_zh_CN extends java.util.ListResourceBundle {
+  public static final java.lang.String DATE_MINUTES_DISPLAY_FORMAT;
+  public static final java.lang.String MINUTE_WITH_12HOUR_FORMAT;
+  public wt.query.dateHelperResource_zh_CN();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "EnumeratedTypeSearch.java"
+public class wt.query.EnumeratedTypeSearch extends wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public wt.query.EnumeratedTypeSearch(java.lang.String, java.lang.String);
+  public wt.query.EnumeratedTypeSearch(java.lang.String);
+  public void setValue(wt.fc.EnumeratedType) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+}
+
+Compiled from "ExistsExpression.java"
+public class wt.query.ExistsExpression implements wt.query.WhereExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.query.ExistsExpression();
+  public wt.query.ExistsExpression(wt.pds.StatementSpec);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public int getFromCount();
+  public int[] getFromIndicies();
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public java.util.List getCorrelatedClassAttributes();
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setAliases(java.lang.String[], int) throws wt.query.QueryException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector) throws wt.query.QueryException;
+  public int setFromIndicies(int[], int);
+  public java.util.List getClassAttributes();
+  public wt.query.WhereExpression getJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public boolean isAllJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public java.util.Set getJoinIndex();
+  public wt.query.WhereExpression getJoinConditions(wt.query.JoinIndex);
+  public boolean isAllOuterNonJoinConditions();
+  public java.lang.Object getBindParameterFrom(java.util.Vector);
+  public int setBindParameterIndicies(int);
+  public wt.query.WhereExpression getJoinConditions(java.util.Set);
+  public boolean isAllJoinConditions(java.util.Set);
+  public boolean isAllJoinConditions(wt.query.JoinIndex);
+  public wt.query.WhereExpression getJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public boolean isAllJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public wt.query.WhereExpression getJoinConditions(java.lang.String, int, boolean) throws wt.query.QueryException;
+  public void handleCorrelatedAttributes(java.util.Vector, java.util.Vector);
+  public java.lang.Object clone();
+}
+
+Compiled from "Expression.java"
+public interface wt.query.Expression {
+  public static final java.lang.String FROM_COUNT;
+  public abstract int getFromCount();
+  public abstract int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public abstract int setFromAlias(java.lang.String[], int);
+}
+
+Compiled from "ExternalTableExpression.java"
+public class wt.query.ExternalTableExpression extends wt.query.AbstractTableExpression implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public wt.query.ExternalTableExpression();
+  public wt.query.ExternalTableExpression(java.lang.String);
+  public java.lang.Object clone();
+  public java.lang.String getExpression(wt.pds.AttributeMapInfo, wt.pds.AccessControllerProcessor, java.lang.String, int, boolean, boolean, boolean) throws wt.util.WTException;
+  public java.lang.String toString();
+}
+
+Compiled from "FalseWhereExpression.java"
+public class wt.query.FalseWhereExpression extends wt.query.SearchCondition {
+  public static wt.query.FalseWhereExpression getInstance();
+}
+
+Compiled from "FixedLengthStringExpression.java"
+public class wt.query.FixedLengthStringExpression implements wt.query.RelationalExpression,java.io.Serializable {
+  public wt.query.FixedLengthStringExpression(java.lang.String, int, char);
+  public wt.query.FixedLengthStringExpression(java.lang.Character, int, char);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+}
+
+Compiled from "FloatRangeSearch.java"
+public class wt.query.FloatRangeSearch extends wt.query.AttributeRangeSearch implements java.io.Serializable {
+  public wt.query.FloatRangeSearch(java.lang.String, java.lang.String);
+  public wt.query.FloatRangeSearch(java.lang.String);
+  public void setValue(java.lang.String, java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+}
+
+Compiled from "FloatSearch.java"
+public class wt.query.FloatSearch extends wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public wt.query.FloatSearch(java.lang.String, java.lang.String);
+  public wt.query.FloatSearch(java.lang.String);
+  public void setValue(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+}
+
+Compiled from "ForeignKeyOptimizedNavigateSpec.java"
+public class wt.query.ForeignKeyOptimizedNavigateSpec extends wt.query.NavigateSpec {
+  public wt.query.ForeignKeyOptimizedNavigateSpec() throws wt.util.WTException;
+  public wt.query.ForeignKeyOptimizedNavigateSpec(java.lang.Class, java.lang.String, java.lang.Object, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+}
+
+Compiled from "FromClause.java"
+public class wt.query.FromClause implements java.lang.Cloneable,java.io.Externalizable {
+  public static final int NULL_INDEX;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.FromClause();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Class getPrimaryClass();
+  public int getCount();
+  public java.lang.String getAliasPrefix();
+  public void setAliasPrefix(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public void append(wt.query.TableExpression);
+  public wt.query.TableExpression getTableExpressionAt(int);
+  public java.lang.String getAliasAt(int);
+  public int getPosition(java.lang.Class);
+  public java.util.Vector getAliases();
+  public static java.util.Vector getClassInfos(java.util.Vector) throws wt.query.QueryException;
+  public void setTableExpressionAt(wt.query.TableExpression, int);
+  public java.lang.String toString();
+  public java.lang.Object clone();
+  public java.util.Vector getTableExpressions();
+}
+
+Compiled from "GroupByClause.java"
+public class wt.query.GroupByClause extends wt.query.ListClause implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.GroupByClause();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void append(wt.query.ColumnExpression, int[], wt.query.FromClause) throws wt.query.QueryException;
+  public java.lang.Object clone();
+}
+
+Compiled from "Hintable.java"
+public interface wt.query.Hintable {
+  public abstract void appendQueryHint(java.util.ArrayList<wt.query.QueryHint>) throws wt.query.QueryException;
+  public abstract java.util.ArrayList<wt.query.QueryHint> getQueryHints();
+}
+
+Compiled from "IntegerRangeSearch.java"
+public class wt.query.IntegerRangeSearch extends wt.query.AttributeRangeSearch implements java.io.Serializable {
+  public wt.query.IntegerRangeSearch(java.lang.String, java.lang.String);
+  public wt.query.IntegerRangeSearch(java.lang.String);
+  public void setValue(java.lang.String, java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+}
+
+Compiled from "IntegerSearch.java"
+public class wt.query.IntegerSearch extends wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public wt.query.IntegerSearch(java.lang.String, java.lang.String);
+  public wt.query.IntegerSearch(java.lang.String);
+  public void setValue(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+}
+
+Compiled from "IntegratedSearchTask.java"
+public class wt.query.IntegratedSearchTask implements java.io.Externalizable {
+  public static final java.lang.String ALL_VERSIONS;
+  public static final java.lang.String ALL_ITERATIONS;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.query.IntegratedSearchTask();
+  public wt.query.IntegratedSearchTask(long);
+  public void clearSession();
+  public void closeSession() throws wt.util.WTException;
+  public wt.fc.QueryResult search(java.util.Vector, java.util.Hashtable, java.lang.String, java.util.Vector, java.util.Vector, int, java.lang.String, java.util.Vector, java.util.Locale) throws wt.util.WTException;
+  public wt.fc.QueryResult search(java.util.Vector, java.util.Hashtable, java.lang.String, java.util.Vector, java.util.Vector, int, int, java.lang.String, java.util.Vector, java.util.Locale) throws wt.util.WTException;
+  public wt.fc.QueryResult getPage(int, int, java.util.Vector) throws wt.util.WTException;
+  public long getSessionID();
+  public int getTotalSize();
+  public wt.fc.QueryResult limitedSearch(java.util.Vector, java.util.Hashtable, java.lang.String, java.util.Vector, java.util.Vector, int, int, java.lang.String, java.util.Vector, java.util.Locale) throws wt.util.WTException;
+}
+
+Compiled from "JoinClause.java"
+public class wt.query.JoinClause implements java.lang.Cloneable,java.io.Serializable {
+  public wt.query.JoinClause();
+  public int getCount();
+  public boolean[] getOuterJoinInfo();
+  public void setOuterJoinInfo(boolean[]);
+  public boolean[] getOuterNonJoinInfo();
+  public void setOuterNonJoinInfo(boolean[]);
+  public java.util.Set getJoinIndexSet();
+  public void setJoinIndexSet(java.util.Set);
+  public void append(int, java.util.Set, wt.query.WhereClause);
+  public java.util.Set getJoinIndexSet(int);
+  public wt.query.WhereClause getWhereClauseForJoin(int);
+  public wt.query.WhereExpression getWhereExpressionForTableJoin(int);
+  public void setWhereExpressionForTableJoin(wt.query.JoinIndex, wt.query.WhereExpression);
+  public int getFromIndex(int);
+  public void setFromIndexOrderMap(java.util.Map);
+  public void appendWhereClauseForJoin(wt.query.JoinIndex, wt.query.WhereExpression, wt.query.LogicalOperator);
+  public void setWhereClauseForJoin(wt.query.JoinIndex, wt.query.WhereClause);
+  public java.util.Map getFromIndexOrderMap();
+  public void appendWhereClauseForJoin(int, wt.query.WhereClause);
+  public void appendWhereClauseForJoin(int, wt.query.WhereExpression, wt.query.LogicalOperator);
+  public int getFromIndexJoinTo(int);
+  public void append(int, java.util.Set, wt.query.WhereClause, int);
+  public void appendFromIndexJoinTo(int, int);
+  public void appendWhereExpressionForTableJoin(int, wt.query.WhereExpression);
+  public void appendJoinIndex(wt.query.JoinIndex);
+  public void resetWhereExpressionForTableJoin();
+  public void resetWhereClauseForJoin();
+  public java.lang.Object clone();
+  public java.lang.String toString();
+}
+
+Compiled from "JoinIndex.java"
+public class wt.query.JoinIndex implements java.lang.Cloneable,java.io.Serializable {
+  public int[] getFromIndicies();
+  public void setFromIndicies(int[]);
+  public int getOuterJoinFromIndex();
+  public void setOuterJoinFromIndex(int);
+  public boolean equals(java.lang.Object);
+  public wt.query.JoinIndex(int[]);
+  public int hashCode();
+  public wt.query.JoinIndex();
+  public boolean isOuterNonJoin();
+  public java.lang.Object clone();
+  public java.lang.String toString();
+}
+
+Compiled from "KeywordExpression.java"
+public class wt.query.KeywordExpression implements wt.query.ColumnExpression,java.io.Serializable {
+  public static final wt.query.KeywordExpression ROWNUM;
+  public static final wt.query.KeywordExpression COLUMN_WILDCARD;
+  public static final wt.query.KeywordExpression NULL;
+  public java.lang.String getValue();
+  public java.lang.Class getJavaType() throws wt.util.WTException;
+  public wt.query.KeywordExpression(java.lang.String);
+  public static wt.query.KeywordExpression newKeywordExpression(wt.query.KeywordExpression);
+  public static wt.query.KeywordExpression newKeywordExpression(wt.query.KeywordExpression, java.lang.Class) throws wt.util.WTException;
+  public java.lang.String getColumnAlias();
+  public void setColumnAlias(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public static java.util.List list(boolean, boolean);
+  public static boolean isEqual(wt.query.KeywordExpression, wt.query.KeywordExpression);
+  public java.lang.String toString();
+}
+
+Compiled from "ListClause.java"
+public abstract class wt.query.ListClause implements wt.query.SQLClause,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.ListClause();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getClause(wt.query.FromClause, boolean, java.util.Vector, java.util.Vector) throws wt.query.QueryException;
+  public int getCount();
+  public java.lang.String getClause(wt.query.FromClause, boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+}
+
+Compiled from "LogicalOperator.java"
+public class wt.query.LogicalOperator extends wt.query.SQLOperator implements java.io.Serializable {
+  public static final wt.query.LogicalOperator AND;
+  public static final wt.query.LogicalOperator OR;
+  public static wt.query.LogicalOperator getLogicalOperator(java.lang.String);
+}
+
+Compiled from "LongRangeSearch.java"
+public class wt.query.LongRangeSearch extends wt.query.AttributeRangeSearch implements java.io.Serializable {
+  public wt.query.LongRangeSearch(java.lang.String, java.lang.String);
+  public wt.query.LongRangeSearch(java.lang.String);
+  public void setValue(java.lang.String, java.lang.String) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "LongSearch.java"
+public class wt.query.LongSearch extends wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public wt.query.LongSearch(java.lang.String, java.lang.String);
+  public wt.query.LongSearch(java.lang.String);
+  public void setValue(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+}
+
+Compiled from "NavigateSpec.java"
+public class wt.query.NavigateSpec extends wt.query.QuerySpec implements java.io.Externalizable {
+  public static final int ROLE_FROM_INDEX;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public boolean isNavigateEventCompatible();
+  public void setNavigateEventCompatible(boolean) throws wt.util.WTPropertyVetoException;
+  public java.lang.Object getSource();
+  public wt.query.NavigateSpec(wt.query.QuerySpec, java.lang.String, java.lang.Object) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public wt.query.NavigateSpec(java.lang.Class, java.lang.String, java.lang.Object) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public wt.query.NavigateSpec() throws wt.query.QueryException;
+}
+
+Compiled from "NegatedExpression.java"
+public class wt.query.NegatedExpression implements wt.query.WhereExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.query.NegatedExpression();
+  public wt.query.NegatedExpression(wt.query.WhereExpression);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public int getFromCount();
+  public int[] getFromIndicies();
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public java.util.List getCorrelatedClassAttributes();
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setAliases(java.lang.String[], int) throws wt.query.QueryException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector) throws wt.query.QueryException;
+  public int setFromIndicies(int[], int);
+  public java.util.List getClassAttributes();
+  public wt.query.WhereExpression getJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public boolean isAllJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public java.util.Set getJoinIndex();
+  public wt.query.WhereExpression getJoinConditions(wt.query.JoinIndex);
+  public boolean isAllOuterNonJoinConditions();
+  public java.lang.Object getBindParameterFrom(java.util.Vector);
+  public int setBindParameterIndicies(int);
+  public wt.query.WhereExpression getJoinConditions(java.util.Set);
+  public boolean isAllJoinConditions(java.util.Set);
+  public boolean isAllJoinConditions(wt.query.JoinIndex);
+  public wt.query.WhereExpression getJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public boolean isAllJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public wt.query.WhereExpression getJoinConditions(java.lang.String, int, boolean) throws wt.query.QueryException;
+  public void handleCorrelatedAttributes(java.util.Vector, java.util.Vector);
+  public java.lang.Object clone();
+  public wt.query.WhereExpression getExpression();
+}
+
+Compiled from "NullTableExpression.java"
+public class wt.query.NullTableExpression extends wt.query.AbstractTableExpression implements wt.query.PageableTableExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Class getTableClass();
+  public void setTableClass(java.lang.Class) throws wt.util.WTPropertyVetoException;
+  public boolean isAccessControlRequired();
+  public void setAccessControlRequired(boolean);
+  public wt.query.NullTableExpression();
+  public wt.query.NullTableExpression(java.lang.Class, boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isAccessControlled() throws wt.util.WTException;
+  public java.lang.Object clone();
+  public wt.pds.ItemBuilder getColumnAccessItemBuilder(java.lang.Class, int) throws wt.pom.PersistenceException;
+  public java.lang.String getExpression(wt.pds.AttributeMapInfo, wt.pds.AccessControllerProcessor, java.lang.String, int, boolean, boolean, boolean) throws wt.util.WTException;
+  public void appendSnapshotSelectId(wt.query.QuerySpec, int) throws wt.util.WTException;
+  public void appendSnapshotSelectName(wt.query.QuerySpec, int) throws wt.util.WTException;
+  public wt.query.PageableTableExpression pagingClone() throws wt.util.WTException;
+  public java.lang.String toString();
+}
+
+Compiled from "ObjectFactory.java"
+public class wt.query.ObjectFactory {
+  public wt.query.ObjectFactory();
+  public wt.query.SQLServerHint createSQLServerHint();
+  public wt.query.SQLServerHints createSQLServerHints();
+}
+
+Compiled from "ObjectReferenceSpec.java"
+public class wt.query.ObjectReferenceSpec extends wt.query.PageableQuerySpec implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Class getPrimaryClass();
+  public void setPrimaryClass(java.lang.Class) throws wt.util.WTPropertyVetoException;
+  public int getObjectIdentifierResultIndex();
+  public void setObjectIdentifierResultIndex(int) throws wt.util.WTPropertyVetoException;
+  public wt.pds.ObjectReferenceStatementBuilder getInflateStatementBuilder();
+  public wt.pds.ResultBuilder getResultBuilder();
+  public wt.pds.ResultCursor getResultCursor();
+  public wt.query.ObjectReferenceSpec() throws wt.query.QueryException;
+  public void append(wt.query.WhereExpression) throws wt.query.QueryException;
+  public void setPrimaryStatement(wt.pds.StatementSpec) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "ObjectSearchAttributeList.java"
+public class wt.query.ObjectSearchAttributeList {
+  public static final java.lang.String NULL_PARAMETER;
+  public wt.query.ObjectSearchAttributeList(java.util.Locale);
+  public int getQueryType(java.lang.String) throws wt.util.WTException;
+  public java.util.Vector getQueryClass(int) throws wt.util.WTException;
+  public java.util.Vector getInputAttributes(int) throws wt.util.WTException;
+  public static java.util.Vector getPropertyDescriptors(java.util.Vector, java.lang.Class) throws wt.util.WTException;
+  public static java.util.Vector getPropertyDescriptors(java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public java.util.Vector getInputProcessing(int) throws wt.util.WTException;
+  public java.util.Vector getOutputAttributes(int) throws wt.util.WTException;
+  public java.util.Vector getOutputProcessing(int) throws wt.util.WTException;
+  public java.lang.String getDisplayName(int);
+  public java.lang.String getDisplayAttribute(int);
+}
+
+Compiled from "OrderBy.java"
+public class wt.query.OrderBy implements java.io.Serializable {
+  public boolean isDescending();
+  public void setDescending(boolean) throws wt.util.WTPropertyVetoException;
+  public java.util.Locale getLocale();
+  public void setLocale(java.util.Locale) throws wt.util.WTPropertyVetoException;
+  public wt.query.OrderByExpression getExpression();
+  public wt.query.OrderBy(wt.query.OrderByExpression, boolean) throws wt.query.QueryException;
+  public wt.query.OrderBy(wt.query.OrderByExpression, boolean, java.util.Locale) throws wt.query.QueryException;
+  public java.lang.String toString();
+  public java.lang.String toString(boolean);
+}
+
+Compiled from "OrderByClause.java"
+public class wt.query.OrderByClause extends wt.query.ListClause implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.OrderByClause();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void append(wt.query.OrderBy, int[], wt.query.FromClause) throws wt.query.QueryException;
+  public void setLocale(java.util.Locale) throws wt.util.WTException;
+  public java.lang.Object clone();
+  public java.lang.String toString();
+}
+
+Compiled from "OrderByExpression.java"
+public interface wt.query.OrderByExpression extends wt.query.Expression {
+  public static final java.lang.String COLUMN_ALIAS;
+  public abstract java.lang.String getColumnAlias();
+}
+
+Compiled from "PageableQuerySpec.java"
+public abstract class wt.query.PageableQuerySpec implements wt.pds.StatementSpec,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.PageableQuerySpec();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public int getOffset();
+  public void setOffset(int) throws wt.util.WTPropertyVetoException;
+  public int getRange();
+  public void setRange(int) throws wt.util.WTPropertyVetoException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public wt.pds.StatementSpec getPrimaryStatement();
+  public void setLocale(java.util.Locale) throws wt.util.WTException;
+  public void setBindParameterAt(java.lang.Object, int);
+  public int getBindParameterCount();
+  public java.lang.Class getPrimaryClass();
+  public boolean isSingleResultCompatible();
+  public int getQueryLimit();
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAggregateSelect();
+  public java.util.List getCorrelatedClassAttributes();
+  public boolean isUseBind();
+  public void setUseBind(boolean) throws wt.util.WTPropertyVetoException;
+  public int getFetchSize();
+  public void setFetchSize(int) throws wt.util.WTPropertyVetoException;
+  public wt.pds.StatementBuilder getStatementBuilder();
+  public wt.pds.ResultBuilder getResultBuilder();
+  public wt.pds.ResultCursor getResultCursor();
+  public void setConcurrentEnabled(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isConcurrentEnabled();
+}
+
+Compiled from "PageableSessionQuerySpec.java"
+public interface wt.query.PageableSessionQuerySpec extends wt.pds.StatementSpec {
+  public static final java.lang.String SNAPSHOT_SPEC;
+  public static final java.lang.String GROUP_FROM_INDEX;
+  public static final java.lang.String PAGE_THRESHOLD;
+  public static final java.lang.String PAGING_SNAPSHOT_QUERY_LIMIT;
+  public static final java.lang.String LIMIT_MODE_ENABLED;
+  public static final java.lang.String FETCH_INFO;
+  public static final java.lang.String BACKGROUND_THREAD_ENABLED;
+  public static final java.lang.String PAGING_RULE_HINT_ENABLED;
+  public static final java.lang.String PRIMARY_STATEMENT;
+  public static final int SESSION_ID_BIND_INDEX;
+  public static final int OFFSET_BIND_INDEX;
+  public static final int RANGE_BIND_INDEX;
+  public abstract wt.pds.StatementSpec getSnapshotSpec() throws wt.util.WTException;
+  public abstract int getGroupFromIndex();
+  public abstract void setGroupFromIndex(int) throws wt.util.WTPropertyVetoException;
+  public abstract int getPageThreshold();
+  public abstract void setPageThreshold(int) throws wt.util.WTPropertyVetoException;
+  public abstract int getPagingSnapshotQueryLimit();
+  public abstract void setPagingSnapshotQueryLimit(int) throws wt.util.WTPropertyVetoException;
+  public abstract boolean isLimitModeEnabled();
+  public abstract void setLimitModeEnabled(boolean);
+  public abstract java.lang.Object getFetchInfo();
+  public abstract void setFetchInfo(java.lang.Object);
+  public abstract boolean isBackgroundThreadEnabled();
+  public abstract void setBackgroundThreadEnabled(boolean);
+  public abstract boolean isPagingRuleHintEnabled();
+  public abstract void setPagingRuleHintEnabled(boolean);
+  public abstract wt.pds.StatementSpec getPrimaryStatement();
+  public abstract void setPrimaryStatement(wt.pds.StatementSpec) throws wt.util.WTPropertyVetoException;
+  public abstract wt.query.PagingSessionSpec getPagingSessionSpec(long, int, java.util.List, int) throws wt.util.WTException;
+  public abstract wt.query.PagingSessionSpec getPagingSessionSpec(long, int) throws wt.util.WTException;
+}
+
+Compiled from "PageableTableExpression.java"
+public interface wt.query.PageableTableExpression extends wt.query.TableExpression {
+  public abstract void appendSnapshotSelectId(wt.query.QuerySpec, int) throws wt.util.WTException;
+  public abstract void appendSnapshotSelectName(wt.query.QuerySpec, int) throws wt.util.WTException;
+  public abstract wt.query.PageableTableExpression pagingClone() throws wt.util.WTException;
+}
+
+Compiled from "PagingSessionSpec.java"
+public final class wt.query.PagingSessionSpec extends wt.query.PageableQuerySpec implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public int getTotalSize();
+  public long getSessionId();
+  public boolean isAllPersistable();
+  public void setAllPersistable(boolean) throws wt.util.WTPropertyVetoException;
+  public int getGroupFromIndex();
+  public void setGroupFromIndex(int) throws wt.util.WTPropertyVetoException;
+  public wt.query.PagingSessionSpec();
+  public wt.query.PagingSessionSpec(long);
+  public boolean bind();
+}
+
+Compiled from "QueryCollationKeyFactory.java"
+public final class wt.query.QueryCollationKeyFactory extends wt.util.CollationKeyFactory {
+  public wt.query.QueryCollationKeyFactory(java.util.Locale, java.lang.String);
+  public wt.query.QueryCollationKeyFactory();
+  public wt.query.QueryCollationKeyFactory(java.util.Locale);
+  public java.lang.String getCollationString(java.lang.Object);
+}
+
+Compiled from "QueryException.java"
+public class wt.query.QueryException extends wt.util.WTException {
+  public wt.query.QueryException();
+  public wt.query.QueryException(java.lang.String);
+  public wt.query.QueryException(java.lang.String, java.lang.String, java.lang.Object[]);
+  public wt.query.QueryException(java.lang.Exception);
+  public wt.query.QueryException(java.lang.Exception, java.lang.String);
+  public wt.query.QueryException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "QueryHint.java"
+public interface wt.query.QueryHint extends java.io.Externalizable {
+  public static final java.lang.String SQLSERVER_TABLE_HINT;
+  public static final java.lang.String SQLSERVER_QUERY_HINT;
+  public static final java.lang.String SQLSERVER_JOIN_HINT;
+  public abstract java.lang.String getQueryHintType();
+  public abstract java.lang.String getQueryHintValue();
+}
+
+Compiled from "QueryHintFactory.java"
+public class wt.query.QueryHintFactory {
+  public wt.query.QueryHintFactory();
+  public static wt.query.QueryHint createSQLServerTableHint(int, java.lang.String);
+}
+
+Compiled from "queryResource.java"
+public final class wt.query.queryResource extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String QUERY_ERROR;
+  public static final java.lang.String SELECT_SYNTAX_ERROR;
+  public static final java.lang.String ATTR_NOT_IN_CLASS;
+  public static final java.lang.String ATTR_NOT_PERSISTABLE;
+  public static final java.lang.String TYPE_MISMATCH;
+  public static final java.lang.String NULL_OID;
+  public static final java.lang.String TARGET_CLASS_MISMATCH;
+  public static final java.lang.String TARGET_OR_LINK_MISMATCH;
+  public static final java.lang.String NULL_TIMESTAMP;
+  public static final java.lang.String EMPTY_VALUE_ARRAY;
+  public static final java.lang.String VALUE_MISMATCH;
+  public static final java.lang.String SC_OUT_OF_RANGE;
+  public static final java.lang.String ILLEGAL_RANGE_JAVA_TYPE;
+  public static final java.lang.String RANGE_VALUES_INVALID;
+  public static final java.lang.String INVALID_CABINET;
+  public static final java.lang.String UNSUPPORTED_SEARCH_TYPE;
+  public static final java.lang.String UNSUPPORTED_SQL_FUNCTION;
+  public static final java.lang.String UNSUPPORTED_ATTR_TYPE;
+  public static final java.lang.String NULL_SQL_FUNCTION;
+  public static final java.lang.String NULL_SQL_FORMAT;
+  public static final java.lang.String ALL;
+  public static final java.lang.String WTPART;
+  public static final java.lang.String WTDOCUMENT;
+  public static final java.lang.String WTCHANGEREQUEST;
+  public static final java.lang.String WTCHANGEACTIVITY;
+  public static final java.lang.String WTCHANGEORDER;
+  public static final java.lang.String WTUNIT;
+  public static final java.lang.String BAD_CONFIGURATION;
+  public static final java.lang.String SEARCH_SUBTITLE;
+  public static final java.lang.String SEARCH_FORMAT;
+  public static final java.lang.String SEARCH_PICKER;
+  public static final java.lang.String SEARCH_RESULT;
+  public static final java.lang.String SEARCH_SUCCESS;
+  public static final java.lang.String SEARCH_ERROR;
+  public static final java.lang.String DO_SEARCH;
+  public static final java.lang.String DO_SEARCH_TEXT;
+  public static final java.lang.String INVALID_DATE;
+  public static final java.lang.String PROXYPARTMASTER;
+  public static final java.lang.String PROXYDOCUMENTMASTER;
+  public static final java.lang.String CLASS_ATTRIBUTE_MISMATCH;
+  public static final java.lang.String NULL_RANGE;
+  public static final java.lang.String WTCHANGEISSUE;
+  public static final java.lang.String INVALID_FROM_INDEX;
+  public static final java.lang.String WFPROCESS;
+  public static final java.lang.String WTCHANGEINVESTIGATION;
+  public static final java.lang.String WTANALYSISACTIVITY;
+  public static final java.lang.String WTCHANGEPROPOSAL;
+  public static final java.lang.String OLDWTCHANGEREQUEST;
+  public static final java.lang.String OLDWTCHANGEORDER;
+  public static final java.lang.String OLDWTCHANGEACTIVITY;
+  public static final java.lang.String EPMDOCUMENT;
+  public static final java.lang.String BUSINESSENTITY;
+  public static final java.lang.String CONFIGURATIONITEM;
+  public static final java.lang.String WTPRODUCTINSTANCE2;
+  public static final java.lang.String VIEW_ALL_RESULTS;
+  public static final java.lang.String NUMBER_SHOWN_MESSAGE;
+  public static final java.lang.String NUMBER_SHOWN;
+  public static final java.lang.String PMOPERATION;
+  public static final java.lang.String PMMFGFEATURE;
+  public static final java.lang.String PMASSEMBLY;
+  public static final java.lang.String PMSTUDY;
+  public static final java.lang.String WTDOCUMENTMASTER;
+  public static final java.lang.String PMRESOURCES;
+  public static final java.lang.String WTPARTMASTER;
+  public static final java.lang.String REPORTTEMPLATE;
+  public static final java.lang.String CLOSE_PAGING_ERROR;
+  public static final java.lang.String FETCH_NEXT_PAGE_ERROR;
+  public static final java.lang.String DATABASE_QUERY_ERROR;
+  public static final java.lang.String FORMING_CRITERIA_ERROR;
+  public static final java.lang.String INVALID_SEARCH_CLASS;
+  public static final java.lang.String OID_CRITERIA;
+  public static final java.lang.String CONFIG_SPEC;
+  public static final java.lang.String CONTENT_CLASS_ERROR;
+  public static final java.lang.String ERROR_NAME_VALUE;
+  public static final java.lang.String XXX_75;
+  public static final java.lang.String XXX_76;
+  public static final java.lang.String XXX_77;
+  public static final java.lang.String XXX_78;
+  public static final java.lang.String XXX_79;
+  public static final java.lang.String XXX_80;
+  public static final java.lang.String XXX_81;
+  public static final java.lang.String XXX_82;
+  public static final java.lang.String XXX_83;
+  public static final java.lang.String XXX_84;
+  public static final java.lang.String NO_OBJECTS_FOR_SEARCH;
+  public static final java.lang.String INIT_QUERY_SPEC;
+  public static final java.lang.String XXX_87;
+  public static final java.lang.String XXX_88;
+  public static final java.lang.String XXX_89;
+  public static final java.lang.String XXX_90;
+  public static final java.lang.String MULTIPLE_FROM_INDICES;
+  public static final java.lang.String OUT_OF_CLASS_COUNT_RANGE;
+  public static final java.lang.String DISTINCT_NOT_ALLOWED_IN_PAGING;
+  public static final java.lang.String INVALID_STATEMENTSPEC;
+  public static final java.lang.String NESTED_NON_QUERYSPEC_NOT_SUPPORTED;
+  public static final java.lang.String INVALID_COMPOUND_QUERYSPEC;
+  public static final java.lang.String INVALID_COMPOSITE_QUERYSPEC;
+  public static final java.lang.String WTPRODUCT;
+  public static final java.lang.String NULL_CONSTANT_VALUE;
+  public static final java.lang.String WILD_CARD_NOT_SUPPORTED;
+  public static final java.lang.String RSCOMP;
+  public static final java.lang.String RSCONN;
+  public static final java.lang.String RSSPOOL;
+  public static final java.lang.String RSFITTING;
+  public static final java.lang.String RSMANUF;
+  public static final java.lang.String WTMFGMODEL;
+  public static final java.lang.String NO_ARRAY_VALUES;
+  public static final java.lang.String CLASS_NOT_PERSISTABLE_CONCRETE;
+  public static final java.lang.String WTSERIALNUMBEREDPART;
+  public static final java.lang.String WTPRODUCTCONFIGURATION;
+  public static final java.lang.String ATTRIBUTE_COLON;
+  public static final java.lang.String INVALID_KEYWORD_TYPE;
+  public static final java.lang.String WTMANAGEDBASELINE;
+  public static final java.lang.String SEARCH_ENGINE_NOT_CONFIGURED;
+  public static final java.lang.String INVALID_HINT;
+  public static final java.lang.String INVALID_CONSTANT;
+  public static final java.lang.String INVALID_FULL_PERSISTABLE_RETRIEVAL;
+  public static final java.lang.String INVALID_ALIAS;
+  public static final java.lang.String DATE;
+  public static final java.lang.String INVALID_OPTION;
+  public static final java.lang.String INVALID_PAGING_QUERY;
+  public static final java.lang.String OK_BUTTON;
+  public static final java.lang.String FIND_USERS_BUTTON;
+  public static final java.lang.String FIND_USER_ERROR;
+  public static final java.lang.String SEARCH_BUTTON;
+  public static final java.lang.String INVALID_OPERATOR;
+  public static final java.lang.String EMPTY_COLUMN_LIST;
+  public static final java.lang.String INVALID_ARRAY_LENGTH;
+  public static final java.lang.String INVALID_ATTRIBUTE_NAME_MESSAGE;
+  public static final java.lang.String UNKNOWN_SEARCH_TYPE;
+  public static final java.lang.String INVALID_SQL_FUNCTION;
+  public static final java.lang.String INVALID_TABLE_NAME;
+  public static final java.lang.String INVALID_COLUMN_NAME;
+  public static final java.lang.String INVALID_NUMBER_SELECT_ATTRIBUTE_IN_THE_SUBSELECT;
+  public wt.query.queryResource();
+}
+
+public class wt.query.queryResource_en extends java.util.ListResourceBundle {
+  public wt.query.queryResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.query.queryResource_en_GB extends java.util.ListResourceBundle {
+  public wt.query.queryResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.query.queryResource_en_US extends java.util.ListResourceBundle {
+  public wt.query.queryResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "queryResource_zh_CN.java"
+public final class wt.query.queryResource_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String QUERY_ERROR;
+  public static final java.lang.String SELECT_SYNTAX_ERROR;
+  public static final java.lang.String ATTR_NOT_IN_CLASS;
+  public static final java.lang.String ATTR_NOT_PERSISTABLE;
+  public static final java.lang.String TYPE_MISMATCH;
+  public static final java.lang.String NULL_OID;
+  public static final java.lang.String TARGET_CLASS_MISMATCH;
+  public static final java.lang.String TARGET_OR_LINK_MISMATCH;
+  public static final java.lang.String NULL_TIMESTAMP;
+  public static final java.lang.String EMPTY_VALUE_ARRAY;
+  public static final java.lang.String VALUE_MISMATCH;
+  public static final java.lang.String SC_OUT_OF_RANGE;
+  public static final java.lang.String ILLEGAL_RANGE_JAVA_TYPE;
+  public static final java.lang.String RANGE_VALUES_INVALID;
+  public static final java.lang.String INVALID_CABINET;
+  public static final java.lang.String UNSUPPORTED_SEARCH_TYPE;
+  public static final java.lang.String UNSUPPORTED_SQL_FUNCTION;
+  public static final java.lang.String UNSUPPORTED_ATTR_TYPE;
+  public static final java.lang.String NULL_SQL_FUNCTION;
+  public static final java.lang.String NULL_SQL_FORMAT;
+  public static final java.lang.String ALL;
+  public static final java.lang.String WTPART;
+  public static final java.lang.String WTDOCUMENT;
+  public static final java.lang.String WTCHANGEREQUEST;
+  public static final java.lang.String WTCHANGEACTIVITY;
+  public static final java.lang.String WTCHANGEORDER;
+  public static final java.lang.String WTUNIT;
+  public static final java.lang.String BAD_CONFIGURATION;
+  public static final java.lang.String SEARCH_SUBTITLE;
+  public static final java.lang.String SEARCH_FORMAT;
+  public static final java.lang.String SEARCH_PICKER;
+  public static final java.lang.String SEARCH_RESULT;
+  public static final java.lang.String SEARCH_SUCCESS;
+  public static final java.lang.String SEARCH_ERROR;
+  public static final java.lang.String DO_SEARCH;
+  public static final java.lang.String DO_SEARCH_TEXT;
+  public static final java.lang.String INVALID_DATE;
+  public static final java.lang.String PROXYPARTMASTER;
+  public static final java.lang.String PROXYDOCUMENTMASTER;
+  public static final java.lang.String CLASS_ATTRIBUTE_MISMATCH;
+  public static final java.lang.String NULL_RANGE;
+  public static final java.lang.String WTCHANGEISSUE;
+  public static final java.lang.String INVALID_FROM_INDEX;
+  public static final java.lang.String WFPROCESS;
+  public static final java.lang.String WTCHANGEINVESTIGATION;
+  public static final java.lang.String WTANALYSISACTIVITY;
+  public static final java.lang.String WTCHANGEPROPOSAL;
+  public static final java.lang.String OLDWTCHANGEREQUEST;
+  public static final java.lang.String OLDWTCHANGEORDER;
+  public static final java.lang.String OLDWTCHANGEACTIVITY;
+  public static final java.lang.String EPMDOCUMENT;
+  public static final java.lang.String BUSINESSENTITY;
+  public static final java.lang.String CONFIGURATIONITEM;
+  public static final java.lang.String WTPRODUCTINSTANCE2;
+  public static final java.lang.String VIEW_ALL_RESULTS;
+  public static final java.lang.String NUMBER_SHOWN_MESSAGE;
+  public static final java.lang.String NUMBER_SHOWN;
+  public static final java.lang.String PMOPERATION;
+  public static final java.lang.String PMMFGFEATURE;
+  public static final java.lang.String PMASSEMBLY;
+  public static final java.lang.String PMSTUDY;
+  public static final java.lang.String WTDOCUMENTMASTER;
+  public static final java.lang.String PMRESOURCES;
+  public static final java.lang.String WTPARTMASTER;
+  public static final java.lang.String REPORTTEMPLATE;
+  public static final java.lang.String CLOSE_PAGING_ERROR;
+  public static final java.lang.String FETCH_NEXT_PAGE_ERROR;
+  public static final java.lang.String DATABASE_QUERY_ERROR;
+  public static final java.lang.String FORMING_CRITERIA_ERROR;
+  public static final java.lang.String INVALID_SEARCH_CLASS;
+  public static final java.lang.String OID_CRITERIA;
+  public static final java.lang.String CONFIG_SPEC;
+  public static final java.lang.String CONTENT_CLASS_ERROR;
+  public static final java.lang.String ERROR_NAME_VALUE;
+  public static final java.lang.String XXX_75;
+  public static final java.lang.String XXX_76;
+  public static final java.lang.String XXX_77;
+  public static final java.lang.String XXX_78;
+  public static final java.lang.String XXX_79;
+  public static final java.lang.String XXX_80;
+  public static final java.lang.String XXX_81;
+  public static final java.lang.String XXX_82;
+  public static final java.lang.String XXX_83;
+  public static final java.lang.String XXX_84;
+  public static final java.lang.String NO_OBJECTS_FOR_SEARCH;
+  public static final java.lang.String INIT_QUERY_SPEC;
+  public static final java.lang.String XXX_87;
+  public static final java.lang.String XXX_88;
+  public static final java.lang.String XXX_89;
+  public static final java.lang.String XXX_90;
+  public static final java.lang.String MULTIPLE_FROM_INDICES;
+  public static final java.lang.String OUT_OF_CLASS_COUNT_RANGE;
+  public static final java.lang.String DISTINCT_NOT_ALLOWED_IN_PAGING;
+  public static final java.lang.String INVALID_STATEMENTSPEC;
+  public static final java.lang.String NESTED_NON_QUERYSPEC_NOT_SUPPORTED;
+  public static final java.lang.String INVALID_COMPOUND_QUERYSPEC;
+  public static final java.lang.String INVALID_COMPOSITE_QUERYSPEC;
+  public static final java.lang.String WTPRODUCT;
+  public static final java.lang.String NULL_CONSTANT_VALUE;
+  public static final java.lang.String WILD_CARD_NOT_SUPPORTED;
+  public static final java.lang.String RSCOMP;
+  public static final java.lang.String RSCONN;
+  public static final java.lang.String RSSPOOL;
+  public static final java.lang.String RSFITTING;
+  public static final java.lang.String RSMANUF;
+  public static final java.lang.String WTMFGMODEL;
+  public static final java.lang.String NO_ARRAY_VALUES;
+  public static final java.lang.String CLASS_NOT_PERSISTABLE_CONCRETE;
+  public static final java.lang.String WTSERIALNUMBEREDPART;
+  public static final java.lang.String WTPRODUCTCONFIGURATION;
+  public static final java.lang.String ATTRIBUTE_COLON;
+  public static final java.lang.String INVALID_KEYWORD_TYPE;
+  public static final java.lang.String WTMANAGEDBASELINE;
+  public static final java.lang.String SEARCH_ENGINE_NOT_CONFIGURED;
+  public static final java.lang.String INVALID_HINT;
+  public static final java.lang.String INVALID_CONSTANT;
+  public static final java.lang.String INVALID_FULL_PERSISTABLE_RETRIEVAL;
+  public static final java.lang.String INVALID_ALIAS;
+  public static final java.lang.String DATE;
+  public static final java.lang.String INVALID_OPTION;
+  public static final java.lang.String INVALID_PAGING_QUERY;
+  public static final java.lang.String OK_BUTTON;
+  public static final java.lang.String FIND_USERS_BUTTON;
+  public static final java.lang.String FIND_USER_ERROR;
+  public static final java.lang.String SEARCH_BUTTON;
+  public static final java.lang.String INVALID_OPERATOR;
+  public static final java.lang.String EMPTY_COLUMN_LIST;
+  public static final java.lang.String INVALID_ARRAY_LENGTH;
+  public static final java.lang.String INVALID_ATTRIBUTE_NAME_MESSAGE;
+  public static final java.lang.String UNKNOWN_SEARCH_TYPE;
+  public static final java.lang.String INVALID_SQL_FUNCTION;
+  public static final java.lang.String INVALID_TABLE_NAME;
+  public static final java.lang.String INVALID_COLUMN_NAME;
+  public static final java.lang.String INVALID_NUMBER_SELECT_ATTRIBUTE_IN_THE_SUBSELECT;
+  public wt.query.queryResource_zh_CN();
+}
+
+Compiled from "QuerySpec.java"
+public class wt.query.QuerySpec implements wt.query.CloneableStatementSpec,wt.query.CompoundComponentStatementSpec,java.io.Externalizable,wt.query.Hintable {
+  public static final int LINK_FROM_INDEX;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final long EXTERNALIZATION_VERSION_UID_WITH_HINT;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public boolean isObjectTableEnabled();
+  public void setObjectTableEnabled(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isQuerySet();
+  public void setQuerySet(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isDistinct();
+  public void setDistinct(boolean) throws wt.util.WTPropertyVetoException;
+  public int getConditionCount();
+  public java.lang.String getWhere() throws wt.query.QueryException;
+  public java.lang.String getOrderBy() throws wt.query.QueryException;
+  public boolean isUseBind();
+  public void setUseBind(boolean) throws wt.util.WTPropertyVetoException;
+  public int getBindParameterCount();
+  public int getDepthThreshold();
+  public void setDepthThreshold(int) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getGroupBy() throws wt.query.QueryException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public boolean isAggregateSelect();
+  public java.util.List getCorrelatedClassAttributes();
+  public int[] getJoinOrder();
+  public void setJoinOrder(int[]);
+  public java.util.Vector getHintsVector();
+  public boolean isLock();
+  public void setLock(boolean);
+  public wt.query.WhereClause getWhereClause();
+  public wt.pds.StatementBuilder getStatementBuilder();
+  public wt.pds.ResultBuilder getResultBuilder();
+  public wt.pds.ResultCursor getResultCursor();
+  public wt.query.FromClause getFromClause();
+  public wt.query.OrderByClause getOrderByClause();
+  public wt.query.GroupByClause getGroupByClause();
+  public wt.query.ConditionsClause getHavingClause();
+  public int getResultIndex(int);
+  public int[] getResultIndicies();
+  public void appendOrderBy(wt.query.OrderBy, int) throws wt.query.QueryException;
+  public void appendOrderBy(wt.query.OrderBy) throws wt.query.QueryException;
+  public void appendSelectAttribute(java.lang.String, int, boolean) throws wt.query.QueryException;
+  public int appendFrom(wt.query.TableExpression);
+  public void appendSelect(wt.query.ColumnExpression, int, boolean) throws wt.query.QueryException;
+  public java.lang.Object getBindParameterAt(int);
+  public void appendWhere(wt.query.WhereExpression) throws wt.query.QueryException;
+  public void appendWhere(wt.query.WhereExpression, int) throws wt.query.QueryException;
+  public void appendWhere(wt.query.WhereExpression, int, int) throws wt.query.QueryException;
+  public void appendWhere(wt.query.WhereExpression, wt.query.TableExpression[], java.lang.String[]) throws wt.query.QueryException;
+  public void appendSelect(wt.query.ColumnExpression, boolean) throws wt.query.QueryException;
+  public void appendGroupBy(wt.query.ColumnExpression, int, boolean) throws wt.query.QueryException;
+  public void appendSelectReference(java.lang.String, int, boolean) throws wt.query.QueryException;
+  public void appendSelectReference(wt.query.ColumnExpression, wt.query.ColumnExpression, int, int, boolean) throws wt.query.QueryException;
+  public void appendWhere(wt.query.WhereExpression, int[]) throws wt.query.QueryException;
+  public void appendSelect(wt.query.ColumnExpression, int[], boolean) throws wt.query.QueryException;
+  public void appendOrderBy(wt.query.OrderBy, int[]) throws wt.query.QueryException;
+  public void appendGroupBy(wt.query.ColumnExpression, int[], boolean) throws wt.query.QueryException;
+  public void appendJoin(int, java.lang.String, wt.fc.Persistable) throws wt.util.WTException;
+  public void appendJoin(int, java.lang.String, int) throws wt.util.WTException;
+  public void setDescendantQuery(boolean) throws wt.util.WTPropertyVetoException;
+  public void setDescendantsIncluded(boolean, int) throws wt.util.WTPropertyVetoException;
+  public void appendHint(java.lang.String) throws wt.query.QueryException;
+  public void setJoinOrderAt(int, int);
+  public void appendHaving(wt.query.WhereExpression, int[]) throws wt.query.QueryException;
+  public wt.query.CloneableStatementSpec clone();
+  public java.lang.Class getPrimaryClass();
+  public boolean isSingleResultCompatible();
+  public int getQueryLimit();
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public int getFetchSize();
+  public void setFetchSize(int) throws wt.util.WTPropertyVetoException;
+  public void setLocale(java.util.Locale) throws wt.util.WTException;
+  public void setBindParameterAt(java.lang.Object, int);
+  public void appendCondition(wt.pds.WhereCondition) throws wt.util.WTException;
+  public wt.query.QuerySpec() throws wt.query.QueryException;
+  public wt.query.QuerySpec(java.lang.Class) throws wt.query.QueryException;
+  public wt.query.QuerySpec(java.lang.String) throws wt.query.QueryException;
+  public wt.query.QuerySpec(java.lang.Class, java.lang.Class) throws wt.query.QueryException;
+  public wt.query.QuerySpec(java.lang.Class, java.lang.Class, wt.query.QuerySpec) throws wt.query.QueryException;
+  public wt.query.QuerySpec(java.lang.Class[]) throws wt.query.QueryException;
+  public java.lang.Class getClassAt(int) throws wt.query.QueryException;
+  public int appendClassList(java.lang.Class, boolean) throws wt.query.QueryException;
+  public int addClassList(java.lang.Class, boolean) throws wt.query.QueryException;
+  public boolean getSelect(int) throws wt.query.QueryException;
+  public void setSelect(int, boolean) throws wt.query.QueryException;
+  public void appendSearchCondition(wt.query.SearchCondition) throws wt.query.QueryException;
+  public void appendSearchCondition(wt.query.SearchCondition, int, int) throws wt.query.QueryException;
+  public void appendOrderBy(java.lang.Class, java.lang.String, boolean) throws wt.query.QueryException;
+  public void appendOrderBy(java.lang.Class, java.lang.String, boolean, wt.query.SQLFunction) throws wt.query.QueryException;
+  public void appendRowNumCondition(int);
+  public void appendOpenParen();
+  public void appendCloseParen();
+  public void appendAnd();
+  public void appendOr();
+  public void appendNot();
+  public void appendQueryHint(java.util.ArrayList<wt.query.QueryHint>) throws wt.query.QueryException;
+  public java.util.ArrayList<wt.query.QueryHint> getQueryHints();
+  public void setQueryLimit(int);
+  public void setConcurrentEnabled(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isConcurrentEnabled();
+  public java.lang.String toString();
+  public int assignCompoundUnionAllPrefix(wt.pds.CompoundResultBuilder, int);
+  public void assignCompoundNonUnionAllResultBuilder(wt.pds.HomogeneousCompoundResultBuilder);
+  public void bindPagingSessionId(long);
+  public wt.query.QuerySpec getFirstQuerySpecComponent();
+  public java.util.Vector getCompoundPagingFetchComponent();
+  public java.lang.Object clone() throws java.lang.CloneNotSupportedException;
+}
+
+Compiled from "RangeExpression.java"
+public class wt.query.RangeExpression implements wt.query.RelationalExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.query.RangeExpression();
+  public wt.query.RangeExpression(wt.query.AttributeRange);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+  public wt.query.specification.BinaryValue getBinaryValue() throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+}
+
+Compiled from "RelationalExpression.java"
+public interface wt.query.RelationalExpression extends wt.query.Expression {
+  public static final java.lang.String BIND_PARAMETER;
+  public abstract java.lang.Object getBindParameter() throws wt.util.WTException;
+  public abstract java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public abstract java.util.List getClassAttributes();
+}
+
+Compiled from "_SavedQuery.java"
+public abstract class wt.query._SavedQuery extends wt.fc.WTObject implements wt.recent.RecentlyVisited,wt.type.TypeManaged,java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String DESCRIPTION;
+  public static final java.lang.String OWNING_CLIENT;
+  public static final java.lang.String CREATOR;
+  public static final java.lang.String SCOPE;
+  public static final java.lang.String XML_CRITERIA;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query._SavedQuery();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getDescription();
+  public void setDescription(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getOwningClient();
+  public void setOwningClient(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.org.WTPrincipalReference getCreator();
+  public void setCreator(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getScope();
+  public void setScope(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public wt.xml.XMLLob getXmlCriteria();
+  public void setXmlCriteria(wt.xml.XMLLob) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "SavedQuery.java"
+public final class wt.query.SavedQuery extends wt.query._SavedQuery {
+  public wt.query.SavedQuery();
+  public static wt.query.SavedQuery newSavedQuery() throws wt.util.WTException;
+}
+
+Compiled from "_SavedQueryHistory.java"
+public abstract class wt.query._SavedQueryHistory extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String SAVED_QUERY_ROLE;
+  public static final java.lang.String HISTORY_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query._SavedQueryHistory();
+  public wt.query.SavedQuery getSavedQuery();
+  public void setSavedQuery(wt.query.SavedQuery) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchHistory getHistory();
+  public void setHistory(wt.query.SearchHistory) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "SavedQueryHistory.java"
+public class wt.query.SavedQueryHistory extends wt.query._SavedQueryHistory implements java.io.Externalizable {
+  public wt.query.SavedQueryHistory();
+  public static wt.query.SavedQueryHistory newSavedQueryHistory(wt.query.SavedQuery, wt.query.SearchHistory) throws wt.util.WTException;
+}
+
+Compiled from "_SavedQueryPrincipalLink.java"
+public abstract class wt.query._SavedQueryPrincipalLink extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final java.lang.String PRINCIPAL_ROLE;
+  public static final java.lang.String SAVED_QUERY_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query._SavedQueryPrincipalLink();
+  public wt.org.WTPrincipal getPrincipal();
+  public void setPrincipal(wt.org.WTPrincipal) throws wt.util.WTPropertyVetoException;
+  public wt.query.SavedQuery getSavedQuery();
+  public void setSavedQuery(wt.query.SavedQuery) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "SavedQueryPrincipalLink.java"
+public class wt.query.SavedQueryPrincipalLink extends wt.query._SavedQueryPrincipalLink {
+  public wt.query.SavedQueryPrincipalLink();
+  public static wt.query.SavedQueryPrincipalLink newSavedQueryPrincipalLink(wt.org.WTPrincipal, wt.query.SavedQuery) throws wt.util.WTException;
+}
+
+Compiled from "SearchAttributeList.java"
+public class wt.query.SearchAttributeList implements wt.query.SearchAttributeListDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String NULL_PARAMETER;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.query.SearchAttributeList(java.util.Locale);
+  public wt.query.SearchAttributeList();
+  public void setLocale(java.util.Locale);
+  public java.util.Vector getPickList();
+  public java.util.Vector getPickValues();
+  public int getQueryType(java.lang.String) throws wt.util.WTException;
+  public java.util.Vector getQueryClass(int) throws wt.util.WTException;
+  public java.util.Vector getInputAttributes(int) throws wt.util.WTException;
+  public static java.util.Vector getPropertyDescriptors(java.util.Vector, java.lang.Class) throws wt.util.WTException;
+  public static java.util.Vector getPropertyDescriptors(java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public java.util.Vector getInputProcessing(int) throws wt.util.WTException;
+  public java.util.Vector getOutputAttributes(int) throws wt.util.WTException;
+  public java.util.Vector getOutputProcessing(int) throws wt.util.WTException;
+  public java.util.Vector[] getSortedPick();
+  public int[] getSortedQueryType(java.lang.String) throws wt.util.WTException;
+  public java.util.Vector getSortAttributes(int) throws wt.util.WTException;
+  public java.util.Vector getSortList(int) throws wt.util.WTException;
+  public java.util.Vector getAllSortAttributes(int) throws wt.util.WTException;
+  public java.lang.String getSortKey(int);
+  public java.lang.String setQueryResource(java.lang.String);
+  public java.lang.String getQueryResource();
+}
+
+Compiled from "SearchAttributeListDelegate.java"
+public interface wt.query.SearchAttributeListDelegate {
+  public abstract void setLocale(java.util.Locale);
+  public abstract java.util.Vector getPickList();
+  public abstract java.util.Vector getPickValues();
+  public abstract int getQueryType(java.lang.String) throws wt.util.WTException;
+  public abstract java.util.Vector getQueryClass(int) throws wt.util.WTException;
+  public abstract java.util.Vector getInputAttributes(int) throws wt.util.WTException;
+  public abstract java.util.Vector getInputProcessing(int) throws wt.util.WTException;
+  public abstract java.util.Vector getOutputAttributes(int) throws wt.util.WTException;
+  public abstract java.util.Vector getOutputProcessing(int) throws wt.util.WTException;
+  public abstract java.util.Vector[] getSortedPick();
+  public abstract int[] getSortedQueryType(java.lang.String) throws wt.util.WTException;
+  public abstract java.util.Vector getSortAttributes(int) throws wt.util.WTException;
+  public abstract java.util.Vector getSortList(int) throws wt.util.WTException;
+  public abstract java.util.Vector getAllSortAttributes(int) throws wt.util.WTException;
+  public abstract java.lang.String getSortKey(int);
+}
+
+Compiled from "SearchAttributeListFactory.java"
+public class wt.query.SearchAttributeListFactory implements wt.services.applicationcontext.ApplicationContextChild,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.SearchAttributeListFactory();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static wt.query.SearchAttributeListDelegate getSearchAttributeListDelegate(java.util.Locale);
+  public wt.services.applicationcontext.ApplicationContext getApplicationContext();
+  public void setApplicationContext(wt.services.applicationcontext.ApplicationContext) throws wt.util.WTPropertyVetoException;
+  public wt.services.applicationcontext.ApplicationContextServices getApplicationContextServices();
+}
+
+Compiled from "SearchCondition.java"
+public class wt.query.SearchCondition implements wt.query.WhereExpression,java.io.Externalizable {
+  public static final int NO_OUTER_JOIN;
+  public static final int LEFT_OUTER_JOIN;
+  public static final int RIGHT_OUTER_JOIN;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String EQUAL;
+  public static final java.lang.String NOT_EQUAL;
+  public static final java.lang.String LIKE;
+  public static final java.lang.String NOT_LIKE;
+  public static final java.lang.String GREATER_THAN;
+  public static final java.lang.String GREATER_THAN_OR_EQUAL;
+  public static final java.lang.String LESS_THAN;
+  public static final java.lang.String LESS_THAN_OR_EQUAL;
+  public static final java.lang.String IS_TRUE;
+  public static final java.lang.String IS_FALSE;
+  public static final java.lang.String IS_NULL;
+  public static final java.lang.String NOT_NULL;
+  public static final java.lang.String IN;
+  public static final java.lang.String BETWEEN;
+  public static final java.lang.String NOT_IN;
+  public static final java.lang.String NOT_BETWEEN;
+  public static final char PATTERN_MATCH_MULITPLE;
+  public static final char PATTERN_MATCH_SINGLE;
+  public static final int LEFT_FROM_INDEX;
+  public static final int RIGHT_FROM_INDEX;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getAttributeName();
+  public java.lang.String getOperator();
+  public java.lang.String getOption();
+  public void setOption(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public int getOuterJoin();
+  public void setOuterJoin(int) throws wt.util.WTPropertyVetoException;
+  public int[] getFromIndicies();
+  public int getLeftFromIndex();
+  public void setLeftFromIndex(int);
+  public int getRightFromIndex();
+  public void setRightFromIndex(int);
+  public java.util.List getCorrelatedClassAttributes();
+  public wt.query.RelationalExpression getLeftHandSide();
+  public wt.query.RelationalExpression getRightHandSide();
+  public wt.query.SearchCondition();
+  public wt.query.SearchCondition(wt.query.RelationalExpression, java.lang.String, wt.query.RelationalExpression) throws wt.query.QueryException;
+  public wt.query.SearchCondition(wt.query.RelationalExpression, java.lang.String) throws wt.query.QueryException;
+  public wt.query.SearchCondition(wt.query.RelationalExpression, java.lang.String, wt.query.RelationalExpression, int, int) throws wt.query.QueryException;
+  public boolean isJoinCondition();
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public int getFromCount();
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setAliases(java.lang.String[], int) throws wt.query.QueryException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector) throws wt.query.QueryException;
+  public int setFromIndicies(int[], int);
+  public java.util.List getClassAttributes();
+  public wt.query.WhereExpression getJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public boolean isAllJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public java.util.Set getJoinIndex();
+  public wt.query.WhereExpression getJoinConditions(wt.query.JoinIndex);
+  public boolean isAllOuterNonJoinConditions();
+  public java.lang.Object getBindParameterFrom(java.util.Vector);
+  public int setBindParameterIndicies(int);
+  public wt.query.WhereExpression getJoinConditions(java.util.Set);
+  public boolean isAllJoinConditions(java.util.Set);
+  public boolean isAllJoinConditions(wt.query.JoinIndex);
+  public wt.query.WhereExpression getJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public boolean isAllJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public wt.query.WhereExpression getJoinConditions(java.lang.String, int, boolean) throws wt.query.QueryException;
+  public void handleCorrelatedAttributes(java.util.Vector, java.util.Vector);
+  public java.lang.Object clone();
+  public static java.lang.String convertCaseInsensitiveConstant(java.lang.String, boolean);
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, wt.fc.ObjectIdentifier) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.String) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.String, boolean) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.Character) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, char) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String[], boolean) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String[], boolean, boolean) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.math.BigDecimal) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.Byte) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, byte) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.Double) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, double) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.Float) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, float) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.Integer) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, int) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.Long) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, long) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, long[]) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.Integer[], boolean) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, long[], boolean) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.Short) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, short) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.sql.Date) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.sql.Time) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.sql.Timestamp) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, boolean, wt.query.AttributeRange) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, wt.fc.EnumeratedType) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, java.lang.Enum) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, boolean) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.Class, java.lang.String) throws wt.query.QueryException;
+  public wt.query.SearchCondition(java.lang.Class, java.lang.String, java.lang.String, boolean) throws wt.query.QueryException;
+  public java.lang.String toString();
+}
+
+Compiled from "_SearchHistory.java"
+public abstract class wt.query._SearchHistory extends wt.fc.WTObject implements wt.type.TypeManaged,java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String XML_CRITERIA;
+  public static final java.lang.String CREATOR;
+  public static final java.lang.String SAVED_QUERY;
+  public static final java.lang.String SAVED_QUERY_REFERENCE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query._SearchHistory();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.xml.XMLLob getXmlCriteria();
+  public void setXmlCriteria(wt.xml.XMLLob) throws wt.util.WTPropertyVetoException;
+  public wt.org.WTPrincipalReference getCreator();
+  public void setCreator(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public wt.query.SavedQuery getSavedQuery();
+  public wt.fc.ObjectReference getSavedQueryReference();
+  public void setSavedQuery(wt.query.SavedQuery) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setSavedQueryReference(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "SearchHistory.java"
+public final class wt.query.SearchHistory extends wt.query._SearchHistory {
+  public wt.query.SearchHistory();
+  public static wt.query.SearchHistory newSearchHistory() throws wt.util.WTException;
+}
+
+Compiled from "SearchTask.java"
+public class wt.query.SearchTask implements wt.method.RemoteAccess,java.io.Externalizable {
+  public static final java.lang.String LATEST;
+  public static final java.lang.String ALL_VERSIONS;
+  public static final java.lang.String CHANGEABLE_VERSIONS;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.Class ADRefTYPE;
+  public static final boolean ON_DEMAND_PRP;
+  public wt.query.SearchTask();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getSearchFilter();
+  public void setSearchFilter(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.fc.QueryResult search(java.lang.Class, java.util.Vector, java.util.Vector, java.lang.String) throws wt.util.WTException;
+  public wt.fc.QueryResult search(java.util.Vector, java.util.Vector, java.util.Vector, java.lang.String) throws wt.util.WTException;
+  public wt.util.SortedEnumeration search(java.util.Vector, java.util.Hashtable, java.util.Vector, java.lang.String, java.util.Locale) throws wt.util.WTException;
+  public wt.fc.QueryResult search(java.lang.Class, java.util.Vector, java.util.Vector, java.lang.String, wt.query.SearchCondition[]) throws wt.util.WTException;
+  public wt.fc.QueryResult search(java.lang.Class, java.util.Vector, java.util.Vector, java.lang.String, wt.query.SearchCondition[], java.util.Vector) throws wt.util.WTException;
+  public wt.fc.QueryResult liteSearch(java.lang.Class, java.util.Vector, java.util.Vector, java.util.Vector, java.util.Locale, java.lang.String[]) throws wt.util.WTException;
+  public static wt.query.AttributeSearchSpecification getSearchSpecification(java.lang.String, java.lang.String, wt.introspection.ClassInfo, java.util.Locale) throws wt.util.WTException;
+  public wt.fc.QueryResult search(java.lang.Class, java.util.Vector, java.util.Vector, java.lang.String, wt.inf.container.WTContainer, java.util.Vector) throws wt.util.WTException;
+  public wt.fc.QueryResult search(java.util.Vector, java.util.Vector, java.util.Vector, java.lang.String, wt.inf.container.WTContainer, java.util.Vector) throws wt.util.WTException;
+  public wt.util.SortedEnumeration search(java.util.Vector, java.util.Hashtable, java.util.Vector, java.lang.String, java.util.Locale, wt.inf.container.WTContainer, java.util.Vector) throws wt.util.WTException;
+  public wt.fc.QueryResult search(java.lang.Class, java.util.Vector, java.util.Vector, java.lang.String, wt.query.SearchCondition[], wt.inf.container.WTContainer, java.util.Vector) throws wt.util.WTException;
+  public wt.fc.QueryResult search(java.lang.Class, java.util.Vector, java.util.Vector, java.lang.String, wt.query.SearchCondition[], java.util.Vector, wt.inf.container.WTContainer, java.util.Vector) throws wt.util.WTException;
+  public static boolean isEnumType(java.lang.Class);
+  public wt.query.QuerySpec create_query_spec(java.lang.Class, java.util.Vector) throws wt.util.WTException;
+  public static java.lang.String getAttributeValue(java.beans.PropertyDescriptor, wt.fc.WTObject, java.util.Locale);
+  public java.lang.String getQueryName(java.lang.Class, java.lang.String) throws wt.introspection.WTIntrospectionException;
+}
+
+Compiled from "SetOperator.java"
+public class wt.query.SetOperator extends wt.query.SQLOperator implements java.io.Serializable {
+  public static final wt.query.SetOperator UNION;
+  public static final wt.query.SetOperator UNION_ALL;
+  public static final wt.query.SetOperator INTERSECT;
+  public static final wt.query.SetOperator MINUS;
+}
+
+Compiled from "SQLClause.java"
+public interface wt.query.SQLClause extends java.lang.Cloneable {
+  public static final java.lang.String COUNT;
+  public abstract int getCount();
+  public abstract java.lang.String getClause(wt.query.FromClause, boolean, java.util.Vector, java.util.Vector) throws wt.query.QueryException;
+}
+
+Compiled from "SQLFunction.java"
+public class wt.query.SQLFunction implements wt.query.ColumnExpression,java.io.Externalizable {
+  public static final java.lang.String ABS;
+  public static final java.lang.String UPPER;
+  public static final java.lang.String LOWER;
+  public static final java.lang.String TO_CHAR;
+  public static final java.lang.String AVERAGE;
+  public static final java.lang.String MAXIMUM;
+  public static final java.lang.String MINIMUM;
+  public static final java.lang.String SUM;
+  public static final java.lang.String COUNT;
+  public static final java.lang.String TO_DATE;
+  public static final java.lang.String TRUNCATE;
+  public static final java.lang.String CEIL;
+  public static final java.lang.String FLOOR;
+  public static final java.lang.String LOG;
+  public static final java.lang.String MOD;
+  public static final java.lang.String ROUND;
+  public static final java.lang.String SIGN;
+  public static final java.lang.String LTRIM;
+  public static final java.lang.String RTRIM;
+  public static final java.lang.String SOUNDEX;
+  public static final java.lang.String LENGTH;
+  public static final java.lang.String SYSDATE;
+  public static final java.lang.String TO_NUMBER;
+  public static final java.lang.String NLSSORT;
+  public static final java.lang.String ADD;
+  public static final java.lang.String SUBTRACT;
+  public static final java.lang.String DIVIDE;
+  public static final java.lang.String MULTIPLY;
+  public static final java.lang.String GET_SECONDS;
+  public static final java.lang.String GET_MINUTES;
+  public static final java.lang.String GET_HOURS;
+  public static final java.lang.String GET_DAY;
+  public static final java.lang.String GET_MONTH;
+  public static final java.lang.String GET_YEAR;
+  public static final java.lang.String CONCAT;
+  public static final java.lang.String SUB_STRING;
+  public static final java.lang.String STDDEV;
+  public static final java.lang.String IN_STRING;
+  public static final java.lang.String NULL_VALUE;
+  public static final java.lang.String DECODE;
+  public static final java.lang.String BITAND;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String MATCH_STRING;
+  public static final java.lang.String MATCH_NUMBER;
+  public static final java.lang.String MATCH_TIMESTAMP;
+  public static final java.lang.String CONVERT;
+  public static final java.lang.String DATEDIFF;
+  public static final java.lang.String MINUTE_FMT;
+  public static final java.lang.String HOUR_FMT;
+  public static final java.lang.String DAY_FMT;
+  public static final java.lang.String MONTH_FMT;
+  public static final java.lang.String YEAR_FMT;
+  public static final int HOUR_PER_DAY;
+  public static final java.lang.String TIME_DIFFERENCE_IN_DAY;
+  public static final java.lang.String TIME_DIFFERENCE_IN_HOUR;
+  public static final java.lang.String TRUNC_FUNC;
+  public static final java.lang.String TO_DATE_FUNCTION;
+  public static final java.lang.String UPPER_FUNCTION;
+  public static final java.lang.Object DATE_SQL_FORMAT;
+  public static final java.lang.Object TIME_SQL_FORMAT;
+  public static final java.lang.Object TIMESTAMP_SQL_FORMAT;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getName();
+  public boolean isAggregate();
+  public int getMinimumArgumentCount();
+  public int getMaximumArgumentCount();
+  public static int getFunctionCount();
+  public wt.query.ClassAttribute getClassAttribute();
+  public void setClassAttribute(wt.query.ClassAttribute) throws wt.util.WTPropertyVetoException;
+  public boolean isUserDefined();
+  public java.util.Vector getArguments();
+  public void setArguments(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public wt.query.SQLFunction();
+  public wt.query.SQLFunction(java.lang.String);
+  public wt.query.SQLFunction(java.lang.String, wt.query.RelationalExpression);
+  public wt.query.SQLFunction(java.lang.String, wt.query.RelationalExpression, wt.query.RelationalExpression);
+  public static wt.query.SQLFunction newSQLFunction(java.lang.String) throws wt.query.QueryException;
+  public static java.util.Enumeration list();
+  public void setArgumentAt(wt.query.RelationalExpression, int) throws wt.util.WTPropertyVetoException;
+  public wt.query.ColumnExpression getArgumentAt(int);
+  public static java.util.Vector list(boolean, int, int);
+  public static wt.query.SQLFunction newSQLFunction(java.lang.String, wt.query.ColumnExpression) throws wt.query.QueryException;
+  public static wt.query.SQLFunction newSQLFunction(java.lang.String, wt.query.ColumnExpression, wt.query.ColumnExpression) throws wt.query.QueryException;
+  public static wt.query.SQLFunction newSQLFunction(java.lang.String, wt.query.ColumnExpression, wt.query.ColumnExpression, wt.query.ColumnExpression) throws wt.query.QueryException;
+  public static wt.query.SQLFunction newSQLFunction(java.lang.String, wt.query.ColumnExpression[]) throws wt.query.QueryException;
+  public void setArgumentAt(wt.query.ColumnExpression, int) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getColumnAlias();
+  public void setColumnAlias(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Class getJavaType() throws wt.util.WTException;
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public java.lang.String toString();
+}
+
+Compiled from "SQLOperator.java"
+public class wt.query.SQLOperator implements java.io.Serializable {
+  public java.lang.String getValue();
+  public java.lang.String toString();
+}
+
+Compiled from "SQLServerHint.java"
+public class wt.query.SQLServerHint {
+  public wt.query.SQLServerHint();
+  public java.lang.String getType();
+  public void setType(java.lang.String);
+  public java.lang.String getValue();
+  public void setValue(java.lang.String);
+  public java.lang.String getId();
+  public void setId(java.lang.String);
+}
+
+Compiled from "SQLServerHints.java"
+public class wt.query.SQLServerHints {
+  public wt.query.SQLServerHints();
+  public java.util.List<wt.query.SQLServerHint> getSQLServerHint();
+}
+
+Compiled from "SQLServerTableHint.java"
+public class wt.query.SQLServerTableHint implements java.lang.Cloneable,java.io.Externalizable,wt.query.QueryHint {
+  public wt.query.SQLServerTableHint();
+  public wt.query.SQLServerTableHint(java.lang.String, int, java.lang.String);
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public int getHintClassIndex();
+  public void setHintClassIndex(int);
+  public java.lang.String getHintValue();
+  public void setHintValue(java.lang.String);
+  public java.lang.String toString();
+  public java.lang.Object clone();
+  public static java.lang.String getTableHintAtIndex(java.util.ArrayList<wt.query.QueryHint>, int);
+  public java.lang.String getQueryHintType();
+  public java.lang.String getQueryHintValue();
+}
+
+Compiled from "StringSearch.java"
+public class wt.query.StringSearch extends wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public wt.query.StringSearch(java.lang.String, java.lang.String);
+  public wt.query.StringSearch(java.lang.String);
+}
+
+Compiled from "SubSelectExpression.java"
+public class wt.query.SubSelectExpression extends wt.query.AbstractSubSelectTableExpression implements wt.query.RelationalExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.util.List getCorrelatedClassAttributes();
+  public wt.query.SubSelectExpression();
+  public wt.query.SubSelectExpression(wt.pds.StatementSpec);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public boolean isTableExpression();
+  public void setTableExpression(boolean);
+  public java.lang.String getExpression(wt.pds.AttributeMapInfo, wt.pds.AccessControllerProcessor, java.lang.String, int, boolean, boolean, boolean) throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+}
+
+Compiled from "TableColumn.java"
+public class wt.query.TableColumn implements wt.query.ColumnExpression,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getTableName();
+  public void setTableName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getColumnName();
+  public void setColumnName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Class getJavaType() throws wt.util.WTException;
+  public void setJavaType(java.lang.Class) throws wt.util.WTPropertyVetoException;
+  public wt.query.TableColumn();
+  public wt.query.TableColumn(java.lang.String, java.lang.String);
+  public java.lang.String getColumnAlias();
+  public void setColumnAlias(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isAdvancedQuery() throws wt.util.WTException;
+  public boolean isAdvancedQueryEnabled();
+  public void setAdvancedQueryEnabled(boolean);
+  public int getFromCount();
+  public int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public int setFromAlias(java.lang.String[], int);
+  public java.lang.Object getBindParameter() throws wt.util.WTException;
+  public java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector, boolean) throws wt.query.QueryException;
+  public java.util.List getClassAttributes();
+  public java.lang.String toString();
+}
+
+Compiled from "TableExpression.java"
+public interface wt.query.TableExpression extends java.lang.Cloneable {
+  public static final java.lang.String TABLE_CLASS;
+  public static final java.lang.String BIND_PARAMETER;
+  public static final java.lang.String ACCESS_CONTROL_REQUIRED;
+  public static final java.lang.String DESCENDANTS_INCLUDED;
+  public static final java.lang.String ADVANCED_QUERY;
+  public static final java.lang.String ADVANCED_QUERY_ENABLED;
+  public static final java.lang.String USE_BIND;
+  public static final java.lang.String DEFAULT_SETTING;
+  public abstract java.lang.Class getTableClass();
+  public abstract java.lang.Object getBindParameter() throws wt.util.WTException;
+  public abstract boolean isAccessControlRequired();
+  public abstract void setAccessControlRequired(boolean);
+  public abstract boolean isDescendantsIncluded();
+  public abstract void setDescendantsIncluded(boolean);
+  public abstract boolean isAdvancedQuery() throws wt.util.WTException;
+  public abstract boolean isAdvancedQueryEnabled();
+  public abstract void setAdvancedQueryEnabled(boolean);
+  public abstract boolean isUseBind();
+  public abstract void setUseBind(boolean);
+  public abstract boolean isDefaultSetting();
+  public abstract java.util.Vector getTables() throws wt.query.QueryException;
+  public abstract java.lang.String getExpression(wt.pds.AttributeMapInfo, wt.pds.AccessControllerProcessor, java.lang.String, int, boolean, boolean, boolean) throws wt.util.WTException;
+  public abstract boolean isAccessControlled() throws wt.util.WTException;
+  public abstract boolean isAutoNavigate() throws wt.util.WTException;
+  public abstract java.lang.String getJoinCondition(java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public abstract wt.pds.ItemBuilder getColumnAccessItemBuilder(java.lang.Class, int) throws wt.pom.PersistenceException;
+  public abstract void appendClassAttribute(wt.query.ClassAttribute);
+  public abstract java.lang.Class[] getValidClasses() throws wt.util.WTException;
+  public abstract void columnsReset();
+  public abstract boolean isUseViewTableAlias();
+  public abstract java.lang.Object clone();
+}
+
+Compiled from "TimestampRangeSearch.java"
+public class wt.query.TimestampRangeSearch extends wt.query.AttributeRangeSearch implements java.io.Serializable {
+  public wt.query.TimestampRangeSearch(java.lang.String, java.lang.String);
+  public wt.query.TimestampRangeSearch(java.lang.String);
+  public void setValue(java.lang.String, java.lang.String) throws wt.util.WTPropertyVetoException;
+  public void setValue(java.sql.Timestamp, java.sql.Timestamp) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+  public java.lang.String toString();
+}
+
+Compiled from "TimestampSearch.java"
+public class wt.query.TimestampSearch extends wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public wt.query.TimestampSearch(java.lang.String, java.lang.String);
+  public wt.query.TimestampSearch(java.lang.String);
+  public void setValue(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public void setValue(java.sql.Timestamp) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+  public void setValue(java.lang.String, java.util.Locale) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "TrueWhereExpression.java"
+public class wt.query.TrueWhereExpression extends wt.query.SearchCondition {
+  public static wt.query.TrueWhereExpression getInstance();
+}
+
+Compiled from "WhereClause.java"
+public class wt.query.WhereClause extends wt.query.ConditionsClause implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.query.WhereClause();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Object append(wt.query.WhereExpression, wt.query.TableExpression[], java.lang.String[]) throws wt.query.QueryException;
+  public wt.query.WhereClause getJoinWhereClause(java.lang.String) throws wt.query.QueryException;
+  public wt.query.WhereClause getJoinWhereClause(java.lang.String, int) throws wt.query.QueryException;
+  public java.lang.Object clone();
+}
+
+Compiled from "WhereExpression.java"
+public interface wt.query.WhereExpression extends java.lang.Cloneable {
+  public static final java.lang.String BIND_PARAMETER;
+  public static final java.lang.String FROM_COUNT;
+  public static final java.lang.String FROM_INDICIES;
+  public static final java.lang.String ADVANCED_QUERY;
+  public static final java.lang.String CORRELATED_CLASS_ATTRIBUTES;
+  public static final java.lang.String ADVANCED_QUERY_ENABLED;
+  public abstract java.lang.Object getBindParameter() throws wt.util.WTException;
+  public abstract int getFromCount();
+  public abstract int[] getFromIndicies();
+  public abstract boolean isAdvancedQuery() throws wt.util.WTException;
+  public abstract java.util.List getCorrelatedClassAttributes();
+  public abstract boolean isAdvancedQueryEnabled();
+  public abstract void setAdvancedQueryEnabled(boolean);
+  public abstract int validate(wt.query.TableExpression[], int) throws wt.query.QueryException;
+  public abstract int setAliases(java.lang.String[], int) throws wt.query.QueryException;
+  public abstract java.lang.String getExpression(boolean, java.util.Vector, java.util.Vector) throws wt.query.QueryException;
+  public abstract int setFromIndicies(int[], int);
+  public abstract java.util.List getClassAttributes();
+  public abstract wt.query.WhereExpression getJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public abstract boolean isAllJoinConditions(java.lang.String) throws wt.query.QueryException;
+  public abstract java.util.Set getJoinIndex();
+  public abstract wt.query.WhereExpression getJoinConditions(wt.query.JoinIndex);
+  public abstract boolean isAllOuterNonJoinConditions();
+  public abstract java.lang.Object getBindParameterFrom(java.util.Vector);
+  public abstract int setBindParameterIndicies(int);
+  public abstract wt.query.WhereExpression getJoinConditions(java.util.Set);
+  public abstract boolean isAllJoinConditions(java.util.Set);
+  public abstract boolean isAllJoinConditions(wt.query.JoinIndex);
+  public abstract wt.query.WhereExpression getJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public abstract boolean isAllJoinConditions(java.lang.String, boolean) throws wt.query.QueryException;
+  public abstract wt.query.WhereExpression getJoinConditions(java.lang.String, int, boolean) throws wt.query.QueryException;
+  public abstract void handleCorrelatedAttributes(java.util.Vector, java.util.Vector);
+  public abstract java.lang.Object clone();
+}
+
+Compiled from "WindchillSearchService.java"
+public class wt.query.WindchillSearchService implements wt.method.RemoteAccess,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String DELIMITER_CHARACTER;
+  public wt.query.WindchillSearchService();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.util.Enumeration getResultSet(java.lang.String, java.lang.String, java.lang.String[], java.util.Locale) throws wt.util.WTException;
+  public void setSearchFilter(java.lang.String) throws wt.util.WTException;
+}
+

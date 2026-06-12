@@ -1,0 +1,1413 @@
+// ================================================================
+// 包: wt.access
+// 类总数: 141
+// 来源: /ptc/Windchill_11.0/Windchill/codebase/wt/access
+// ================================================================
+
+Compiled from "_AccessControlConflictType.java"
+public abstract class wt.access._AccessControlConflictType extends wt.conflict.ConflictType {
+  public wt.access._AccessControlConflictType();
+  public static wt.access.AccessControlConflictType newAccessControlConflictType(int) throws java.lang.IllegalAccessException;
+  public static wt.access.AccessControlConflictType toAccessControlConflictType(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.access.AccessControlConflictType getAccessControlConflictTypeDefault();
+  public static wt.access.AccessControlConflictType[] getAccessControlConflictTypeSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "AccessControlConflictType.java"
+public class wt.access.AccessControlConflictType extends wt.access._AccessControlConflictType {
+  public static final wt.conflict.ConflictType OWNER_LOSING_ACCESS;
+}
+
+Compiled from "AccessControlEvent.java"
+public class wt.access.AccessControlEvent extends wt.events.KeyedEvent implements java.io.Serializable {
+  public static final java.lang.String MODIFY_SECURITY_LABELS;
+  public static final java.lang.String DELETE_POLICY_RULE;
+  public static final java.lang.String NOT_AUTHORIZED;
+  public wt.org.WTPrincipal getUser();
+  public void setUser(wt.org.WTPrincipal);
+  public wt.access.AccessPermission getPermission();
+  public void setPermission(wt.access.AccessPermission);
+  public java.lang.String getMessage();
+  public void setMessage(java.lang.String);
+  public static java.lang.String generateEventKey(java.lang.String);
+  public wt.access.AccessControlEvent(java.lang.String, java.lang.Object);
+  public wt.events.KeyedEvent[] toSingleObjectEvents() throws wt.util.WTException;
+  public wt.events.KeyedEvent toMultiObjectEvent();
+}
+
+Compiled from "AccessControlException.java"
+public class wt.access.AccessControlException extends wt.util.WTException implements java.io.Serializable {
+  public wt.access.AccessControlException();
+  public wt.access.AccessControlException(java.lang.String);
+  public wt.access.AccessControlException(java.lang.Exception);
+  public wt.access.AccessControlException(java.lang.Exception, java.lang.String);
+  public wt.access.AccessControlException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "AccessControlHelper.java"
+public class wt.access.AccessControlHelper implements java.io.Externalizable {
+  public static final java.lang.Class SURROGATE_CLASS;
+  public static final wt.access.AccessControlManager manager;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access.AccessControlHelper();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static boolean hasPermissions(wt.access.AdHocControlled);
+  public static wt.access.AccessPermissionSet getApplicablePermissions(java.lang.Class);
+}
+
+Compiled from "_AccessControlled.java"
+public interface wt.access._AccessControlled extends wt.fc.NetFactor {
+}
+
+Compiled from "AccessControlled.java"
+public interface wt.access.AccessControlled extends wt.access._AccessControlled {
+}
+
+Compiled from "AccessControlledVerifierDelegate.java"
+public class wt.access.AccessControlledVerifierDelegate implements wt.verification.Verifier {
+  public wt.access.AccessControlledVerifierDelegate();
+  public boolean verify(wt.fc.Persistable) throws wt.util.WTException, wt.util.WTInvalidParameterException;
+  public boolean verify(wt.fc.collections.WTCollection) throws wt.util.WTException, wt.util.WTInvalidParameterException;
+}
+
+Compiled from "_AccessControlList.java"
+public interface wt.access._AccessControlList extends wt.fc.Persistable {
+}
+
+Compiled from "AccessControlList.java"
+public interface wt.access.AccessControlList extends wt.access._AccessControlList {
+}
+
+Compiled from "AccessControlManager.java"
+public interface wt.access.AccessControlManager {
+  public abstract boolean checkAccess(java.lang.Object, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract void checkAccess(wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract void checkAccess(wt.admin.AdminDomainRef, java.lang.String, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTKeyedHashMap getAccess(wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTKeyedHashMap getAccess(wt.org.WTPrincipal, wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract boolean hasAccess(java.lang.Object, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract boolean hasAccess(wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract boolean hasAccess(wt.org.WTPrincipal, java.lang.Object, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract boolean hasAccess(wt.org.WTPrincipal, wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract boolean hasAccess(wt.org.WTPrincipal, java.lang.String, wt.admin.AdminDomainRef, wt.lifecycle.State, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract wt.fc.ObjectVectorIfc filterObjects(wt.fc.ObjectVectorIfc, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult filterObjects(wt.fc.QueryResult, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTSet filterObjects(wt.org.WTPrincipal, wt.fc.collections.WTSet, wt.access.AccessPermissionSet) throws wt.util.WTException;
+  public abstract wt.access.AccessControlRule createAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, boolean, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet) throws wt.util.WTException;
+  public abstract void createAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet) throws wt.util.WTException;
+  public abstract void deleteAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, boolean) throws wt.util.WTException;
+  public abstract void deleteAccessControlRules(wt.admin.AdminDomainRef) throws wt.util.WTException;
+  public abstract void deleteAccessControlRules(java.util.List<wt.access.AccessControlRule>) throws wt.util.WTException;
+  public abstract wt.access.AccessControlRule getAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, boolean) throws wt.util.WTException;
+  public abstract java.util.Collection<wt.access.AccessControlRule> getAccessControlRules(wt.admin.AdminDomainRef) throws wt.util.WTException;
+  public abstract wt.access.AccessControlRule updateAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, boolean, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet) throws wt.util.WTException;
+  public abstract wt.access.PolicyAcl getPolicyAcl(wt.access.AccessSelector) throws wt.util.WTException;
+  public abstract wt.access.AccessPolicyRule getAccessPolicyRule(wt.access.AccessSelector) throws wt.util.WTException;
+  public abstract java.util.Enumeration getAccessPolicyRules(wt.admin.AdminDomainRef) throws wt.util.WTException;
+  public abstract java.util.Hashtable getSurrogateAttributes(java.lang.Class) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled addPermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled addPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled addPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled copyPermissions(wt.access.AdHocControlled, wt.access.AdHocControlled, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled copyPermissions(wt.access.AdHocControlled, wt.access.AdHocControlled, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract wt.access.AccessPermissionSet getAdminLockRestrictedPermissions(wt.org.WTPrincipal, wt.fc.adminlock.AdministrativelyLockable, boolean) throws wt.util.WTException;
+  public abstract wt.access.AccessPermissionSet getPermissions(wt.org.WTPrincipal, boolean, wt.access.AccessControlled) throws wt.util.WTException;
+  public abstract wt.access.AccessPermissionSet getPermissions(wt.org.WTPrincipal, wt.access.AccessControlled) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTKeyedHashMap getPermissions(wt.org.WTPrincipal, wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract wt.util.EnumeratorVector getPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract wt.util.EnumeratorVector getPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract wt.access.AccessPermissionSet getPermissionsForType(java.lang.String) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled removePermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled removePermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled removePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled removePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled removePermissions(wt.access.AdHocControlled, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled removePermissions(wt.access.AdHocControlled, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled setPermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled setPermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled setPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled setPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract java.lang.String showPermissions(wt.access.AdHocControlled) throws wt.util.WTException;
+  public abstract java.util.Enumeration getEntries(wt.access.AccessControlList) throws wt.util.WTException;
+  public abstract void emitAccessEvent(java.lang.String, java.lang.Object, wt.access.AccessPermission, wt.util.WTMessage) throws wt.util.WTException;
+  public abstract java.util.Map<java.lang.String, java.lang.String> getDefinedSecurityLabels(java.lang.String) throws wt.util.WTException;
+  public abstract java.lang.String getSecurityLabel(wt.access.SecurityLabeled, java.lang.String) throws wt.util.WTException;
+  public abstract java.lang.String getSecurityLabel(java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract java.util.Map<java.lang.String, java.lang.String> getSecurityLabels(wt.access.SecurityLabeled) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTKeyedMap getSecurityLabels(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract java.util.Map<java.lang.String, java.lang.String> getSecurityLabels(java.lang.String) throws wt.util.WTException;
+  public abstract java.lang.String getSecurityLabelsStringRepresentation(wt.access.SecurityLabeled) throws wt.util.WTException;
+  public abstract boolean showSecurityLabelsGlyph(wt.access.SecurityLabeled) throws wt.util.WTException;
+  public abstract java.util.ArrayList<wt.access.SecurityLabeledDownloadAcknowledgment> getSecurityLabeledDownloadAcknowledgments(wt.access.SecurityLabeled, wt.org.WTPrincipal) throws wt.util.WTException;
+  public abstract java.util.ArrayList<wt.access.SecurityLabeledDownloadAcknowledgment> getSecurityLabeledDownloadAcknowledgments(wt.access.SecurityLabeled) throws wt.util.WTException;
+}
+
+Compiled from "AccessControlManagerSvr.java"
+public interface wt.access.AccessControlManagerSvr {
+  public abstract java.util.Collection<wt.access.AccessDetails> getAccessDetails(wt.org.WTPrincipal, boolean, wt.access.AccessControlled) throws wt.util.WTException;
+  public abstract java.util.ArrayList<java.lang.String> logAccessDetails(wt.org.WTPrincipal, wt.access.AccessControlled) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection getAdHocEntries(wt.access.AdHocControlled, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void getAclEntries(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, boolean, wt.fc.ResultProcessor) throws wt.util.WTException;
+  public abstract void getAclEntries(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, long, boolean, wt.fc.ResultProcessor) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection getAdHocEntries(wt.access.AdHocControlled, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract java.util.Map<wt.access.AccessTableRowPrincipal, wt.access.AccessTableRowPermissions> getAccessTableRowData(wt.org.WTPrincipal, wt.access.AccessControlled, wt.fc.collections.WTCollection, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract java.util.Map<wt.access.AccessTableRowPrincipal, wt.access.AccessTableRowPermissions> getAccessTableRowData(wt.org.WTPrincipal, wt.access.AccessControlled, wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract java.util.Map<wt.access.AccessTableRowPrincipal, wt.access.AccessTableRowPermissions> getAccessTableRowDataForRules(wt.org.WTPrincipal, wt.access.AccessControlled, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract java.util.Map<wt.access.AccessTableRowPrincipal, wt.access.AccessTableRowPermissions> getAccessTableRowDataForRules(wt.org.WTPrincipal, wt.access.AccessControlled, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract java.util.Collection<wt.access.AccessControlRule> getAccessControlRules(wt.admin.AdminDomainRef, boolean) throws wt.util.WTException;
+  public abstract java.util.Collection<wt.access.AccessControlRule> getAccessControlRules(wt.admin.AdminDomainRef, java.lang.String, wt.admin.PolicyState, wt.org.WTPrincipalReference, java.lang.Boolean, boolean) throws wt.util.WTException;
+  public abstract wt.access.PolicyAcl getPolicyAcl(wt.access.AccessControlled) throws wt.util.WTException;
+  public abstract void createAllRule(wt.admin.AdminDomainRef, java.lang.String, wt.org.WTPrincipalReference) throws wt.util.WTException;
+  public abstract void deleteAccessControlRules(wt.fc.collections.WTKeyedHashMap, wt.access.AccessControlManagerSvr$DeleteResolution) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public abstract void addPermission(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void addPermission(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract void addPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void addPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract void addPermissions(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void addPermissions(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract void changePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void changePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract void changePermissions(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void changePermissions(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract wt.access.AdHocControlled copyPermissions(wt.access.AdHocControlled, wt.access.AdHocControlled) throws wt.util.WTException;
+  public abstract void copyPermissions(wt.fc.collections.WTValuedMap) throws wt.util.WTException;
+  public abstract void copyPermissions(wt.access.AdHocControlled, wt.fc.collections.WTCollection, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void copyPermissions(wt.access.AdHocControlled, wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract void reassignPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.org.WTPrincipalReference, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void reassignPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.org.WTPrincipalReference, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract void removePermission(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void removePermission(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract void removePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void removePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract void removePermissions(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void removePermissions(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public abstract void setPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void setPermissions(java.util.List, java.util.List, java.util.List, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public abstract void copySecurityLabels(wt.access.SecurityLabeled, wt.access.SecurityLabeled) throws wt.util.WTException;
+  public abstract void copySecurityLabels(wt.fc.collections.WTValuedMap) throws wt.util.WTException;
+  public abstract java.util.Map<java.lang.String, java.lang.Boolean> getEditableStatusForSecurityLabels(wt.org.WTPrincipal, wt.access.SecurityLabeled) throws wt.util.WTException;
+  public abstract boolean isRestrictedBySecurityLabel(wt.org.WTPrincipal, boolean, wt.access.SecurityLabeled, java.lang.String) throws wt.util.WTException;
+  public abstract boolean isRestrictedBySecurityLabels(wt.org.WTPrincipal, wt.access.SecurityLabeled) throws wt.util.WTException;
+  public abstract boolean isRestrictedBySecurityLabels(wt.org.WTPrincipal, boolean, wt.access.SecurityLabeled) throws wt.util.WTException;
+  public abstract boolean isRestrictedBySecurityLabelValue(wt.org.WTPrincipal, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract void setSecurityLabel(wt.access.SecurityLabeled, java.lang.String, java.lang.String, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public abstract void setSecurityLabel(wt.fc.collections.WTCollection, java.lang.String, java.lang.String, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public abstract void setSecurityLabels(wt.access.SecurityLabeled, java.util.Map<java.lang.String, java.lang.String>, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public abstract void setSecurityLabels(wt.access.SecurityLabeled, java.lang.String, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public abstract void setSecurityLabels(wt.fc.collections.WTCollection, java.util.Map<java.lang.String, java.lang.String>, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public abstract void setSecurityLabels(wt.fc.collections.WTKeyedMap, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public abstract void syncSecurityLabels(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public abstract void logNotAuthorized(wt.access.AccessControlled, wt.org.WTPrincipal, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract void createAccessControlRules(java.util.List<wt.access.AccessControlRule>) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public abstract java.util.List<wt.access.AccessControlRule> findAccessControlRules(java.util.List<wt.access.AccessControlRule>) throws wt.util.WTException, wt.query.QueryException, wt.util.WTPropertyVetoException;
+  public abstract void updateAccessControlRules(java.util.List<wt.access.AccessControlRule>) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+}
+
+Compiled from "AccessControlRule.java"
+public class wt.access.AccessControlRule implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.admin.AdminDomainRef getDomainRef();
+  public java.lang.String getTypeId();
+  public wt.lifecycle.State getState();
+  public boolean isAllExceptPrincipal();
+  public void setAllExceptPrincipal(boolean);
+  public wt.org.WTPrincipalReference getPrincipalRef();
+  public wt.access.AccessPermissionSet getGrantPermissions();
+  public void setGrantPermissions(wt.access.AccessPermissionSet);
+  public wt.access.AccessPermissionSet getDenyPermissions();
+  public void setDenyPermissions(wt.access.AccessPermissionSet);
+  public wt.access.AccessPermissionSet getAbsoluteDenyPermissions();
+  public void setAbsoluteDenyPermissions(wt.access.AccessPermissionSet);
+  public wt.fc.ObjectIdentifier getGrantEntryId();
+  public void setGrantEntryId(wt.fc.ObjectIdentifier);
+  public wt.fc.ObjectIdentifier getDenyEntryId();
+  public void setDenyEntryId(wt.fc.ObjectIdentifier);
+  public wt.fc.ObjectIdentifier getAbsoluteDenyEntryId();
+  public void setAbsoluteDenyEntryId(wt.fc.ObjectIdentifier);
+  public wt.access.AccessControlRule();
+  public wt.access.AccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference);
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String toString();
+}
+
+Compiled from "AccessControlRuleDisplayIdentityDelegate.java"
+public class wt.access.AccessControlRuleDisplayIdentityDelegate implements wt.identity.DisplayIdentificationDelegate {
+  public wt.access.AccessControlRuleDisplayIdentityDelegate();
+  public void initialize(java.lang.Object);
+  public java.lang.String[] getAttributes();
+  public wt.util.LocalizableMessage getDisplayType();
+  public wt.util.LocalizableMessage getDisplayIdentifier();
+  public wt.identity.DisplayIdentity getDisplayIdentity();
+}
+
+Compiled from "AccessControlRuleSelector.java"
+class wt.access.AccessControlRuleSelector implements java.io.Externalizable {
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.access.AccessControlRuleSelector(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, boolean, wt.org.WTPrincipalReference);
+  public wt.access.AccessControlRuleSelector();
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+}
+
+Compiled from "AccessControlServerHelper.java"
+public class wt.access.AccessControlServerHelper implements java.io.Externalizable {
+  public static final wt.access.AccessControlManagerSvr manager;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.Object ACCESS_CONTROL_ALREADY_SET;
+  public wt.access.AccessControlServerHelper();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static void disableNotAuthorizedAudit();
+  public static boolean isNotAuthorizedAuditEnabled();
+  public static void reenableNotAuthorizedAudit();
+  public static wt.util.EnumeratorVector getAclEntries(wt.access.PolicyAcl) throws wt.util.WTException;
+  public static wt.query.QuerySpec createGetAclEntriesQuerySpec(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, boolean) throws wt.util.WTException;
+  public static wt.query.QuerySpec createGetAclEntriesQuerySpec(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, long, boolean) throws wt.util.WTException;
+}
+
+Compiled from "_AccessControlSurrogate.java"
+public abstract class wt.access._AccessControlSurrogate implements wt.access.AdHocControlled,wt.access.AccessControlled,wt.admin.DomainAdministered,wt.ownership.Ownable,wt.lifecycle.LifeCycleManaged,wt.type.Typed,wt.access.SecurityLabeled,wt.access.PolicyAccessControlled,wt.inf.container.WTContained,wt.vc.Iterated,wt.vc.wip.Workable,wt.vc.Versioned,wt.vc.views.ViewManageable,java.io.Externalizable {
+  public static final java.lang.String TARGET_CLASS_NAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._AccessControlSurrogate();
+  public java.lang.String getTargetClassName();
+  public void setTargetClassName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.vc.Mastered getMaster();
+  public wt.fc.ObjectReference getMasterReference();
+  public void setMaster(wt.vc.Mastered) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setMasterReference(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public wt.access.AclEntrySet getEntrySet();
+  public void setEntrySet(wt.access.AclEntrySet);
+  public wt.fc.PersistInfo getPersistInfo();
+  public void setPersistInfo(wt.fc.PersistInfo);
+  public wt.fc.adminlock.AdministrativeLock getAdministrativeLock();
+  public void setAdministrativeLock(wt.fc.adminlock.AdministrativeLock) throws wt.util.WTPropertyVetoException;
+  public boolean isInheritedDomain();
+  public void setInheritedDomain(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.admin.AdminDomainRef getDomainRef();
+  public void setDomainRef(wt.admin.AdminDomainRef);
+  public wt.ownership.Ownership getOwnership();
+  public void setOwnership(wt.ownership.Ownership);
+  public wt.lifecycle.LifeCycleState getState();
+  public void setState(wt.lifecycle.LifeCycleState) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getLifeCycleName();
+  public wt.lifecycle.State getLifeCycleState();
+  public boolean isLifeCycleAtGate();
+  public wt.lifecycle.LifeCycleTemplateReference getLifeCycleTemplate();
+  public boolean isLifeCycleBasic();
+  public wt.team.TeamTemplateReference getTeamTemplateId();
+  public void setTeamTemplateId(wt.team.TeamTemplateReference) throws wt.util.WTPropertyVetoException;
+  public wt.team.TeamReference getTeamId();
+  public void setTeamId(wt.team.TeamReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getTeamName();
+  public java.lang.String getTeamIdentity();
+  public java.lang.String getTeamTemplateName();
+  public java.lang.String getTeamTemplateIdentity();
+  public wt.type.TypeDefinitionReference getTypeDefinitionReference();
+  public void setTypeDefinitionReference(wt.type.TypeDefinitionReference) throws wt.util.WTPropertyVetoException;
+  public wt.iba.value.AttributeContainer getAttributeContainer();
+  public void setAttributeContainer(wt.iba.value.AttributeContainer);
+  public wt.access.SecurityLabels getSecurityLabels();
+  public void setSecurityLabels(wt.access.SecurityLabels);
+  public java.lang.String getContainerName();
+  public wt.inf.container.WTContainer getContainer();
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainer(wt.inf.container.WTContainer) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public wt.vc.ControlBranch getControlBranch();
+  public void setControlBranch(wt.vc.ControlBranch) throws wt.util.WTPropertyVetoException;
+  public wt.vc.IterationInfo getIterationInfo();
+  public void setIterationInfo(wt.vc.IterationInfo) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getIterationNote();
+  public java.lang.String getCreatorEMail();
+  public java.lang.String getCreatorName();
+  public java.lang.String getCreatorFullName();
+  public wt.org.WTPrincipalReference getModifier();
+  public java.lang.String getModifierEMail();
+  public java.lang.String getModifierName();
+  public java.lang.String getModifierFullName();
+  public wt.vc.IterationIdentifier getIterationIdentifier();
+  public long getBranchIdentifier();
+  public boolean isLatestIteration();
+  public wt.org.WTPrincipalReference getCreator();
+  public wt.vc.wip.CheckoutInfo getCheckoutInfo();
+  public void setCheckoutInfo(wt.vc.wip.CheckoutInfo) throws wt.util.WTPropertyVetoException;
+  public wt.locks.Lock getLock();
+  public void setLock(wt.locks.Lock) throws wt.util.WTPropertyVetoException;
+  public boolean isLocked();
+  public java.sql.Timestamp getLockDate();
+  public java.lang.String getLockNote();
+  public wt.org.WTPrincipalReference getLocker();
+  public java.lang.String getLockerEMail();
+  public java.lang.String getLockerName();
+  public java.lang.String getLockerFullName();
+  public wt.vc.VersionInfo getVersionInfo();
+  public void setVersionInfo(wt.vc.VersionInfo) throws wt.util.WTPropertyVetoException;
+  public wt.vc.VersionIdentifier getVersionIdentifier();
+  public wt.vc.views.ViewReference getView();
+  public void setView(wt.vc.views.ViewReference);
+  public wt.vc.views.Variation1 getVariation1();
+  public void setVariation1(wt.vc.views.Variation1);
+  public wt.vc.views.Variation2 getVariation2();
+  public void setVariation2(wt.vc.views.Variation2);
+  public java.lang.String getViewName();
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "AccessControlSurrogate.java"
+public class wt.access.AccessControlSurrogate extends wt.access._AccessControlSurrogate {
+  public wt.access.AccessControlSurrogate();
+  public static wt.access.AccessControlSurrogate newAccessControlSurrogate() throws wt.util.WTException;
+  public java.lang.String getIdentity();
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+  public wt.type.TypeDefinitionInfo getTypeDefinitionInfo();
+  public java.lang.Object getValue();
+  public void setValue(java.lang.String, java.lang.String);
+  public java.lang.String getFlexTypeIdPath();
+}
+
+Compiled from "_AccessControlSurrogateMaster.java"
+public abstract class wt.access._AccessControlSurrogateMaster implements wt.vc.Mastered,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._AccessControlSurrogateMaster();
+  public java.lang.String getSeries();
+  public void setSeries(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.fc.PersistInfo getPersistInfo();
+  public void setPersistInfo(wt.fc.PersistInfo);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "AccessControlSurrogateMaster.java"
+public class wt.access.AccessControlSurrogateMaster extends wt.access._AccessControlSurrogateMaster {
+  public wt.access.AccessControlSurrogateMaster();
+  public static wt.access.AccessControlSurrogateMaster newAccessControlSurrogateMaster() throws wt.util.WTException;
+  public java.lang.String getIdentity();
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "AccessControlUtilities.java"
+public final class wt.access.AccessControlUtilities {
+  public wt.access.AccessControlUtilities();
+}
+
+Compiled from "AccessDetails.java"
+public final class wt.access.AccessDetails implements java.io.Serializable {
+  public wt.access.AdHocAccessKey getOwnerKey();
+  public long getOwnerId();
+  public wt.org.WTPrincipalReference getPrincipalReference();
+  public boolean isAllExceptPrincipal();
+  public wt.access.AccessPermissionSet getGrantPermissionSet();
+  public wt.access.AccessPermissionSet getDenyPermissionSet();
+  public wt.access.AccessPermissionSet getAbsoluteDenyPermissionSet();
+  public boolean isAdHocRule();
+}
+
+Compiled from "_AccessPermission.java"
+public abstract class wt.access._AccessPermission extends wt.fc.EnumeratedType {
+  public wt.access._AccessPermission();
+  public static wt.access.AccessPermission newAccessPermission(int) throws java.lang.IllegalAccessException;
+  public static wt.access.AccessPermission toAccessPermission(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.access.AccessPermission getAccessPermissionDefault();
+  public static wt.access.AccessPermission[] getAccessPermissionSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "AccessPermission.java"
+public class wt.access.AccessPermission extends wt.access._AccessPermission {
+  public static final wt.access.AccessPermission ALL;
+  public static final wt.access.AccessPermission READ;
+  public static final wt.access.AccessPermission DOWNLOAD;
+  public static final wt.access.AccessPermission MODIFY;
+  public static final wt.access.AccessPermission MODIFY_CONTENT;
+  public static final wt.access.AccessPermission MODIFY_IDENTITY;
+  public static final wt.access.AccessPermission MODIFY_SECURITY_LABELS;
+  public static final wt.access.AccessPermission CREATE_BY_MOVE;
+  public static final wt.access.AccessPermission CREATE;
+  public static final wt.access.AccessPermission SET_STATE;
+  public static final wt.access.AccessPermission REVISE;
+  public static final wt.access.AccessPermission NEW_VIEW_VERSION;
+  public static final wt.access.AccessPermission CHANGE_DOMAIN;
+  public static final wt.access.AccessPermission CHANGE_CONTEXT;
+  public static final wt.access.AccessPermission CHANGE_PERMISSIONS;
+  public static final wt.access.AccessPermission DELETE;
+  public static final wt.access.AccessPermission ADMINISTRATIVE;
+  public static wt.access.AccessPermission toAccessPermission(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static long getPermissionMask(wt.access.AccessPermission);
+  public static long getPermissionMask(java.util.Collection);
+  public static wt.util.EnumeratorVector getPermissions(long);
+}
+
+Compiled from "AccessPermissionSet.java"
+public class wt.access.AccessPermissionSet extends java.util.AbstractSet implements java.io.Serializable {
+  public static final wt.access.AccessPermissionSet READ_ONLY_SHARE_PERMISSIONS;
+  public static final wt.access.AccessPermissionSet NON_VIEW_PERMISSIONS;
+  public wt.access.AccessPermissionSet();
+  public wt.access.AccessPermissionSet(wt.access.AccessPermission);
+  public boolean add(wt.access.AccessPermission);
+  public boolean addAll(wt.access.AccessPermissionSet);
+  public boolean contains(wt.access.AccessPermission);
+  public java.lang.String getDisplay();
+  public java.lang.String getDisplay(java.util.Locale);
+  public java.lang.String getOrderedDisplay(java.util.Locale);
+  public wt.access.AccessPermissionSet getIntersection(wt.access.AccessPermissionSet);
+  public boolean includes(wt.access.AccessPermission);
+  public boolean includesAll(wt.access.AccessPermissionSet);
+  public boolean isEmpty();
+  public java.util.Iterator iterator();
+  public boolean remove(java.lang.Object) throws java.lang.UnsupportedOperationException;
+  public int size();
+}
+
+Compiled from "_AccessPermissionType.java"
+public abstract class wt.access._AccessPermissionType extends wt.fc.EnumeratedType {
+  public wt.access._AccessPermissionType();
+  public static wt.access.AccessPermissionType newAccessPermissionType(int) throws java.lang.IllegalAccessException;
+  public static wt.access.AccessPermissionType toAccessPermissionType(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.access.AccessPermissionType getAccessPermissionTypeDefault();
+  public static wt.access.AccessPermissionType[] getAccessPermissionTypeSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "AccessPermissionType.java"
+public class wt.access.AccessPermissionType extends wt.access._AccessPermissionType {
+  public static final wt.access.AccessPermissionType GRANT;
+  public static final java.lang.String GRANT_SYMBOL;
+  public static final wt.access.AccessPermissionType DENY;
+  public static final java.lang.String DENY_SYMBOL;
+  public static final wt.access.AccessPermissionType ABSOLUTE_DENY;
+  public static final java.lang.String ABSOLUTE_DENY_SYMBOL;
+}
+
+Compiled from "AccessPolicy.java"
+public class wt.access.AccessPolicy extends wt.fc.Item implements java.io.Externalizable {
+  public static final java.lang.String POLICY_OWNER_REF;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access.AccessPolicy();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public java.lang.String getConceptualClassname();
+  public wt.fc.ObjectReference getPolicyOwnerRef();
+  public void setPolicyOwnerRef(wt.fc.ObjectReference);
+  public static wt.access.AccessPolicy newAccessPolicy(wt.admin.AdministrativeDomain) throws wt.util.WTException;
+  public static wt.access.AccessPolicy newAccessPolicy(wt.fc.ObjectReference) throws wt.util.WTException;
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+}
+
+Compiled from "_AccessPolicyRule.java"
+public abstract class wt.access._AccessPolicyRule extends wt.fc.Item implements wt.access.AccessControlList,java.io.Externalizable {
+  public static final java.lang.String ENTRY_SET;
+  public static final java.lang.String SELECTOR;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._AccessPolicyRule();
+  public wt.access.AccessSelector getSelector();
+  public void setSelector(wt.access.AccessSelector) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "AccessPolicyRule.java"
+public class wt.access.AccessPolicyRule extends wt.access._AccessPolicyRule {
+  public wt.access.AccessPolicyRule();
+  public static wt.access.AccessPolicyRule newAccessPolicyRule(wt.access.AccessSelector) throws wt.util.WTException;
+  public java.lang.String toString();
+}
+
+Compiled from "accessResource.java"
+public final class wt.access.accessResource extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String INVALID_PERMISSION;
+  public static final java.lang.String BAD_ACL_SELECTOR;
+  public static final java.lang.String BAD_RULE_SELECTOR;
+  public static final java.lang.String PRINCIPAL_NOT_SET;
+  public static final java.lang.String NOT_AUTHORIZED;
+  public static final java.lang.String NOT_PERMITTED;
+  public static final java.lang.String NOT_PERMITTED_IN_DOMAIN;
+  public static final java.lang.String ACCESS_RULE_ALREADY_EXISTS;
+  public static final java.lang.String SECURED_INFORMATION;
+  public static final java.lang.String NOT_AUTHORIZED_EXCEPTION;
+  public static final java.lang.String CHANGE_PERMISSIONS_NOT_PERMITTED;
+  public static final java.lang.String UNASSIGNED_REFERENCE;
+  public static final java.lang.String DELETED_OBJECT;
+  public static final java.lang.String NONZERO_PARAMETER;
+  public static final java.lang.String EMPTY_OR_NULL_PARAMETER;
+  public static final java.lang.String DELETED_PRINCIPAL;
+  public static final java.lang.String SECURITY_LABELS_NOT_VALID;
+  public static final java.lang.String SECURITY_LABELS_CONFIG_ERROR;
+  public static final java.lang.String SECURITY_LABELS_RESTRICT_OWNER_ACCESS;
+  public static final java.lang.String TRANSACTION_REQUIRED;
+  public static final java.lang.String MODIFY_SECURITY_LABELS_NOT_PERMITTED;
+  public static final java.lang.String RESTRICTED_LABEL_INFO;
+  public static final java.lang.String PERSISTENT_OBJECT;
+  public static final java.lang.String PERSISTENT_VALUES;
+  public static final java.lang.String NON_PERSISTENT_KEYS_OR_VALUES;
+  public static final java.lang.String PRINCIPAL;
+  public static final java.lang.String ALL_EXCEPT_PRINCIPAL;
+  public static final java.lang.String POLICY_RULE_ALREADY_EXISTS;
+  public static final java.lang.String POLICY_RULE_DOES_NOT_EXIST;
+  public static final java.lang.String POLICY_PRINCIPAL;
+  public static final java.lang.String POLICY_ALL_EXCEPT_PRINCIPAL;
+  public static final java.lang.String ALL_EXCEPT_PRINCIPAL_NOT_FOR_PSEUDO_ROLES;
+  public static final java.lang.String ABSOLUTE_DENY_NOT_FOR_PSEUDO_ROLES;
+  public static final java.lang.String APPLICABLE_PERMISSION_REQUIRED;
+  public static final java.lang.String PARTICIPANTS_NOT_AVAILABLE_FOR_DELETION;
+  public static final java.lang.String CANNOT_DELETE_SL_RELATED_TYPE;
+  public static final java.lang.String CANNOT_RENAME_SL_RELATED_TYPE;
+  public static final java.lang.String SECURITY_LABEL_NOT_EXISTS;
+  public static final java.lang.String SECURITY_LABEL_NOT_EXISTS_FOR_PARAMETER;
+  public static final java.lang.String SECURITY_LABEL_NOT_CUSTOM;
+  public static final java.lang.String SECURITY_LABELS_TRANSLATOR_ERROR;
+  public static final java.lang.String SECURITY_LABELS_VALUE_INVALID;
+  public static final java.lang.String SECURITY_LABELS_CHARACTERS_INVALID;
+  public static final java.lang.String POLICY_ACCESS_CONTROL_RULE;
+  public static final java.lang.String POLICY_ACCESS_CONTROL_RULE_IDENTIFIER;
+  public static final java.lang.String POLICY_ACCESS_CONTROL_RULE_DISPLAY_IDENTITY;
+  public static final java.lang.String NOT_AUTHORIZED_FOR_UPDATE_SECURITY_LABELS_TOOL;
+  public static final java.lang.String NOT_AUTHORIZED_EXCEPTION_FOR_UPDATE_SECURITY_LABELS_TOOL;
+  public static final java.lang.String MISMATCHED_RULES;
+  public wt.access.accessResource();
+}
+
+public class wt.access.accessResource_en extends java.util.ListResourceBundle {
+  public wt.access.accessResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.access.accessResource_en_GB extends java.util.ListResourceBundle {
+  public wt.access.accessResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.access.accessResource_en_US extends java.util.ListResourceBundle {
+  public wt.access.accessResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "accessResource_zh_CN.java"
+public final class wt.access.accessResource_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String INVALID_PERMISSION;
+  public static final java.lang.String BAD_ACL_SELECTOR;
+  public static final java.lang.String BAD_RULE_SELECTOR;
+  public static final java.lang.String PRINCIPAL_NOT_SET;
+  public static final java.lang.String NOT_AUTHORIZED;
+  public static final java.lang.String NOT_PERMITTED;
+  public static final java.lang.String NOT_PERMITTED_IN_DOMAIN;
+  public static final java.lang.String ACCESS_RULE_ALREADY_EXISTS;
+  public static final java.lang.String SECURED_INFORMATION;
+  public static final java.lang.String NOT_AUTHORIZED_EXCEPTION;
+  public static final java.lang.String CHANGE_PERMISSIONS_NOT_PERMITTED;
+  public static final java.lang.String UNASSIGNED_REFERENCE;
+  public static final java.lang.String DELETED_OBJECT;
+  public static final java.lang.String NONZERO_PARAMETER;
+  public static final java.lang.String EMPTY_OR_NULL_PARAMETER;
+  public static final java.lang.String DELETED_PRINCIPAL;
+  public static final java.lang.String SECURITY_LABELS_NOT_VALID;
+  public static final java.lang.String SECURITY_LABELS_CONFIG_ERROR;
+  public static final java.lang.String SECURITY_LABELS_RESTRICT_OWNER_ACCESS;
+  public static final java.lang.String TRANSACTION_REQUIRED;
+  public static final java.lang.String MODIFY_SECURITY_LABELS_NOT_PERMITTED;
+  public static final java.lang.String RESTRICTED_LABEL_INFO;
+  public static final java.lang.String PERSISTENT_OBJECT;
+  public static final java.lang.String PERSISTENT_VALUES;
+  public static final java.lang.String NON_PERSISTENT_KEYS_OR_VALUES;
+  public static final java.lang.String PRINCIPAL;
+  public static final java.lang.String ALL_EXCEPT_PRINCIPAL;
+  public static final java.lang.String POLICY_RULE_ALREADY_EXISTS;
+  public static final java.lang.String POLICY_RULE_DOES_NOT_EXIST;
+  public static final java.lang.String POLICY_PRINCIPAL;
+  public static final java.lang.String POLICY_ALL_EXCEPT_PRINCIPAL;
+  public static final java.lang.String ALL_EXCEPT_PRINCIPAL_NOT_FOR_PSEUDO_ROLES;
+  public static final java.lang.String ABSOLUTE_DENY_NOT_FOR_PSEUDO_ROLES;
+  public static final java.lang.String APPLICABLE_PERMISSION_REQUIRED;
+  public static final java.lang.String PARTICIPANTS_NOT_AVAILABLE_FOR_DELETION;
+  public static final java.lang.String CANNOT_DELETE_SL_RELATED_TYPE;
+  public static final java.lang.String CANNOT_RENAME_SL_RELATED_TYPE;
+  public static final java.lang.String SECURITY_LABEL_NOT_EXISTS;
+  public static final java.lang.String SECURITY_LABEL_NOT_EXISTS_FOR_PARAMETER;
+  public static final java.lang.String SECURITY_LABEL_NOT_CUSTOM;
+  public static final java.lang.String SECURITY_LABELS_TRANSLATOR_ERROR;
+  public static final java.lang.String SECURITY_LABELS_VALUE_INVALID;
+  public static final java.lang.String SECURITY_LABELS_CHARACTERS_INVALID;
+  public static final java.lang.String POLICY_ACCESS_CONTROL_RULE;
+  public static final java.lang.String POLICY_ACCESS_CONTROL_RULE_IDENTIFIER;
+  public static final java.lang.String POLICY_ACCESS_CONTROL_RULE_DISPLAY_IDENTITY;
+  public static final java.lang.String NOT_AUTHORIZED_FOR_UPDATE_SECURITY_LABELS_TOOL;
+  public static final java.lang.String NOT_AUTHORIZED_EXCEPTION_FOR_UPDATE_SECURITY_LABELS_TOOL;
+  public static final java.lang.String MISMATCHED_RULES;
+  public wt.access.accessResource_zh_CN();
+}
+
+Compiled from "_AccessSelector.java"
+public abstract class wt.access._AccessSelector implements wt.fc.ObjectMappable,wt.util.Evolvable {
+  public static final java.lang.String TYPE_ID;
+  public static final java.lang.String STATE_NAME;
+  public static final java.lang.String OWNER_REF;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._AccessSelector();
+  public java.lang.String getTypeId();
+  public void setTypeId(java.lang.String);
+  public java.lang.String getStateName();
+  public void setStateName(java.lang.String);
+  public wt.fc.ObjectReference getOwnerRef();
+  public void setOwnerRef(wt.fc.ObjectReference);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "AccessSelector.java"
+public class wt.access.AccessSelector extends wt.access._AccessSelector {
+  public static final java.lang.String TOP_CLASS;
+  public static final java.lang.String ALL_STATES;
+  public static final java.lang.String SELECTOR_NAME;
+  public wt.access.AccessSelector();
+  public java.lang.String toString();
+  public static wt.access.AccessSelector newAccessSelector() throws wt.util.WTException;
+  public static wt.access.AccessSelector newAccessSelector(wt.fc.ObjectReference) throws wt.util.WTException;
+  public static wt.access.AccessSelector newAccessSelector(wt.fc.ObjectReference, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public wt.query.QuerySpec getQuerySpec(java.lang.Class) throws wt.util.WTException;
+  public wt.query.QuerySpec getQuerySpec(java.lang.Class, boolean) throws wt.util.WTException;
+  public boolean isMoreGeneral(wt.access.AccessSelector);
+}
+
+Compiled from "AccessTableRowPermissions.java"
+public final class wt.access.AccessTableRowPermissions implements java.io.Serializable {
+  public wt.access.AccessTableRowPermissions(wt.access.AccessPermissionSet);
+  public wt.access.AccessPermissionSet getGrantedPermissionSet();
+  public wt.access.AccessPermissionSet getEditablePermissionSet();
+  public void setEditablePermissionSet(wt.access.AccessPermissionSet);
+  public boolean isMixedFullControl();
+  public static wt.access.AccessTableRowPermissions getAccessTableRowPermissions(java.util.Map<wt.access.AccessTableRowPrincipal, wt.access.AccessTableRowPermissions>, wt.org.WTPrincipalReference, boolean);
+  public java.lang.String getDisplay();
+}
+
+Compiled from "AccessTableRowPrincipal.java"
+public final class wt.access.AccessTableRowPrincipal implements java.io.Serializable {
+  public wt.access.AccessTableRowPrincipal(wt.org.WTPrincipalReference, boolean);
+  public boolean isAllExceptPrincipal();
+  public wt.org.WTPrincipalReference getPrincipalReference();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+}
+
+Compiled from "AclCache.java"
+public class wt.access.AclCache extends wt.cache.CacheManager {
+  public wt.access.AclCache() throws java.rmi.RemoteException;
+  public int getDefaultSize();
+}
+
+Compiled from "_AclEntryLink.java"
+public abstract class wt.access._AclEntryLink extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String ACL_ROLE;
+  public static final java.lang.String ENTRY_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._AclEntryLink();
+  public wt.access.AccessControlList getAcl();
+  public wt.access.WTAclEntry getEntry();
+  public void setEntry(wt.access.WTAclEntry) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "AclEntryLink.java"
+public class wt.access.AclEntryLink extends wt.access._AclEntryLink implements java.io.Externalizable {
+  public wt.access.AclEntryLink();
+  public static wt.access.AclEntryLink newAclEntryLink(wt.access.AccessControlList, wt.access.WTAclEntry) throws wt.util.WTException;
+}
+
+Compiled from "AclEntrySet.java"
+public class wt.access.AclEntrySet implements java.lang.Cloneable,wt.util.Evolvable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.access.AclEntrySet();
+  public java.lang.Object clone();
+  public java.lang.String getDisplay(java.util.Locale);
+  public java.lang.String getDetailedDisplay(java.util.Locale);
+  public java.lang.String toString();
+}
+
+Compiled from "AdditionalEvaluationHelper.java"
+public class wt.access.AdditionalEvaluationHelper {
+  public wt.access.AdditionalEvaluationHelper();
+}
+
+Compiled from "AdditionalEvaluator.java"
+public interface wt.access.AdditionalEvaluator {
+  public abstract boolean hasPermission(wt.org.WTPrincipal, java.lang.String, wt.admin.AdminDomainRef, wt.lifecycle.State, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract boolean hasPermission(wt.org.WTPrincipal, java.lang.Object, wt.access.AccessPermission) throws wt.util.WTException;
+  public abstract wt.access.AccessPermissionSet filterPermissions(wt.org.WTPrincipal, wt.access.AccessControlled, wt.access.AccessPermissionSet) throws wt.util.WTException;
+}
+
+Compiled from "_AdHocAccessKey.java"
+public abstract class wt.access._AdHocAccessKey extends wt.fc.EnumeratedType {
+  public wt.access._AdHocAccessKey();
+  public static wt.access.AdHocAccessKey newAdHocAccessKey(int) throws java.lang.IllegalAccessException;
+  public static wt.access.AdHocAccessKey toAdHocAccessKey(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.access.AdHocAccessKey getAdHocAccessKeyDefault();
+  public static wt.access.AdHocAccessKey[] getAdHocAccessKeySet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "AdHocAccessKey.java"
+public class wt.access.AdHocAccessKey extends wt.access._AdHocAccessKey {
+  public static final wt.access.AdHocAccessKey WNC_LIFECYCLE;
+  public static final wt.access.AdHocAccessKey WNC_NOTIFY;
+  public static final wt.access.AdHocAccessKey WNC_WORK_ITEM;
+  public static final wt.access.AdHocAccessKey WNC_ACCESS_CONTROL;
+  public static final wt.access.AdHocAccessKey WNC_TEAM;
+  public static final wt.access.AdHocAccessKey WNC_MEETING;
+  public static final wt.access.AdHocAccessKey WNC_SESSION_ITERATION;
+  public static final wt.access.AdHocAccessKey WNC_CONTAINER;
+  public static final wt.access.AdHocAccessKey WNC_SHARING;
+}
+
+Compiled from "AdHocAcl.java"
+public class wt.access.AdHocAcl implements wt.fc.ObjectMappable,java.io.Externalizable {
+  public static final java.lang.String OWNER_REF;
+  public static final java.lang.String ENTRY_SET;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access.AdHocAcl();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public java.lang.String getConceptualClassname();
+  public java.lang.String toString();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public wt.org.WTPrincipalReference getOwnerRef();
+  public void setOwnerRef(wt.org.WTPrincipalReference);
+  public wt.access.AclEntrySet getEntrySet();
+  public void setEntrySet(wt.access.AclEntrySet);
+  public static wt.access.AdHocAcl newAdHocAcl(wt.org.WTPrincipalReference) throws wt.util.WTException;
+  public static wt.access.AdHocAcl newAdHocAcl() throws wt.util.WTException;
+  public boolean isOwner(wt.org.WTPrincipal) throws wt.util.WTException;
+}
+
+Compiled from "AdHocAclException.java"
+public class wt.access.AdHocAclException extends wt.access.AccessControlException implements java.io.Serializable {
+  public wt.access.AdHocAclException();
+  public wt.access.AdHocAclException(java.lang.String);
+  public wt.access.AdHocAclException(java.lang.Exception);
+  public wt.access.AdHocAclException(java.lang.Exception, java.lang.String);
+  public wt.access.AdHocAclException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "_AdHocAclSpec.java"
+public abstract class wt.access._AdHocAclSpec extends wt.fc.WTObject implements java.io.Externalizable {
+  public static final java.lang.String ROLE_PERMISSIONS;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._AdHocAclSpec();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "AdHocAclSpec.java"
+public class wt.access.AdHocAclSpec extends wt.access._AdHocAclSpec {
+  public wt.access.AdHocAclSpec();
+  public static wt.access.AdHocAclSpec newAdHocAclSpec() throws wt.util.WTException;
+  public java.lang.String toString();
+  public wt.util.EnumeratorVector getRolePermissions(wt.project.Role);
+  public java.util.Enumeration getRoles();
+  public void removeRolePermissions(wt.project.Role);
+  public void setRolePermissions(wt.project.Role, java.util.Vector);
+}
+
+Compiled from "_AdHocControlled.java"
+public interface wt.access._AdHocControlled extends wt.access.AccessControlled,wt.access.AccessControlList,wt.fc.adminlock.AdministrativelyLockable {
+  public static final java.lang.String ENTRY_SET;
+  public abstract wt.access.AclEntrySet getEntrySet();
+  public abstract void setEntrySet(wt.access.AclEntrySet);
+}
+
+Compiled from "AdHocControlled.java"
+public interface wt.access.AdHocControlled extends wt.access._AdHocControlled {
+}
+
+Compiled from "AllVersionsHelper.java"
+class wt.access.AllVersionsHelper {
+}
+
+Compiled from "BACAccessControlSvrHelper.java"
+public class wt.access.BACAccessControlSvrHelper {
+  public wt.access.BACAccessControlSvrHelper();
+  public static java.util.Set<wt.access.AccessControlRule> getAccessControlRuleWithConflicts(wt.fc.collections.WTCollection) throws wt.util.WTException;
+}
+
+Compiled from "BACAccessResource.java"
+public final class wt.access.BACAccessResource extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String MISMATCHED_RULE;
+  public wt.access.BACAccessResource();
+}
+
+public class wt.access.BACAccessResource_en extends java.util.ListResourceBundle {
+  public wt.access.BACAccessResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.access.BACAccessResource_en_GB extends java.util.ListResourceBundle {
+  public wt.access.BACAccessResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.access.BACAccessResource_en_US extends java.util.ListResourceBundle {
+  public wt.access.BACAccessResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "BACAccessResource_zh_CN.java"
+public final class wt.access.BACAccessResource_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String MISMATCHED_RULE;
+  public wt.access.BACAccessResource_zh_CN();
+}
+
+Compiled from "BACAccessResource_zh_TW.java"
+public final class wt.access.BACAccessResource_zh_TW extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String MISMATCHED_RULE;
+  public wt.access.BACAccessResource_zh_TW();
+}
+
+Compiled from "CLTDataSource.java"
+class wt.access.CLTDataSource extends wt.access.SLUpdateDataSource {
+}
+
+Compiled from "CLTUpdateChunk.java"
+class wt.access.CLTUpdateChunk extends wt.access.SLUpdateChunk {
+}
+
+Compiled from "CustomSecurityLabelValueTranslator.java"
+public interface wt.access.CustomSecurityLabelValueTranslator extends java.io.Serializable {
+  public abstract java.lang.String getExternalValue(java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract java.lang.String getInternalValue(java.lang.String, java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "DefaultUnrestrictedPrincipalEvaluator.java"
+public class wt.access.DefaultUnrestrictedPrincipalEvaluator extends wt.access.UnrestrictedPrincipalEvaluator {
+  public wt.access.DefaultUnrestrictedPrincipalEvaluator();
+  public wt.fc.collections.WTKeyedHashMap isAllowedToModifySecurityLabelValues(wt.org.WTPrincipal, wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+}
+
+Compiled from "EditSLsDataSource.java"
+class wt.access.EditSLsDataSource extends wt.access.SLUpdateDataSource {
+}
+
+Compiled from "EditSLsResults.java"
+public class wt.access.EditSLsResults {
+  public java.util.Set<wt.fc.ObjectIdentifier> getUpdatedObjects();
+  public java.util.Map<wt.conflict.ConflictType, java.util.Set<wt.fc.ObjectIdentifier>> getConflictsMap();
+  public boolean isUpdatedObjectsEmpty();
+  public boolean isConflictsEmpty();
+  public boolean editSLsSucceeded();
+}
+
+Compiled from "EditSLsUpdateChunk.java"
+class wt.access.EditSLsUpdateChunk extends wt.access.SLUpdateChunk {
+}
+
+Compiled from "_IdentityAccessControlled.java"
+public interface wt.access._IdentityAccessControlled extends wt.access.AccessControlled {
+}
+
+Compiled from "IdentityAccessControlled.java"
+public interface wt.access.IdentityAccessControlled extends wt.access._IdentityAccessControlled {
+}
+
+Compiled from "LoadAccessControlRules.java"
+public class wt.access.LoadAccessControlRules {
+  public wt.access.LoadAccessControlRules();
+  public static boolean createAccessControlRule(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+}
+
+Compiled from "LookupAclEntriesProcessor.java"
+class wt.access.LookupAclEntriesProcessor implements wt.fc.ResultProcessor {
+  public wt.access.LookupAclEntriesProcessor(java.util.Map<java.lang.Long, wt.access.AccessSelector>, java.util.Set<wt.access.AccessControlRuleSelector>);
+  public void addElement(java.lang.Object) throws wt.util.WTException;
+  public int size();
+  public java.util.Map<wt.access.AccessControlRuleSelector, java.util.Map<java.lang.Integer, wt.access.WTAclEntry>> getWTAclEntriesForAccessRules();
+}
+
+Compiled from "LookupAprIdsProcessor.java"
+public class wt.access.LookupAprIdsProcessor implements wt.fc.ResultProcessor {
+  public wt.access.LookupAprIdsProcessor(java.util.Set<wt.access.AccessSelector>);
+  public void addElement(java.lang.Object) throws wt.util.WTException;
+  public int size();
+  public java.util.HashMap<java.lang.Long, wt.access.AccessSelector> getFoundAprsMap();
+}
+
+Compiled from "LookupAprsProcessor.java"
+final class wt.access.LookupAprsProcessor implements wt.fc.ResultProcessor {
+  public wt.access.LookupAprsProcessor(java.util.Set<wt.access.AccessSelector>) throws wt.util.WTException;
+  public void addElement(java.lang.Object) throws wt.util.WTException;
+  public int size();
+  public java.util.Map<wt.access.AccessSelector, wt.access.AccessPolicyRule> getSelectorsToAccessPolicyRuleMap();
+}
+
+Compiled from "_MasterIteration.java"
+public abstract class wt.access._MasterIteration extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String MASTER_ROLE;
+  public static final java.lang.String ITERATION_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._MasterIteration();
+  public wt.access.AccessControlSurrogateMaster getMaster();
+  public void setMaster(wt.access.AccessControlSurrogateMaster) throws wt.util.WTPropertyVetoException;
+  public wt.access.AccessControlSurrogate getIteration();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "MasterIteration.java"
+public class wt.access.MasterIteration extends wt.access._MasterIteration implements java.io.Externalizable {
+  public wt.access.MasterIteration();
+  public static wt.access.MasterIteration newMasterIteration(wt.access.AccessControlSurrogateMaster, wt.access.AccessControlSurrogate) throws wt.util.WTException;
+}
+
+Compiled from "MismatchedAccessControlRulesException.java"
+public class wt.access.MismatchedAccessControlRulesException extends wt.access.AccessControlException implements java.io.Serializable {
+  public java.util.Set<wt.access.AccessControlRule> getAccessControlRules();
+  public wt.access.MismatchedAccessControlRulesException();
+  public wt.access.MismatchedAccessControlRulesException(java.lang.String);
+  public wt.access.MismatchedAccessControlRulesException(java.lang.Exception);
+  public wt.access.MismatchedAccessControlRulesException(java.lang.Exception, java.lang.String);
+  public wt.access.MismatchedAccessControlRulesException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "NotAuthorizedException.java"
+public class wt.access.NotAuthorizedException extends wt.access.AccessControlException implements java.io.Serializable {
+  public wt.fc.collections.WTArrayList getObjectIdentifiers();
+  public wt.access.NotAuthorizedException();
+  public wt.access.NotAuthorizedException(java.lang.String);
+  public wt.access.NotAuthorizedException(java.lang.Exception);
+  public wt.access.NotAuthorizedException(java.lang.Exception, java.lang.String);
+  public wt.access.NotAuthorizedException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "OwnerLosingAccessException.java"
+public class wt.access.OwnerLosingAccessException extends wt.access.AccessControlException implements wt.conflict.ConflictHolder,java.io.Serializable {
+  public static final java.lang.String EDIT_SLS_MASTERS_TO_OIDS_MAP;
+  public wt.fc.collections.WTHashSet getObjectIdentifiers();
+  public wt.access.OwnerLosingAccessException();
+  public wt.access.OwnerLosingAccessException(java.lang.String);
+  public wt.access.OwnerLosingAccessException(java.lang.Exception);
+  public wt.access.OwnerLosingAccessException(java.lang.Exception, java.lang.String);
+  public wt.access.OwnerLosingAccessException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+  public wt.conflict.ConflictElement[] getConflictElements();
+  public void setConflictElements(wt.conflict.ConflictElement[]) throws wt.util.WTPropertyVetoException;
+  public java.lang.Object[] getAllConflictingObjects();
+}
+
+Compiled from "_PolicyAccessControlled.java"
+public interface wt.access._PolicyAccessControlled extends wt.access.AccessControlled,wt.admin.DomainAdministered,wt.fc.adminlock.AdministrativelyLockable {
+}
+
+Compiled from "PolicyAccessControlled.java"
+public interface wt.access.PolicyAccessControlled extends wt.access._PolicyAccessControlled {
+}
+
+Compiled from "_PolicyAcl.java"
+public abstract class wt.access._PolicyAcl extends wt.fc.WTObject implements java.io.Externalizable {
+  public static final java.lang.String ENTRY_SET;
+  public static final java.lang.String SELECTOR;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._PolicyAcl();
+  public wt.access.AclEntrySet getEntrySet();
+  public wt.access.AccessSelector getSelector();
+  public void setSelector(wt.access.AccessSelector) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PolicyAcl.java"
+public class wt.access.PolicyAcl extends wt.access._PolicyAcl {
+  public wt.access.PolicyAcl();
+  public static wt.access.PolicyAcl newPolicyAcl(wt.access.AccessSelector) throws wt.util.WTException;
+  public java.lang.String toString();
+}
+
+Compiled from "RefreshAclEntrySets.java"
+public class wt.access.RefreshAclEntrySets implements wt.method.RemoteAccess {
+  public wt.access.RefreshAclEntrySets();
+  public static void main(java.lang.String[]);
+}
+
+Compiled from "RefreshAdHocACLs.java"
+public class wt.access.RefreshAdHocACLs implements wt.method.RemoteAccess {
+  public wt.access.RefreshAdHocACLs();
+  public static void main(java.lang.String[]);
+  public static java.lang.String doRefresh() throws wt.util.WTException;
+  public static boolean refreshAdHocAcl(wt.access.AdHocControlled) throws wt.util.WTException;
+}
+
+Compiled from "_SecurityLabeled.java"
+public interface wt.access._SecurityLabeled extends wt.access.AccessControlled {
+  public static final java.lang.String SECURITY_LABELS;
+  public abstract wt.access.SecurityLabels getSecurityLabels();
+  public abstract void setSecurityLabels(wt.access.SecurityLabels);
+}
+
+Compiled from "SecurityLabeled.java"
+public interface wt.access.SecurityLabeled extends wt.access._SecurityLabeled {
+  public static final java.lang.String SECURITY_LABELS_INTERNAL_VALUE;
+}
+
+Compiled from "SecurityLabeledDownloadAcknowledgment.java"
+public class wt.access.SecurityLabeledDownloadAcknowledgment implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access.SecurityLabeledDownloadAcknowledgment();
+  public java.lang.String getSecurityLabelName();
+  public java.lang.String getSecurityLabelValue();
+  public wt.util.LocalizableMessage getLocalizableMessage();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "_SecurityLabels.java"
+public abstract class wt.access._SecurityLabels implements wt.fc.ObjectMappable,java.io.Externalizable {
+  public static final java.lang.String ORIGINAL_LABELS_MAP;
+  public static final java.lang.String PENDING_LABELS_MAP;
+  public static final java.lang.String EXTERNAL_LABEL_VALUES_MAP;
+  public static final java.lang.String INFLATED;
+  public static final java.lang.String CHANGE_PENDING;
+  public static final java.lang.String INTERNAL_VALUE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._SecurityLabels();
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "SecurityLabels.java"
+public class wt.access.SecurityLabels extends wt.access._SecurityLabels {
+  public wt.access.SecurityLabels();
+  public java.lang.String toString();
+  public static wt.access.SecurityLabels newSecurityLabels() throws wt.util.WTException;
+  public static wt.access.SecurityLabels newSecurityLabels(java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "SecurityLabelsUtilities.java"
+public final class wt.access.SecurityLabelsUtilities {
+  public wt.access.SecurityLabelsUtilities();
+  public static wt.fc.collections.WTKeyedHashMap isAllowedToModifySecurityLabelValues(wt.org.WTPrincipal, wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+}
+
+Compiled from "SLUpdateChunk.java"
+abstract class wt.access.SLUpdateChunk {
+}
+
+Compiled from "SLUpdateDataSource.java"
+abstract class wt.access.SLUpdateDataSource {
+}
+
+Compiled from "SLUpdateResultCounts.java"
+class wt.access.SLUpdateResultCounts {
+  public void incrementFailureCount(int);
+}
+
+Compiled from "SLUpdateRow.java"
+class wt.access.SLUpdateRow {
+}
+
+Compiled from "StandardAccessControlManager.java"
+public class wt.access.StandardAccessControlManager extends wt.services.StandardManager implements wt.access.AccessControlManager,wt.access.AccessControlManagerSvr,java.io.Serializable {
+  public static wt.tools.profiler.ProfilingKey permissionsProfilingKey;
+  public static wt.tools.profiler.ProfilingKey statusProfilingKey;
+  public wt.access.StandardAccessControlManager();
+  public java.lang.String getConceptualClassname();
+  public static wt.access.StandardAccessControlManager newStandardAccessControlManager() throws wt.util.WTException;
+  public boolean checkAccess(java.lang.Object, wt.access.AccessPermission) throws wt.util.WTException;
+  public void checkAccess(wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public void checkAccess(wt.admin.AdminDomainRef, java.lang.String, wt.access.AccessPermission) throws wt.util.WTException;
+  public wt.fc.collections.WTKeyedHashMap getAccess(wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public wt.fc.collections.WTKeyedHashMap getAccess(wt.org.WTPrincipal, wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public boolean hasAccess(java.lang.Object, wt.access.AccessPermission) throws wt.util.WTException;
+  public boolean hasAccess(wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public boolean hasAccess(wt.org.WTPrincipal, java.lang.Object, wt.access.AccessPermission) throws wt.util.WTException;
+  public boolean hasAccess(wt.org.WTPrincipal, wt.fc.collections.WTCollection, wt.access.AccessPermission) throws wt.util.WTException;
+  public boolean hasAccess(wt.org.WTPrincipal, java.lang.String, wt.admin.AdminDomainRef, wt.lifecycle.State, wt.access.AccessPermission) throws wt.util.WTException;
+  public wt.fc.ObjectVectorIfc filterObjects(wt.fc.ObjectVectorIfc, wt.access.AccessPermission) throws wt.util.WTException;
+  public wt.fc.QueryResult filterObjects(wt.fc.QueryResult, wt.access.AccessPermission) throws wt.util.WTException;
+  public wt.fc.collections.WTSet filterObjects(wt.org.WTPrincipal, wt.fc.collections.WTSet, wt.access.AccessPermissionSet) throws wt.util.WTException;
+  public wt.access.AccessControlRule createAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, boolean, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet) throws wt.util.WTException;
+  public void createAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet) throws wt.util.WTException;
+  public void createAccessControlRules(java.util.List<wt.access.AccessControlRule>) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public void deleteAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, boolean) throws wt.util.WTException;
+  public void deleteAccessControlRules(wt.fc.collections.WTKeyedHashMap, wt.access.AccessControlManagerSvr$DeleteResolution) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public void deleteAccessControlRules(wt.admin.AdminDomainRef) throws wt.util.WTException;
+  public void deleteAccessControlRules(java.util.List<wt.access.AccessControlRule>) throws wt.util.WTException;
+  public wt.access.AccessControlRule getAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, boolean) throws wt.util.WTException;
+  public java.util.Collection<wt.access.AccessControlRule> getAccessControlRules(wt.admin.AdminDomainRef) throws wt.util.WTException;
+  public void updateAccessControlRules(java.util.List<wt.access.AccessControlRule>) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public wt.access.AccessControlRule updateAccessControlRule(wt.admin.AdminDomainRef, java.lang.String, wt.lifecycle.State, wt.org.WTPrincipalReference, boolean, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet) throws wt.util.WTException;
+  public wt.access.PolicyAcl getPolicyAcl(wt.access.AccessSelector) throws wt.util.WTException;
+  public wt.access.AccessPolicyRule getAccessPolicyRule(wt.access.AccessSelector) throws wt.util.WTException;
+  public java.util.Enumeration getAccessPolicyRules(wt.admin.AdminDomainRef) throws wt.util.WTException;
+  public java.util.Hashtable getSurrogateAttributes(java.lang.Class) throws wt.util.WTException;
+  public wt.access.AdHocControlled addPermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.access.AdHocControlled addPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.access.AdHocControlled addPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public wt.access.AdHocControlled copyPermissions(wt.access.AdHocControlled, wt.access.AdHocControlled, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.access.AdHocControlled copyPermissions(wt.access.AdHocControlled, wt.access.AdHocControlled, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public wt.access.AccessPermissionSet getAdminLockRestrictedPermissions(wt.org.WTPrincipal, wt.fc.adminlock.AdministrativelyLockable, boolean) throws wt.util.WTException;
+  public wt.access.AccessPermissionSet getPermissions(wt.org.WTPrincipal, boolean, wt.access.AccessControlled) throws wt.util.WTException;
+  public wt.access.AccessPermissionSet getPermissions(wt.org.WTPrincipal, wt.access.AccessControlled) throws wt.util.WTException;
+  public wt.fc.collections.WTKeyedHashMap getPermissions(wt.org.WTPrincipal, wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public wt.util.EnumeratorVector getPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.util.EnumeratorVector getPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public wt.access.AdHocControlled removePermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.access.AdHocControlled removePermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public wt.access.AdHocControlled removePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.access.AdHocControlled removePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public wt.access.AdHocControlled removePermissions(wt.access.AdHocControlled, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.access.AdHocControlled removePermissions(wt.access.AdHocControlled, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public wt.access.AdHocControlled setPermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.access.AdHocControlled setPermission(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public wt.access.AdHocControlled setPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.access.AdHocControlled setPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, java.util.Vector, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public java.lang.String showPermissions(wt.access.AdHocControlled) throws wt.util.WTException;
+  public java.util.Enumeration getEntries(wt.access.AccessControlList) throws wt.util.WTException;
+  public void emitAccessEvent(java.lang.String, java.lang.Object, wt.access.AccessPermission, wt.util.WTMessage) throws wt.util.WTException;
+  public java.util.Map<java.lang.String, java.lang.String> getDefinedSecurityLabels(java.lang.String) throws wt.util.WTException;
+  public java.lang.String getSecurityLabel(wt.access.SecurityLabeled, java.lang.String) throws wt.util.WTException;
+  public java.lang.String getSecurityLabel(java.lang.String, java.lang.String) throws wt.util.WTException;
+  public java.util.Map<java.lang.String, java.lang.String> getSecurityLabels(wt.access.SecurityLabeled) throws wt.util.WTException;
+  public wt.fc.collections.WTKeyedMap getSecurityLabels(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public java.util.Map<java.lang.String, java.lang.String> getSecurityLabels(java.lang.String) throws wt.util.WTException;
+  public java.lang.String getSecurityLabelsStringRepresentation(wt.access.SecurityLabeled) throws wt.util.WTException;
+  public boolean showSecurityLabelsGlyph(wt.access.SecurityLabeled) throws wt.util.WTException;
+  public java.util.ArrayList<wt.access.SecurityLabeledDownloadAcknowledgment> getSecurityLabeledDownloadAcknowledgments(wt.access.SecurityLabeled) throws wt.util.WTException;
+  public java.util.ArrayList<wt.access.SecurityLabeledDownloadAcknowledgment> getSecurityLabeledDownloadAcknowledgments(wt.access.SecurityLabeled, wt.org.WTPrincipal) throws wt.util.WTException;
+  public java.util.Collection<wt.access.AccessDetails> getAccessDetails(wt.org.WTPrincipal, boolean, wt.access.AccessControlled) throws wt.util.WTException;
+  public java.util.ArrayList<java.lang.String> logAccessDetails(wt.org.WTPrincipal, wt.access.AccessControlled) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection getAdHocEntries(wt.access.AdHocControlled, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection getAdHocEntries(wt.access.AdHocControlled, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public java.util.Map<wt.access.AccessTableRowPrincipal, wt.access.AccessTableRowPermissions> getAccessTableRowData(wt.org.WTPrincipal, wt.access.AccessControlled, wt.fc.collections.WTCollection, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public java.util.Map<wt.access.AccessTableRowPrincipal, wt.access.AccessTableRowPermissions> getAccessTableRowData(wt.org.WTPrincipal, wt.access.AccessControlled, wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public java.util.Map<wt.access.AccessTableRowPrincipal, wt.access.AccessTableRowPermissions> getAccessTableRowDataForRules(wt.org.WTPrincipal, wt.access.AccessControlled, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public java.util.Map<wt.access.AccessTableRowPrincipal, wt.access.AccessTableRowPermissions> getAccessTableRowDataForRules(wt.org.WTPrincipal, wt.access.AccessControlled, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public java.util.Collection<wt.access.AccessControlRule> getAccessControlRules(wt.admin.AdminDomainRef, boolean) throws wt.util.WTException;
+  public java.util.Collection<wt.access.AccessControlRule> getAccessControlRules(wt.admin.AdminDomainRef, java.lang.String, wt.admin.PolicyState, wt.org.WTPrincipalReference, java.lang.Boolean, boolean) throws wt.util.WTException;
+  public java.util.List<wt.access.AccessControlRule> findAccessControlRules(java.util.List<wt.access.AccessControlRule>) throws wt.util.WTException, wt.query.QueryException, wt.util.WTPropertyVetoException;
+  public wt.access.PolicyAcl getPolicyAcl(wt.access.AccessControlled) throws wt.util.WTException;
+  public void createAllRule(wt.admin.AdminDomainRef, java.lang.String, wt.org.WTPrincipalReference) throws wt.util.WTException;
+  public void addPermission(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void addPermission(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public void addPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void addPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public void addPermissions(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void addPermissions(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public void changePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void changePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public void changePermissions(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void changePermissions(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public wt.access.AdHocControlled copyPermissions(wt.access.AdHocControlled, wt.access.AdHocControlled) throws wt.util.WTException;
+  public void copyPermissions(wt.fc.collections.WTValuedMap) throws wt.util.WTException;
+  public void copyPermissions(wt.access.AdHocControlled, wt.fc.collections.WTCollection, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void copyPermissions(wt.access.AdHocControlled, wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public void reassignPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.org.WTPrincipalReference, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void reassignPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.org.WTPrincipalReference, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public void removePermission(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void removePermission(wt.fc.collections.WTCollection, wt.org.WTPrincipalReference, wt.access.AccessPermission, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public void removePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void removePermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public void removePermissions(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void removePermissions(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, long) throws wt.util.WTException;
+  public void setPermissions(wt.access.AdHocControlled, wt.org.WTPrincipalReference, wt.access.AccessPermissionSet, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void setPermissions(java.util.List, java.util.List, java.util.List, wt.access.AdHocAccessKey) throws wt.util.WTException;
+  public void copySecurityLabels(wt.access.SecurityLabeled, wt.access.SecurityLabeled) throws wt.util.WTException;
+  public void copySecurityLabels(wt.fc.collections.WTValuedMap) throws wt.util.WTException;
+  public java.util.Map<java.lang.String, java.lang.Boolean> getEditableStatusForSecurityLabels(wt.org.WTPrincipal, wt.access.SecurityLabeled) throws wt.util.WTException;
+  public boolean isRestrictedBySecurityLabel(wt.org.WTPrincipal, boolean, wt.access.SecurityLabeled, java.lang.String) throws wt.util.WTException;
+  public boolean isRestrictedBySecurityLabels(wt.org.WTPrincipal, wt.access.SecurityLabeled) throws wt.util.WTException;
+  public boolean isRestrictedBySecurityLabels(wt.org.WTPrincipal, boolean, wt.access.SecurityLabeled) throws wt.util.WTException;
+  public boolean isRestrictedBySecurityLabelValue(wt.org.WTPrincipal, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public void setSecurityLabel(wt.access.SecurityLabeled, java.lang.String, java.lang.String, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public void setSecurityLabel(wt.fc.collections.WTCollection, java.lang.String, java.lang.String, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public void setSecurityLabels(wt.access.SecurityLabeled, java.util.Map<java.lang.String, java.lang.String>, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public void setSecurityLabels(wt.access.SecurityLabeled, java.lang.String, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public void setSecurityLabels(wt.fc.collections.WTCollection, java.util.Map<java.lang.String, java.lang.String>, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public void setSecurityLabels(wt.fc.collections.WTKeyedMap, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public void syncSecurityLabels(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public void logNotAuthorized(wt.access.AccessControlled, wt.org.WTPrincipal, wt.access.AccessPermission) throws wt.util.WTException;
+  public void registerEvents(wt.services.ManagerService);
+  public wt.access.AccessPermissionSet getPermissionsForType(java.lang.String) throws wt.util.WTException;
+  public void getAclEntries(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, boolean, wt.fc.ResultProcessor) throws wt.util.WTException;
+  public void getAclEntries(wt.fc.collections.WTCollection, wt.access.AdHocAccessKey, long, boolean, wt.fc.ResultProcessor) throws wt.util.WTException;
+}
+
+Compiled from "UnrestrictedPrincipalEvaluator.java"
+public abstract class wt.access.UnrestrictedPrincipalEvaluator implements java.io.Serializable {
+  public wt.access.UnrestrictedPrincipalEvaluator();
+  public boolean isRestrictedBySecurityLabelValue(wt.org.WTPrincipal, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public boolean isRestrictedBySecurityLabelValue(wt.org.WTPrincipal, wt.access.SecurityLabeled, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public boolean isAllowedToModifySecurityLabelValue(wt.org.WTPrincipal, wt.access.SecurityLabeled, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public wt.fc.collections.WTKeyedHashMap isAllowedToModifySecurityLabelValues(wt.org.WTPrincipal, wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+}
+
+Compiled from "UpdatePolicyAcls.java"
+public class wt.access.UpdatePolicyAcls {
+}
+
+Compiled from "UpdateSecurityLabels.java"
+public class wt.access.UpdateSecurityLabels {
+  public wt.access.UpdateSecurityLabels() throws wt.util.WTException;
+  public static void main(java.lang.String[]);
+  public static java.lang.String[] doBatchUpdate(java.util.HashMap<java.lang.String, java.lang.String>) throws java.lang.Exception;
+  public wt.access.EditSLsResults processTaskObjects(java.util.Collection<com.ptc.core.task.DefaultTaskObject>, boolean) throws wt.util.WTException;
+  public void processInaccessibleOwnedObjects(wt.access.SLUpdateChunk, wt.fc.collections.WTHashSet, java.lang.Throwable) throws wt.util.WTException;
+  public static java.lang.Throwable getExceptionCause(java.lang.Throwable);
+}
+
+Compiled from "UpdateSecurityLabelsHelper.java"
+public class wt.access.UpdateSecurityLabelsHelper {
+  public wt.access.UpdateSecurityLabelsHelper();
+}
+
+Compiled from "UpdateSLsReportAppender.java"
+public final class wt.access.UpdateSLsReportAppender extends org.apache.log4j.AppenderSkeleton {
+  public wt.access.UpdateSLsReportAppender();
+  public java.lang.String getFile();
+  public void setFile(java.lang.String);
+  public long getMaximumFileSizeInBytes();
+  public void setMaximumFileSizeInBytes(long);
+  public long getMaximumNumberOfRecords();
+  public void setMaximumNumberOfRecords(long);
+  public java.lang.String getSessionFileName();
+  public void setLayoutHeaders(java.lang.String);
+  public void closeSessionReportAppender();
+  public synchronized void activateOptions();
+  public void close();
+  public boolean requiresLayout();
+}
+
+Compiled from "UpdateSLsReportAppenderException.java"
+public class wt.access.UpdateSLsReportAppenderException extends wt.util.WTException implements java.io.Serializable {
+  public wt.access.UpdateSLsReportAppenderException();
+  public wt.access.UpdateSLsReportAppenderException(java.lang.String);
+  public wt.access.UpdateSLsReportAppenderException(java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "UpdateSLsReportLogger.java"
+public final class wt.access.UpdateSLsReportLogger {
+  public wt.access.UpdateSLsReportLogger();
+}
+
+Compiled from "UpdateSLsSessionRollingReportAppender.java"
+final class wt.access.UpdateSLsSessionRollingReportAppender extends org.apache.log4j.FileAppender implements java.io.Serializable {
+  public wt.access.UpdateSLsSessionRollingReportAppender(java.lang.String, wt.log4j.jmx.TSVLayout, java.lang.String, long, long);
+  public long getMaxFileSizeInBytes();
+  public void setMaxFileSizeInBytes(long);
+  public double getMaxFileSizeInMB();
+  public void setMaxFileSizeInMB(double);
+  public long getMaxNumberOfRecords();
+  public void setMaxNumberOfRecords(long);
+  public java.lang.String getDatePattern();
+  public void setDatePattern(java.lang.String);
+  public synchronized void activateOptions();
+}
+
+Compiled from "_WTAclEntry.java"
+public abstract class wt.access._WTAclEntry implements wt.fc.Persistable,java.io.Externalizable {
+  public static final java.lang.String OWNER;
+  public static final java.lang.String ALL_EXCEPT_PRINCIPAL;
+  public static final java.lang.String PRINCIPAL_REFERENCE;
+  public static final java.lang.String PERMISSION_MASK;
+  public static final java.lang.String PERMISSION_TYPE;
+  public static final java.lang.String ACL;
+  public static final java.lang.String ACL_REFERENCE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.access._WTAclEntry();
+  public boolean isAllExceptPrincipal();
+  public wt.org.WTPrincipalReference getPrincipalReference();
+  public wt.access.AccessControlList getAcl();
+  public wt.fc.ObjectReference getAclReference();
+  public wt.fc.PersistInfo getPersistInfo();
+  public void setPersistInfo(wt.fc.PersistInfo);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTAclEntry.java"
+public class wt.access.WTAclEntry extends wt.access._WTAclEntry {
+  public wt.access.WTAclEntry();
+  public java.lang.String toString();
+  public static wt.access.WTAclEntry newWTAclEntry() throws wt.util.WTException;
+  public java.lang.String getDisplay(java.util.Locale);
+  public wt.access.AdHocAccessKey getOwnerKey();
+  public long getOwnerId();
+  public wt.util.EnumeratorVector getPermissions();
+  public wt.access.AccessPermissionSet getPermissionSet();
+  public wt.access.AccessPermissionType getAccessPermissionType();
+  public java.lang.String getIdentity();
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+  public boolean isNegative();
+}
+

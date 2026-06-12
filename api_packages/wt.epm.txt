@@ -1,0 +1,1343 @@
+// ================================================================
+// 包: wt.epm
+// 类总数: 124
+// 来源: /ptc/Windchill_11.0/Windchill/codebase/wt/epm
+// ================================================================
+
+Compiled from "AuthoringAppVersionHelper.java"
+public class wt.epm.AuthoringAppVersionHelper {
+  public wt.epm.AuthoringAppVersionHelper();
+  public static wt.epm.EPMAuthoringAppVersion getAuthoringAppVersion(wt.epm.EPMAuthoringAppType, int, java.lang.String) throws wt.util.WTException;
+  public static wt.fc.collections.WTSet getAuthoringAppVersions(wt.epm.EPMAuthoringAppType) throws wt.util.WTException;
+}
+
+Compiled from "_AuthoringAppVersionLink.java"
+public abstract class wt.epm._AuthoringAppVersionLink extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String DOC_ROLE;
+  public static final java.lang.String AUTHORING_APP_VERSION_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._AuthoringAppVersionLink();
+  public wt.epm.EPMDocument getDoc();
+  public void setDoc(wt.epm.EPMDocument) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMAuthoringAppVersion getAuthoringAppVersion();
+  public void setAuthoringAppVersion(wt.epm.EPMAuthoringAppVersion) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "AuthoringAppVersionLink.java"
+public class wt.epm.AuthoringAppVersionLink extends wt.epm._AuthoringAppVersionLink implements java.io.Externalizable {
+  public wt.epm.AuthoringAppVersionLink();
+  public static wt.epm.AuthoringAppVersionLink newAuthoringAppVersionLink(wt.epm.EPMDocument, wt.epm.EPMAuthoringAppVersion) throws wt.util.WTException;
+}
+
+Compiled from "CADNameConflictHelper.java"
+public class wt.epm.CADNameConflictHelper {
+  public wt.epm.CADNameConflictHelper();
+  public static boolean getStoreMode();
+  public static java.util.Collection<wt.epm.conflict.EPMErrorElement> findDuplicateCADNameConflicts(java.util.Map<java.lang.String, wt.epm.EPMDocumentMaster>, wt.epm.workspaces.EPMWorkspace) throws wt.util.WTException;
+  public static void deleteDuplicateFilenameMessagesOnWSAndCS(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public static void deleteDuplicateFilenameMessagesOnWS(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public static void deleteDuplicateFilenameMessagesOnCS(wt.fc.collections.WTCollection) throws wt.util.WTException;
+}
+
+Compiled from "CADNameEntry.java"
+public class wt.epm.CADNameEntry {
+  public boolean isCommonspaceContext();
+  public wt.epm.EPMDocumentMaster getEPMDocumentMaster();
+  public wt.epm.EPMDocument getEPMDocument();
+  public wt.org.WTPrincipal getOwner();
+  public java.lang.String toString();
+  public wt.org.WTPrincipal getDocumentOwner();
+  public wt.folder.Folder getDocumentFolder();
+  public wt.inf.container.WTContainer getDocumentContainer();
+  public wt.fc.Persistable getNamespaceContext();
+  public boolean hasAccessToDocument(wt.org.WTPrincipal) throws wt.util.WTException;
+  public static java.util.Map<java.lang.String, java.util.List<wt.epm.CADNameEntry>> fetchEntries(java.util.Collection<java.lang.String>) throws wt.util.WTException;
+  public static java.util.Set<wt.epm.CADNameEntry> fetchCommonspaceEntries(java.util.Collection<java.lang.String>, wt.inf.container.WTContainerRef) throws wt.util.WTException;
+  public static java.util.Set<wt.epm.CADNameEntry> getCommonspaceEntries(java.util.Collection<wt.epm.CADNameEntry>);
+  public static java.util.Map<java.lang.String, java.util.List<wt.epm.CADNameEntry>> sortByCADName(java.util.Collection<wt.epm.CADNameEntry>);
+  public static java.util.Map<java.lang.String, java.util.List<wt.epm.CADNameEntry>> sortByContainer(java.util.Collection<wt.epm.CADNameEntry>);
+  public static wt.fc.collections.WTSet getDocumentMasters(java.util.Collection<wt.epm.CADNameEntry>);
+  public static wt.fc.collections.WTSet getDocuments(java.util.Collection<wt.epm.CADNameEntry>);
+}
+
+Compiled from "CADNameNamespaceHelper.java"
+public class wt.epm.CADNameNamespaceHelper {
+  public wt.epm.CADNameNamespaceHelper();
+  public static boolean isUniqueInOrganization();
+  public static boolean isUniqueInSite();
+  public static wt.inf.container.WTContainerRef getNamespace(wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public static boolean isValidNewContainer(wt.epm.workspaces.EPMWorkspace, wt.inf.container.WTContainer) throws wt.util.WTException;
+  public static void validateWorkspaceObjects(wt.epm.workspaces.EPMWorkspace, java.util.Collection) throws wt.util.WTException;
+  public static void validateCrossOrganizationLinks(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public static boolean isValidWorkspaceContainerType(wt.inf.container.WTContainerRef);
+}
+
+Compiled from "CADNamespaceManager.java"
+public class wt.epm.CADNamespaceManager {
+  public wt.epm.CADNamespaceManager();
+  public static wt.fc.collections.WTSet getMasters(java.util.Set<java.lang.String>, wt.fc.ObjectReference) throws wt.util.WTException;
+  public static void processPostUndoSBCheckoutEvent(wt.fc.collections.WTList, boolean) throws wt.util.WTException;
+}
+
+Compiled from "CADNameTransactionListener.java"
+public class wt.epm.CADNameTransactionListener implements wt.pom.TransactionCommitListener {
+  public void notifyCommit();
+  public void notifyRollback();
+  public void beforeCompletion() throws wt.util.WTException;
+  public void finishTransaction() throws wt.util.WTException;
+  public void addCADNamespaceEntries(wt.fc.collections.WTCollection, boolean) throws wt.util.WTException;
+  public void addFilenameEntries(wt.fc.collections.WTCollection, boolean) throws wt.util.WTException;
+  public void addFilenameEntries(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+}
+
+Compiled from "ContentTransactionListener.java"
+public class wt.epm.ContentTransactionListener implements wt.pom.TransactionCommitListener {
+  public void finishTransaction() throws wt.util.WTException;
+  public void beforeCompletion() throws wt.util.WTException;
+  public void notifyCommit();
+  public void notifyRollback();
+}
+
+Compiled from "_DocumentAsStoredConfig.java"
+public abstract class wt.epm._DocumentAsStoredConfig extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String DOCUMENT_ROLE;
+  public static final java.lang.String AS_STORED_CONFIG_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._DocumentAsStoredConfig();
+  public wt.epm.EPMDocument getDocument();
+  public void setDocument(wt.epm.EPMDocument) throws wt.util.WTPropertyVetoException;
+  public wt.epm.workspaces.EPMAsStoredConfig getAsStoredConfig();
+  public void setAsStoredConfig(wt.epm.workspaces.EPMAsStoredConfig) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "DocumentAsStoredConfig.java"
+public class wt.epm.DocumentAsStoredConfig extends wt.epm._DocumentAsStoredConfig implements java.io.Externalizable {
+  public wt.epm.DocumentAsStoredConfig();
+  public static wt.epm.DocumentAsStoredConfig newDocumentAsStoredConfig(wt.epm.EPMDocument, wt.epm.workspaces.EPMAsStoredConfig) throws wt.util.WTException;
+}
+
+Compiled from "_EPMApplicationType.java"
+public abstract class wt.epm._EPMApplicationType extends wt.fc.EnumeratedType {
+  public wt.epm._EPMApplicationType();
+  public static wt.epm.EPMApplicationType newEPMApplicationType(int) throws java.lang.IllegalAccessException;
+  public static wt.epm.EPMApplicationType toEPMApplicationType(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.epm.EPMApplicationType getEPMApplicationTypeDefault();
+  public static wt.epm.EPMApplicationType[] getEPMApplicationTypeSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "EPMApplicationType.java"
+public class wt.epm.EPMApplicationType extends wt.epm._EPMApplicationType {
+}
+
+Compiled from "_EPMAuthAppVersionRef.java"
+public abstract class wt.epm._EPMAuthAppVersionRef extends wt.fc.CachedObjectReference implements wt.util.Evolvable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMAuthAppVersionRef();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "EPMAuthAppVersionRef.java"
+public class wt.epm.EPMAuthAppVersionRef extends wt.epm._EPMAuthAppVersionRef {
+  public wt.epm.EPMAuthAppVersionRef();
+  public static wt.epm.EPMAuthAppVersionRef newEPMAuthAppVersionRef(wt.epm.EPMAuthoringAppVersion) throws wt.util.WTException;
+  public static wt.epm.EPMAuthAppVersionRef newEPMAuthAppVersionRef(wt.epm.EPMAuthAppVersionRef) throws wt.util.WTException;
+  public static wt.epm.EPMAuthAppVersionRef newEPMAuthAppVersionRef(wt.fc.ObjectIdentifier) throws wt.util.WTException;
+  public void inflate(wt.fc.Persistable);
+  public void inflate(wt.fc.CachedObjectReference);
+}
+
+Compiled from "_EPMAuthoringAppType.java"
+public abstract class wt.epm._EPMAuthoringAppType extends wt.fc.EnumeratedType {
+  public wt.epm._EPMAuthoringAppType();
+  public static wt.epm.EPMAuthoringAppType newEPMAuthoringAppType(int) throws java.lang.IllegalAccessException;
+  public static wt.epm.EPMAuthoringAppType toEPMAuthoringAppType(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.epm.EPMAuthoringAppType getEPMAuthoringAppTypeDefault();
+  public static wt.epm.EPMAuthoringAppType[] getEPMAuthoringAppTypeSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "EPMAuthoringAppType.java"
+public class wt.epm.EPMAuthoringAppType extends wt.epm._EPMAuthoringAppType {
+}
+
+Compiled from "_EPMAuthoringAppVersion.java"
+public abstract class wt.epm._EPMAuthoringAppVersion implements wt.fc.Persistable,java.io.Externalizable {
+  public static final java.lang.String AUTHORING_APPLICATION;
+  public static final java.lang.String VERSION_NUMBER;
+  public static final java.lang.String VERSION_NAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMAuthoringAppVersion();
+  public wt.epm.EPMAuthoringAppType getAuthoringApplication();
+  public void setAuthoringApplication(wt.epm.EPMAuthoringAppType) throws wt.util.WTPropertyVetoException;
+  public int getVersionNumber();
+  public void setVersionNumber(int) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getVersionName();
+  public void setVersionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.fc.PersistInfo getPersistInfo();
+  public void setPersistInfo(wt.fc.PersistInfo);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "EPMAuthoringAppVersion.java"
+public class wt.epm.EPMAuthoringAppVersion extends wt.epm._EPMAuthoringAppVersion {
+  public wt.epm.EPMAuthoringAppVersion();
+  public java.lang.String toString();
+  public static wt.epm.EPMAuthoringAppVersion newEPMAuthoringAppVersion(wt.epm.EPMAuthoringAppType, int, java.lang.String) throws wt.util.WTException;
+  public java.lang.String getIdentity();
+  public java.lang.String getType();
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "_EPMBoxExtents.java"
+public abstract class wt.epm._EPMBoxExtents implements wt.fc.ObjectMappable,java.io.Externalizable {
+  public static final java.lang.String AX;
+  public static final java.lang.String AY;
+  public static final java.lang.String AZ;
+  public static final java.lang.String BX;
+  public static final java.lang.String BY;
+  public static final java.lang.String BZ;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMBoxExtents();
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "EPMBoxExtents.java"
+public class wt.epm.EPMBoxExtents extends wt.epm._EPMBoxExtents {
+  public wt.epm.EPMBoxExtents();
+  public java.lang.String toString();
+  public java.util.Vector getAxyz();
+  public java.util.Vector getBxyz();
+  public void setAxyz(java.util.Vector);
+  public void setBxyz(java.util.Vector);
+  public void setCorners(java.lang.Double, java.lang.Double, java.lang.Double, java.lang.Double, java.lang.Double, java.lang.Double);
+  public static wt.epm.EPMBoxExtents newEPMBoxExtents() throws wt.util.WTException;
+}
+
+Compiled from "EPMCADNameHelper.java"
+class wt.epm.EPMCADNameHelper {
+}
+
+Compiled from "_EPMCADNamespace.java"
+public abstract class wt.epm._EPMCADNamespace implements wt.fc.Persistable,java.io.Externalizable {
+  public static final java.lang.String CADNAME;
+  public static final java.lang.String MASTER;
+  public static final java.lang.String MASTER_REFERENCE;
+  public static final java.lang.String CONTEXT;
+  public static final java.lang.String CONTEXT_REFERENCE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMCADNamespace();
+  public java.lang.String getCADName();
+  public void setCADName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMDocumentMaster getMaster();
+  public wt.fc.ObjectReference getMasterReference();
+  public void setMaster(wt.epm.EPMDocumentMaster) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setMasterReference(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public wt.fc.Persistable getContext();
+  public wt.fc.ObjectReference getContextReference();
+  public void setContext(wt.fc.Persistable) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setContextReference(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public wt.fc.PersistInfo getPersistInfo();
+  public void setPersistInfo(wt.fc.PersistInfo);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "EPMCADNamespace.java"
+public class wt.epm.EPMCADNamespace extends wt.epm._EPMCADNamespace {
+  public static final java.lang.String PROJECT_REFERENCE;
+  public static final java.lang.String WORKSPACE_REFERENCE;
+  public wt.epm.EPMCADNamespace();
+  public void setCADName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public static wt.epm.EPMCADNamespace newEPMCADNamespace(wt.fc.ObjectReference, wt.fc.ObjectReference, java.lang.String) throws wt.util.WTException;
+  public java.lang.String getIdentity();
+  public java.lang.String getType();
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "_EPMCADReferenceControl.java"
+public abstract class wt.epm._EPMCADReferenceControl implements wt.fc.ObjectMappable,java.io.Externalizable {
+  public static final java.lang.String GEOM_RESTR;
+  public static final java.lang.String GEOM_RESTR_RECURSIVE;
+  public static final java.lang.String SCOPE;
+  public static final java.lang.String VIOL_RESTRICTION;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMCADReferenceControl();
+  public int getGeomRestr();
+  public void setGeomRestr(int) throws wt.util.WTPropertyVetoException;
+  public boolean isGeomRestrRecursive();
+  public void setGeomRestrRecursive(boolean) throws wt.util.WTPropertyVetoException;
+  public int getScope();
+  public void setScope(int) throws wt.util.WTPropertyVetoException;
+  public int getViolRestriction();
+  public void setViolRestriction(int) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "EPMCADReferenceControl.java"
+public class wt.epm.EPMCADReferenceControl extends wt.epm._EPMCADReferenceControl {
+  public wt.epm.EPMCADReferenceControl();
+  public static wt.epm.EPMCADReferenceControl newEPMCADReferenceControl(int, boolean, int, int) throws wt.util.WTException;
+  public boolean equals(java.lang.Object);
+}
+
+Compiled from "EPMConstructorListener.java"
+public interface wt.epm.EPMConstructorListener extends java.util.EventListener,java.io.Serializable {
+  public abstract void objectConstructed(java.util.EventObject) throws wt.util.WTException;
+}
+
+Compiled from "EPMContentDelegate.java"
+public interface wt.epm.EPMContentDelegate {
+  public abstract void renumberContents(wt.epm.EPMObject, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract void checkContents(wt.epm.EPMObject, java.lang.String) throws wt.util.WTException;
+  public abstract void renumberIteration(wt.content.FormatContentHolder, java.lang.String, java.lang.String) throws wt.util.WTException, java.beans.PropertyVetoException, java.io.IOException;
+}
+
+Compiled from "EPMContextHelper.java"
+public class wt.epm.EPMContextHelper implements java.io.Externalizable {
+  public static final wt.epm.EPMContextManager manager;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm.EPMContextHelper();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static void fireConstructor(wt.epm.EPMObject) throws wt.util.WTException;
+  public static wt.epm.EPMApplicationType getApplication() throws wt.util.WTException;
+  public static void setApplication(wt.epm.EPMApplicationType) throws wt.util.WTPropertyVetoException;
+  public static void fireVetoableChange(wt.epm.EPMObject, java.lang.String, java.lang.Object, java.lang.Object) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "EPMContextManager.java"
+public interface wt.epm.EPMContextManager {
+  public abstract void put(java.lang.Object, java.lang.Object) throws wt.util.WTException;
+  public abstract java.lang.Object get(java.lang.Object) throws wt.util.WTException;
+  public abstract wt.epm.EPMVetoableChangeListener[] getChangeListeners() throws wt.util.WTException;
+  public abstract wt.epm.EPMConstructorListener[] getConstructorListeners() throws wt.util.WTException;
+}
+
+Compiled from "EPMDefaultContentDelegate.java"
+public class wt.epm.EPMDefaultContentDelegate implements wt.epm.EPMContentDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm.EPMDefaultContentDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void renumberContents(wt.epm.EPMObject, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public void checkContents(wt.epm.EPMObject, java.lang.String) throws wt.util.WTException;
+  public void renumberIteration(wt.content.FormatContentHolder, java.lang.String, java.lang.String) throws wt.util.WTException, java.beans.PropertyVetoException, java.io.IOException;
+}
+
+Compiled from "_EPMDocConfigSpec.java"
+public abstract class wt.epm._EPMDocConfigSpec extends wt.enterprise.Simple implements wt.ownership.Ownable,wt.vc.config.PersistableConfigSpec,java.io.Externalizable {
+  public static final java.lang.String BASELINE_ACTIVE;
+  public static final java.lang.String LIFE_CYCLE_ACTIVE;
+  public static final java.lang.String FOLDERED_ACTIVE;
+  public static final java.lang.String EFFECTIVITY_ACTIVE;
+  public static final java.lang.String AS_STORED_ACTIVE;
+  public static final java.lang.String PROMOTION_NOTICE_ACTIVE;
+  public static final java.lang.String SANDBOX_ACTIVE;
+  public static final java.lang.String WORKING_INCLUDED;
+  public static final java.lang.String BASELINE;
+  public static final java.lang.String LIFE_CYCLE;
+  public static final java.lang.String FOLDERED;
+  public static final java.lang.String EFFECTIVITY;
+  public static final java.lang.String AS_STORED_CONFIG;
+  public static final java.lang.String SANDBOX_CONFIG;
+  public static final java.lang.String PROMOTION_NOTICE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMDocConfigSpec();
+  public boolean isBaselineActive();
+  public void setBaselineActive(boolean);
+  public boolean isLifeCycleActive();
+  public void setLifeCycleActive(boolean);
+  public boolean isFolderedActive();
+  public void setFolderedActive(boolean);
+  public boolean isEffectivityActive();
+  public void setEffectivityActive(boolean);
+  public boolean isAsStoredActive();
+  public void setAsStoredActive(boolean);
+  public boolean isPromotionNoticeActive();
+  public void setPromotionNoticeActive(boolean);
+  public boolean isSandboxActive();
+  public void setSandboxActive(boolean);
+  public boolean isWorkingIncluded();
+  public void setWorkingIncluded(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.vc.config.BaselineConfigSpec getBaseline();
+  public void setBaseline(wt.vc.config.BaselineConfigSpec);
+  public wt.vc.config.LifeCycleConfigSpec getLifeCycle();
+  public void setLifeCycle(wt.vc.config.LifeCycleConfigSpec);
+  public wt.vc.config.IteratedFolderedConfigSpec getFoldered();
+  public void setFoldered(wt.vc.config.IteratedFolderedConfigSpec);
+  public wt.vc.config.EffectivityConfigSpec getEffectivity();
+  public void setEffectivity(wt.vc.config.EffectivityConfigSpec);
+  public wt.epm.workspaces.EPMAsStoredConfigSpec getAsStoredConfig();
+  public void setAsStoredConfig(wt.epm.workspaces.EPMAsStoredConfigSpec);
+  public wt.sandbox.SandboxConfigSpec getSandboxConfig();
+  public void setSandboxConfig(wt.sandbox.SandboxConfigSpec);
+  public wt.maturity.PromotionNoticeConfigSpec getPromotionNotice();
+  public void setPromotionNotice(wt.maturity.PromotionNoticeConfigSpec);
+  public wt.ownership.Ownership getOwnership();
+  public void setOwnership(wt.ownership.Ownership);
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "EPMDocConfigSpec.java"
+public class wt.epm.EPMDocConfigSpec extends wt.epm._EPMDocConfigSpec {
+  public wt.epm.EPMDocConfigSpec();
+  public void setBaselineActive(boolean);
+  public void setLifeCycleActive(boolean);
+  public void setFolderedActive(boolean);
+  public void setEffectivityActive(boolean);
+  public void setAsStoredActive(boolean);
+  public void setPromotionNoticeActive(boolean);
+  public void setSandboxActive(boolean);
+  public static wt.epm.EPMDocConfigSpec newEPMDocConfigSpec() throws wt.util.WTException;
+  public static wt.epm.EPMDocConfigSpec newEPMDocConfigSpec(wt.vc.config.BaselineConfigSpec) throws wt.util.WTException;
+  public static wt.epm.EPMDocConfigSpec newEPMDocConfigSpec(wt.vc.config.LifeCycleConfigSpec) throws wt.util.WTException;
+  public static wt.epm.EPMDocConfigSpec newEPMDocConfigSpec(wt.vc.config.IteratedFolderedConfigSpec) throws wt.util.WTException;
+  public static wt.epm.EPMDocConfigSpec newEPMDocConfigSpec(wt.epm.workspaces.EPMAsStoredConfigSpec) throws wt.util.WTException;
+  public static wt.epm.EPMDocConfigSpec newEPMDocConfigSpec(wt.vc.config.BaselineConfigSpec, wt.vc.config.LifeCycleConfigSpec, wt.vc.config.IteratedFolderedConfigSpec) throws wt.util.WTException;
+  public wt.vc.config.ConfigSpec getActive();
+  public void setLatestActive();
+  public static wt.epm.EPMDocConfigSpec newEPMDocConfigSpec(wt.vc.config.EffectivityConfigSpec) throws wt.util.WTException;
+  public static wt.epm.EPMDocConfigSpec newEPMDocConfigSpec(wt.sandbox.SandboxConfigSpec) throws wt.util.WTException;
+  public static wt.epm.EPMDocConfigSpec newEPMDocConfigSpec(wt.maturity.PromotionNoticeConfigSpec) throws wt.util.WTException;
+  public wt.fc.WTObject duplicate() throws wt.util.WTException;
+  public wt.query.QuerySpec appendSearchCriteria(wt.query.QuerySpec) throws wt.util.WTException, wt.query.QueryException;
+  public wt.fc.QueryResult process(wt.fc.QueryResult) throws wt.util.WTException;
+  public java.lang.Object getRelationalConfigSpec() throws wt.util.WTException;
+}
+
+Compiled from "EPMDocConfigSpecHelper.java"
+public class wt.epm.EPMDocConfigSpecHelper {
+  public wt.epm.EPMDocConfigSpecHelper();
+  public static boolean isEquivalent(wt.epm.EPMDocConfigSpec, wt.epm.EPMDocConfigSpec);
+}
+
+Compiled from "EPMDocContentDelegate.java"
+public class wt.epm.EPMDocContentDelegate extends wt.epm.EPMDefaultContentDelegate implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm.EPMDocContentDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void renumberContents(wt.epm.EPMObject, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public void checkContents(wt.epm.EPMObject, java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "EPMDocGetConfigSpecForDelegate.java"
+public class wt.epm.EPMDocGetConfigSpecForDelegate implements wt.vc.config.GetConfigSpecForDelegate2 {
+  public wt.epm.EPMDocGetConfigSpecForDelegate();
+  public java.util.List<wt.vc.config.ConfigSpec> getConfigSpecFor(wt.filter.NavCriteriaContext) throws wt.util.WTException;
+  public final java.util.List<wt.vc.config.ConfigSpec> getSandboxConfigSpecFor(wt.filter.NavCriteriaContext) throws wt.util.WTException;
+}
+
+Compiled from "_EPMDocSubType.java"
+public abstract class wt.epm._EPMDocSubType extends wt.fc.EnumeratedType {
+  public wt.epm._EPMDocSubType();
+  public static wt.epm.EPMDocSubType newEPMDocSubType(int) throws java.lang.IllegalAccessException;
+  public static wt.epm.EPMDocSubType toEPMDocSubType(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.epm.EPMDocSubType getEPMDocSubTypeDefault();
+  public static wt.epm.EPMDocSubType[] getEPMDocSubTypeSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "EPMDocSubType.java"
+public class wt.epm.EPMDocSubType extends wt.epm._EPMDocSubType {
+}
+
+Compiled from "_EPMDocument.java"
+public abstract class wt.epm._EPMDocument extends wt.enterprise.RevisionControlled implements wt.epm.supportingdata.EPMSupportingDataHolder,wt.doc.DocumentVersion,wt.content.FormatContentHolder,wt.vc.baseline.Baselineable,wt.epm.EPMObject,wt.build.BuildSource,wt.effectivity.EffectivityManageable,wt.viewmarkup.GraphicallyRepresentable,wt.ufid.Federatable,wt.occurrence.UsesOccurrenceContext,wt.inf.container.WTContained,wt.org.OrganizationOwnedVersion,wt.vc.OneOffVersioned,wt.type.Typed,wt.epm.familytable.EPMFeatureContainer,wt.epm.familytable.EPMParameterContainer,wt.epm.interfaces.WorkspaceTrackable,wt.esi.Releasable,wt.fc.archive.Archiveable,wt.generic.OVTemplate,wt.generic.Variant,wt.access.IdentityAccessControlled,wt.fc.archive.ArchiveablePrimary,wt.build.VersionedBuildTarget,wt.enterprise.Templateable,wt.sandbox.Interoperable,wt.facade.persistedcollection.PersistedCollectable,wt.epm.modelitems.ModelItemContainer,wt.epm.alternaterep.AlternateRepContainer,wt.folder.history.Movable,wt.generic.Genericizable,wt.projmgmt.deliverable.VersionedSubjectOfDeliverable,java.io.Externalizable {
+  public static final java.lang.String EXTENTS_VALID;
+  public static final java.lang.String MISSING_DEPENDENTS;
+  public static final java.lang.String PLACE_HOLDER;
+  public static final java.lang.String DESCRIPTION;
+  public static final java.lang.String DB_KEY_SIZE;
+  public static final java.lang.String VERIFIED;
+  public static final java.lang.String REVISION_NUMBER;
+  public static final java.lang.String FAMILY_TABLE_STATUS;
+  public static final java.lang.String LENGTH_SCALE;
+  public static final java.lang.String DERIVED;
+  public static final java.lang.String BOX_EXTENTS;
+  public static final java.lang.String REFERENCE_CONTROL;
+  public static final java.lang.String NUMBER;
+  public static final java.lang.String NAME;
+  public static final java.lang.String CADNAME;
+  public static final java.lang.String GLOBAL_ID;
+  public static final java.lang.String DOC_TYPE;
+  public static final java.lang.String DOC_SUB_TYPE;
+  public static final java.lang.String OWNER_APPLICATION;
+  public static final java.lang.String AUTHORING_APPLICATION;
+  public static final java.lang.String DEFAULT_UNIT;
+  public static final java.lang.String AUTHORING_APP_VERSION;
+  public static final java.lang.String AUTHORING_APP_VERSION_REFERENCE;
+  public static final java.lang.String AS_STORED_CONFIG;
+  public static final java.lang.String AS_STORED_CONFIG_REFERENCE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMDocument();
+  public boolean isExtentsValid();
+  public void setExtentsValid(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isMissingDependents();
+  public void setMissingDependents(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isPlaceHolder();
+  public void setPlaceHolder(boolean) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getDescription();
+  public void setDescription(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public int getDbKeySize();
+  public void setDbKeySize(int) throws wt.util.WTPropertyVetoException;
+  public boolean isVerified();
+  public void setVerified(boolean) throws wt.util.WTPropertyVetoException;
+  public int getRevisionNumber();
+  public void setRevisionNumber(int) throws wt.util.WTPropertyVetoException;
+  public int getFamilyTableStatus();
+  public void setFamilyTableStatus(int) throws wt.util.WTPropertyVetoException;
+  public java.lang.Double getLengthScale();
+  public void setLengthScale(java.lang.Double) throws wt.util.WTPropertyVetoException;
+  public boolean isDerived();
+  public void setDerived(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMBoxExtents getBoxExtents();
+  public void setBoxExtents(wt.epm.EPMBoxExtents);
+  public wt.epm.EPMCADReferenceControl getReferenceControl();
+  public void setReferenceControl(wt.epm.EPMCADReferenceControl) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getNumber();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getCADName();
+  public void setCADName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getGlobalID();
+  public wt.epm.EPMDocumentType getDocType();
+  public void setDocType(wt.epm.EPMDocumentType) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMDocSubType getDocSubType();
+  public void setDocSubType(wt.epm.EPMDocSubType) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMApplicationType getOwnerApplication();
+  public wt.epm.EPMAuthoringAppType getAuthoringApplication();
+  public wt.part.QuantityUnit getDefaultUnit();
+  public wt.epm.EPMAuthoringAppVersion getAuthoringAppVersion();
+  public wt.epm.EPMAuthAppVersionRef getAuthoringAppVersionReference();
+  public void setAuthoringAppVersion(wt.epm.EPMAuthoringAppVersion) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setAuthoringAppVersionReference(wt.epm.EPMAuthAppVersionRef) throws wt.util.WTPropertyVetoException;
+  public wt.epm.workspaces.EPMAsStoredConfig getAsStoredConfig();
+  public wt.fc.ObjectReference getAsStoredConfigReference();
+  public void setAsStoredConfig(wt.epm.workspaces.EPMAsStoredConfig) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setAsStoredConfigReference(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public wt.content.ContentItem getPrimary();
+  public void setPrimary(wt.content.ContentItem) throws wt.util.WTPropertyVetoException;
+  public wt.content.DataFormatReference getFormat();
+  public void setFormat(wt.content.DataFormatReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getFormatName();
+  public java.util.Vector getContentVector();
+  public void setContentVector(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public boolean isHasContents();
+  public void setHasContents(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.content.HttpContentOperation getOperation();
+  public void setOperation(wt.content.HttpContentOperation) throws wt.util.WTPropertyVetoException;
+  public java.util.Vector getHttpVector();
+  public void setHttpVector(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public java.util.Vector getEffVector();
+  public void setEffVector(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public wt.ufid.FederatableInfo getFederatableInfo();
+  public void setFederatableInfo(wt.ufid.FederatableInfo) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getContainerName();
+  public wt.inf.container.WTContainer getContainer();
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainer(wt.inf.container.WTContainer) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getOrganizationUniqueIdentifier();
+  public java.lang.String getOrganizationCodingSystem();
+  public java.lang.String getOrganizationName();
+  public wt.vc.OneOffVersionInfo getOneOffVersionInfo();
+  public void setOneOffVersionInfo(wt.vc.OneOffVersionInfo) throws wt.util.WTPropertyVetoException;
+  public wt.vc.OneOffVersionIdentifier getOneOffVersionIdentifier();
+  public wt.type.TypeDefinitionReference getTypeDefinitionReference();
+  public void setTypeDefinitionReference(wt.type.TypeDefinitionReference) throws wt.util.WTPropertyVetoException;
+  public wt.iba.value.AttributeContainer getAttributeContainer();
+  public void setAttributeContainer(wt.iba.value.AttributeContainer);
+  public wt.enterprise.TemplateInfo getTemplate();
+  public void setTemplate(wt.enterprise.TemplateInfo) throws wt.util.WTPropertyVetoException;
+  public boolean isTemplated();
+  public wt.sandbox.InteropInfo getInteropInfo();
+  public void setInteropInfo(wt.sandbox.InteropInfo) throws wt.util.WTPropertyVetoException;
+  public wt.epm.modelitems.ModelItem getRootItem();
+  public wt.fc.ObjectReference getRootItemReference();
+  public void setRootItem(wt.epm.modelitems.ModelItem) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setRootItemReference(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.Integer getMinimumRequired();
+  public void setMinimumRequired(java.lang.Integer) throws wt.util.WTPropertyVetoException;
+  public java.lang.Integer getMaximumAllowed();
+  public void setMaximumAllowed(java.lang.Integer) throws wt.util.WTPropertyVetoException;
+  public boolean isCollapsible();
+  public void setCollapsible(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.generic.GenericType getGenericType();
+  public void setGenericType(wt.generic.GenericType) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getExpressionData();
+  public void setExpressionData(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "EPMDocument.java"
+public class wt.epm.EPMDocument extends wt.epm._EPMDocument {
+  public static final int FTS_STANDALONE;
+  public static final int FTS_INSTANCE;
+  public static final int FTS_GENERIC;
+  public static final int FTS_FAMILY_TABLE;
+  public static final long R51_EXTERNALIZATION_VERSION_UID;
+  public static final long R62_EXTERNALIZATION_VERSION_UID;
+  public static final long R70_EXTERNALIZATION_VERSION_UID;
+  public static final long R80_EXTERNALIZATION_VERSION_UID;
+  public wt.epm.EPMDocument();
+  public java.lang.String getNumber();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getCADName();
+  public void setCADName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMDocumentType getDocType();
+  public void setDocType(wt.epm.EPMDocumentType) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMDocSubType getDocSubType();
+  public void setDocSubType(wt.epm.EPMDocSubType) throws wt.util.WTPropertyVetoException;
+  public void setPlaceHolder(boolean) throws wt.util.WTPropertyVetoException;
+  public void setDescription(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMApplicationType getOwnerApplication();
+  public wt.epm.EPMAuthoringAppType getAuthoringApplication();
+  public boolean isGeneric();
+  public void setGeneric(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isInstance();
+  public void setInstance(boolean) throws wt.util.WTPropertyVetoException;
+  public boolean isTopGeneric();
+  public void setTopGeneric(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.part.QuantityUnit getDefaultUnit();
+  public void setAuthoringAppVersionReference(wt.epm.EPMAuthAppVersionRef) throws wt.util.WTPropertyVetoException;
+  public static wt.epm.EPMDocument newEPMDocument(java.lang.String, java.lang.String, wt.epm.EPMAuthoringAppType, wt.epm.EPMDocumentType) throws wt.util.WTException;
+  public static wt.epm.EPMDocument newEPMDocument(wt.epm.EPMDocument) throws wt.util.WTException;
+  public static wt.epm.EPMDocument newEPMDocument() throws wt.util.WTException;
+  public static wt.epm.EPMDocument newEPMDocument(java.lang.String, java.lang.String, wt.epm.EPMAuthoringAppType, wt.epm.EPMDocumentType, java.lang.String) throws wt.util.WTException;
+  public static wt.epm.EPMDocument newEPMDocument(java.lang.String, java.lang.String, wt.epm.EPMAuthoringAppType, wt.epm.EPMDocumentType, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public static wt.epm.EPMDocument newEPMDocument(java.lang.String, java.lang.String, wt.epm.EPMAuthoringAppType, wt.epm.EPMDocumentType, java.lang.String, wt.part.QuantityUnit, java.lang.String) throws wt.util.WTException;
+  public static wt.epm.EPMDocument newEPMDocument(java.lang.String, java.lang.String, wt.epm.EPMAuthoringAppType, wt.epm.EPMDocumentType, java.lang.String, wt.part.QuantityUnit) throws wt.util.WTException;
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+  public void setEffVector(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getOrganizationUniqueIdentifier();
+  public wt.org.WTOrganization getOrganization();
+  public void setOrganization(wt.org.WTOrganization) throws wt.util.WTPropertyVetoException;
+  public wt.type.TypeDefinitionInfo getTypeDefinitionInfo();
+  public java.lang.Object getValue();
+  public void setValue(java.lang.String, java.lang.String);
+  public java.lang.String getFlexTypeIdPath();
+  public java.util.Map getFeatureValues() throws wt.util.WTException;
+  public java.util.Map getParameterValues() throws wt.util.WTException;
+  public void setFeatureValues(java.util.Map) throws wt.util.WTPropertyVetoException;
+  public void setParameterValues(java.util.Map) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "EPMDocumentHelper.java"
+public class wt.epm.EPMDocumentHelper implements java.io.Externalizable {
+  public static final wt.epm.EPMDocumentManager service;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String WBM_CONTEXT_KEY;
+  public wt.epm.EPMDocumentHelper();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static boolean isEPMFamilyReviseInProgress();
+  public static boolean isEPMMultiReviseInProgress();
+  public static wt.fc.collections.WTCollection getDocumentMastersByCADName(java.util.Collection<java.lang.String>, wt.epm.EPMAuthoringAppType, wt.inf.container.WTContainer, wt.org.WTOrganization) throws wt.util.WTException;
+  public static wt.fc.collections.WTCollection getDocumentMastersByCADName(java.util.Collection<java.lang.String>, wt.epm.EPMAuthoringAppType, wt.inf.container.WTContainer, wt.org.WTOrganization, boolean) throws wt.util.WTException;
+}
+
+Compiled from "EPMDocumentIterationIdentifier.java"
+public class wt.epm.EPMDocumentIterationIdentifier implements java.io.Serializable {
+  public wt.fc.ObjectIdentifier getOid();
+  public void setOid(wt.fc.ObjectIdentifier) throws wt.util.WTPropertyVetoException;
+  public wt.fc.ObjectIdentifier getMaster();
+  public void setMaster(wt.fc.ObjectIdentifier) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getVersion();
+  public void setVersion(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getIteration();
+  public void setIteration(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isWorkingCopy();
+  public void setWorkingCopy(boolean) throws wt.util.WTPropertyVetoException;
+  public long getMasterID();
+  public wt.epm.EPMDocumentIterationIdentifier(wt.fc.ObjectIdentifier, wt.fc.ObjectIdentifier, java.lang.String, java.lang.String, boolean);
+  public wt.epm.EPMDocumentIterationIdentifier(wt.fc.ObjectIdentifier, wt.fc.ObjectIdentifier, java.lang.String, java.lang.String);
+}
+
+Compiled from "EPMDocumentIterationIdentifierCollection.java"
+public class wt.epm.EPMDocumentIterationIdentifierCollection extends java.util.AbstractCollection implements java.io.Serializable {
+  public boolean add(wt.epm.EPMDocumentIterationIdentifier);
+  public java.util.Collection<java.lang.Long> getMasterIDs();
+  public java.util.Collection<wt.fc.ObjectIdentifier> getMastersOids();
+  public wt.epm.EPMDocumentIterationIdentifier get(wt.fc.ObjectIdentifier) throws wt.util.WTException;
+  public wt.epm.EPMDocumentIterationIdentifier get(long) throws wt.util.WTException;
+  public wt.epm.EPMDocumentIterationIdentifierCollection(java.util.Collection<wt.epm.EPMDocumentIterationIdentifier>, java.lang.Class);
+  public java.util.Iterator iterator();
+  public int size();
+}
+
+Compiled from "EPMDocumentManager.java"
+public interface wt.epm.EPMDocumentManager {
+  public abstract void removeAllDependencies(wt.epm.EPMDocument) throws wt.util.WTException;
+  public abstract java.util.List checkCompatibility(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult[] getBomDifferences(wt.epm.EPMDocument, wt.epm.EPMDocument) throws wt.util.WTException;
+  public abstract void removeAllDependencies(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult findReferencedIterations(wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult findCheckedOutIterations(wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public abstract java.util.Vector collectRenameVetos(wt.fc.WTObject) throws wt.util.WTException;
+  public abstract wt.epm.EPMDocumentMaster changeCADName(wt.epm.EPMDocumentMaster, java.lang.String) throws wt.util.WTException;
+  public abstract java.util.Vector collectChangeCADNameVetos(wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public abstract java.lang.Boolean isCADNameRequired(wt.epm.EPMAuthoringAppType) throws wt.util.WTException;
+  public abstract void markAsModified(wt.fc.QueryResult) throws wt.util.WTException;
+  public abstract void removeFromFamily(wt.epm.EPMDocument, wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTKeyedMap reviseAll(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public abstract void addToFamily(wt.epm.EPMDocument, wt.epm.EPMDocument, java.lang.String) throws wt.util.WTException;
+  public abstract wt.epm.EPMDocument makeStandalone(wt.epm.EPMDocument) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult checkCompatibility(wt.fc.QueryResult) throws wt.util.WTException;
+  public abstract void deleteObjects(java.util.Collection) throws wt.util.WTException;
+  public abstract void removeFromFamily(wt.epm.EPMDocument, wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract void addToFamily(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public abstract void markAsModified(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult checkoutFamilyTables(java.util.Collection, java.util.Collection, wt.folder.Folder) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTSet changeCADName(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection getCreoAuthoredNonCreoDocuments(wt.fc.collections.WTCollection) throws wt.util.WTException;
+}
+
+Compiled from "EPMDocumentManagerEvent.java"
+public class wt.epm.EPMDocumentManagerEvent extends wt.events.KeyedEvent {
+  public static final java.lang.String PRE_CHANGE_CAD_NAME;
+  public static final java.lang.String POST_CHANGE_CAD_NAME;
+  public static java.lang.String generateEventKey(java.lang.String);
+  public wt.events.KeyedEvent[] toSingleObjectEvents() throws wt.util.WTException;
+  public wt.events.KeyedEvent toMultiObjectEvent();
+  public wt.epm.EPMDocumentManagerEvent(java.lang.String, wt.fc.collections.WTKeyedMap);
+  public wt.epm.EPMDocumentManagerEvent(java.lang.String, wt.fc.collections.WTSet);
+}
+
+Compiled from "_EPMDocumentMaster.java"
+public abstract class wt.epm._EPMDocumentMaster extends wt.enterprise.Master implements wt.doc.DocumentMaster,wt.fc.UniquelyIdentified,wt.epm.EPMObject,wt.ufid.Federatable,wt.org.OrganizationOwnedMaster,wt.inf.container.WTContainedIdentified,wt.type.Typed,wt.build.BuildSourceMaster,wt.representation.RepresentableMaster,wt.inf.container.WTContainedFilterable,wt.epm.interfaces.EPMDependencyMaster,wt.generic.GenericizableMaster,wt.option.OptionSetAssignable,wt.projmgmt.deliverable.MasteredSubjectOfDeliverable,java.io.Externalizable {
+  public static final java.lang.String NUMBER;
+  public static final java.lang.String NAME;
+  public static final java.lang.String CADNAME;
+  public static final java.lang.String OWNER_APPLICATION;
+  public static final java.lang.String AUTHORING_APPLICATION;
+  public static final java.lang.String DOC_TYPE;
+  public static final java.lang.String DOC_SUB_TYPE;
+  public static final java.lang.String DEFAULT_UNIT;
+  public static final java.lang.String GLOBAL_ID;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMDocumentMaster();
+  public java.lang.String getNumber();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getCADName();
+  public void setCADName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMApplicationType getOwnerApplication();
+  public void setOwnerApplication(wt.epm.EPMApplicationType) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMAuthoringAppType getAuthoringApplication();
+  public void setAuthoringApplication(wt.epm.EPMAuthoringAppType) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMDocumentType getDocType();
+  public void setDocType(wt.epm.EPMDocumentType) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMDocSubType getDocSubType();
+  public void setDocSubType(wt.epm.EPMDocSubType) throws wt.util.WTPropertyVetoException;
+  public wt.part.QuantityUnit getDefaultUnit();
+  public void setDefaultUnit(wt.part.QuantityUnit) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getGlobalID();
+  public wt.ufid.FederatableInfo getFederatableInfo();
+  public void setFederatableInfo(wt.ufid.FederatableInfo) throws wt.util.WTPropertyVetoException;
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getOrganizationUniqueIdentifier();
+  public java.lang.String getOrganizationCodingSystem();
+  public java.lang.String getOrganizationName();
+  public wt.inf.container.WTContainer getContainer();
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainer(wt.inf.container.WTContainer) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getContainerName();
+  public wt.type.TypeDefinitionReference getTypeDefinitionReference();
+  public void setTypeDefinitionReference(wt.type.TypeDefinitionReference) throws wt.util.WTPropertyVetoException;
+  public wt.iba.value.AttributeContainer getAttributeContainer();
+  public void setAttributeContainer(wt.iba.value.AttributeContainer);
+  public boolean isCollapsible();
+  public void setCollapsible(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.generic.GenericType getGenericType();
+  public void setGenericType(wt.generic.GenericType) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "EPMDocumentMaster.java"
+public class wt.epm.EPMDocumentMaster extends wt.epm._EPMDocumentMaster {
+  public static final long R51_EXTERNALIZATION_VERSION_UID;
+  public static final long R62_EXTERNALIZATION_VERSION_UID;
+  public static final long R70_EXTERNALIZATION_VERSION_UID;
+  public wt.epm.EPMDocumentMaster();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public void setCADName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public void setOwnerApplication(wt.epm.EPMApplicationType) throws wt.util.WTPropertyVetoException;
+  public void setAuthoringApplication(wt.epm.EPMAuthoringAppType) throws wt.util.WTPropertyVetoException;
+  public void setDocType(wt.epm.EPMDocumentType) throws wt.util.WTPropertyVetoException;
+  public void setDocSubType(wt.epm.EPMDocSubType) throws wt.util.WTPropertyVetoException;
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+  public java.lang.String getIdentity();
+  public wt.fc.IdentificationObject getIdentificationObject() throws wt.util.WTException;
+  public static wt.epm.EPMDocumentMaster newEPMDocumentMaster() throws wt.util.WTException;
+  public java.lang.String getOrganizationUniqueIdentifier();
+  public wt.org.WTOrganization getOrganization();
+  public void setOrganization(wt.org.WTOrganization) throws wt.util.WTPropertyVetoException;
+  public wt.type.TypeDefinitionInfo getTypeDefinitionInfo();
+  public java.lang.Object getValue();
+  public void setValue(java.lang.String, java.lang.String);
+  public java.lang.String getFlexTypeIdPath();
+}
+
+Compiled from "_EPMDocumentMasterIdentity.java"
+public abstract class wt.epm._EPMDocumentMasterIdentity extends wt.fc.IdentificationObject implements wt.org.OrganizationOwnedIdentificationObjectNamespace,wt.inf.container.WTContainerNamespace,java.io.Externalizable {
+  public static final java.lang.String NUMBER;
+  public static final java.lang.String NAME;
+  public static final java.lang.String CADNAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMDocumentMasterIdentity();
+  public java.lang.String getNumber();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getCADName();
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainedIdentified getContainedIdentified();
+  public void setContainedIdentified(wt.inf.container.WTContainedIdentified) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getNamespaceReference();
+  public void setNamespaceReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "EPMDocumentMasterIdentity.java"
+public class wt.epm.EPMDocumentMasterIdentity extends wt.epm._EPMDocumentMasterIdentity {
+  public wt.epm.EPMDocumentMasterIdentity();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public static wt.epm.EPMDocumentMasterIdentity newEPMDocumentMasterIdentity(wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public java.lang.String getIdentity();
+}
+
+Compiled from "_EPMDocumentMasterKey.java"
+public abstract class wt.epm._EPMDocumentMasterKey extends wt.fc.SemanticKey implements wt.org.OrganizationOwnedIdentificationObjectNamespace,wt.inf.container.WTContainerNamespace,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._EPMDocumentMasterKey();
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainedIdentified getContainedIdentified();
+  public void setContainedIdentified(wt.inf.container.WTContainedIdentified) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getNamespaceReference();
+  public void setNamespaceReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "EPMDocumentMasterKey.java"
+public class wt.epm.EPMDocumentMasterKey extends wt.epm._EPMDocumentMasterKey {
+  public wt.epm.EPMDocumentMasterKey();
+  public static wt.epm.EPMDocumentMasterKey newEPMDocumentMasterKey(java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "_EPMDocumentType.java"
+public abstract class wt.epm._EPMDocumentType extends wt.fc.EnumeratedType {
+  public wt.epm._EPMDocumentType();
+  public static wt.epm.EPMDocumentType newEPMDocumentType(int) throws java.lang.IllegalAccessException;
+  public static wt.epm.EPMDocumentType toEPMDocumentType(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.epm.EPMDocumentType getEPMDocumentTypeDefault();
+  public static wt.epm.EPMDocumentType[] getEPMDocumentTypeSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "EPMDocumentType.java"
+public class wt.epm.EPMDocumentType extends wt.epm._EPMDocumentType {
+}
+
+Compiled from "EPMFamily.java"
+public class wt.epm.EPMFamily implements java.io.Serializable {
+  public wt.epm.EPMFamily(wt.epm.familytable.EPMFamilyTable) throws wt.util.WTException;
+  public wt.epm.EPMFamily(wt.epm.familytable.EPMFamilyTable, java.util.Collection) throws wt.util.WTException;
+  public wt.epm.EPMFamily(wt.epm.familytable.EPMFamilyTable, java.util.Collection, boolean) throws wt.util.WTException;
+  public wt.epm.EPMFamily(wt.epm.familytable.EPMFamilyTable, wt.epm.EPMDocument, java.util.Collection, boolean) throws wt.util.WTException;
+  public wt.epm.EPMFamily(wt.epm.EPMFamily$FamilyTableSnapshot, boolean) throws wt.util.WTException;
+  public wt.epm.familytable.EPMFamilyTable getFamilyTable();
+  public wt.epm.EPMDocument getGeneric();
+  public java.util.List getInstances();
+  public static wt.epm.EPMFamily getEPMFamily(wt.epm.EPMDocument) throws wt.util.WTException;
+  public boolean isComplete();
+  public boolean isCompatible();
+  public java.util.List getIncompatibles();
+  public wt.epm.EPMDocument findCompatibleGeneric() throws wt.util.WTException;
+  public java.lang.String toString();
+  public static wt.fc.QueryResult findFamilies(wt.fc.QueryResult) throws wt.util.WTException;
+  public static wt.fc.QueryResult findFamilies(wt.fc.QueryResult, boolean) throws wt.util.WTException;
+  public static wt.fc.QueryResult findFamilies(wt.fc.QueryResult, boolean, boolean) throws wt.util.WTException;
+  public static wt.fc.QueryResult findFamilies(wt.fc.QueryResult, boolean, boolean, wt.inf.container.WTContainerRef) throws wt.util.WTException;
+  public java.util.List getCompatibleLinks() throws wt.util.WTException;
+  public static wt.epm.EPMDocument getGeneric(wt.epm.EPMDocument, wt.inf.container.WTContainerRef) throws wt.util.WTException;
+  public static java.util.List getAllMembers(java.util.Collection);
+  public static java.util.List getAllInstances(java.util.Collection);
+  public static java.util.List findFamilies(java.util.Collection, wt.vc.config.ConfigSpec) throws wt.util.WTException;
+  public static java.util.List navigateIterationToMaster(java.util.Collection) throws wt.util.WTException;
+  public static long buildId(java.lang.Object) throws wt.util.WTException;
+  public static wt.fc.ObjectIdentifier buildObjectId(java.lang.Class, java.lang.Object) throws wt.util.WTException;
+  public static void splitFamilyTables(wt.fc.QueryResult, java.util.Collection, java.util.Collection) throws wt.util.WTException;
+  public static void splitFamilyTables(java.util.Collection, java.util.Collection, java.util.Collection) throws wt.util.WTException;
+  public static java.util.List getFamilyTableMembersList(java.util.Collection) throws wt.util.WTException;
+  public static wt.epm.EPMFamily$FamilyTableSnapshot findFamilyTableMembers(wt.epm.familytable.EPMFamilyTable) throws wt.util.WTException;
+  public static java.util.Map findFamilyTableMembers(java.util.Collection) throws wt.util.WTException;
+  public static wt.epm.EPMDocument findFamilyTableTopGeneric(wt.epm.familytable.EPMFamilyTable) throws wt.util.WTException;
+  public static wt.fc.collections.WTKeyedMap findFamilyTableTopGenerics(java.util.Collection) throws wt.util.WTException;
+  public static wt.epm.EPMFamily$FamilyTableSnapshot findFamilyTableInstances(wt.epm.familytable.EPMFamilyTable) throws wt.util.WTException;
+  public static java.util.Map findFamilyTableInstances(java.util.Collection) throws wt.util.WTException;
+  public static wt.epm.EPMFamily$FamilyTableQueryByFamilyTable createQueryByFamilyTable(wt.epm.familytable.EPMFamilyTable) throws wt.util.WTException;
+  public static wt.epm.EPMFamily$FamilyTableQueryByFamilyTable createQueryByFamilyTables(java.util.Collection, java.util.Map, boolean) throws wt.util.WTException;
+  public static wt.epm.EPMFamily$FamilyTableQueryByMember createQueryByMember(wt.epm.EPMDocument) throws wt.util.WTException;
+  public static wt.epm.EPMFamily$FamilyTableQueryByMember createQueryByMembers(java.util.Collection, java.util.Map, boolean) throws wt.util.WTException;
+  public static boolean isTopGeneric(int);
+  public static boolean isTopGeneric(java.lang.Object);
+  public static boolean isGeneric(int);
+  public static boolean isGeneric(java.lang.Object);
+  public static boolean isInstance(int);
+  public static boolean isInstance(java.lang.Object);
+  public java.util.List getContainedInLinks() throws wt.util.WTException;
+  public java.util.List getFamilyMembers();
+}
+
+Compiled from "EPMGhostResolverBase.java"
+public abstract class wt.epm.EPMGhostResolverBase {
+  public wt.epm.EPMGhostResolverBase(wt.epm.EPMGhostResolverBase$EPMGhostResolverDelegate);
+  public wt.epm.EPMGhostResolverBase$EPMGhostResolverDelegate getDelegate();
+}
+
+Compiled from "EPMGhostResolver.java"
+public abstract class wt.epm.EPMGhostResolver extends wt.epm.EPMGhostResolverBase {
+  public wt.epm.EPMGhostResolver(wt.epm.workspaces.EPMWorkspace, wt.epm.EPMGhostResolverBase$EPMGhostResolverDelegate);
+  public void addOperationParticipant(wt.fc.QueryKey);
+  public void addOperationParticipant(wt.fc.WTReference);
+  public void addOperationParticipant(wt.epm.EPMDocument);
+  public void addGhostTuple(wt.epm.EPMGhostResolverBase$GhostTuple) throws wt.util.WTException;
+}
+
+Compiled from "EPMListenerFactory.java"
+public class wt.epm.EPMListenerFactory implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String LISTENER_IMPL;
+  public static final java.lang.String NAME_SEPARATOR;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.epm.EPMVetoableChangeListener[] getChangeListeners();
+  public wt.epm.EPMConstructorListener[] getConstructorListeners();
+  public wt.epm.EPMListenerFactory() throws java.lang.ClassNotFoundException, java.io.IOException, java.lang.IllegalAccessException, java.lang.InstantiationException;
+  public void initialize() throws java.lang.ClassNotFoundException, java.io.IOException, java.lang.IllegalAccessException, java.lang.InstantiationException;
+}
+
+Compiled from "_EPMObject.java"
+public interface wt.epm._EPMObject {
+}
+
+Compiled from "EPMObject.java"
+public interface wt.epm.EPMObject extends wt.epm._EPMObject {
+  public static final java.lang.String OWNER_APPLICATION;
+  public static final java.lang.String AUTHORING_APPLICATION;
+  public static final int UNSPECIFIED;
+  public abstract wt.epm.EPMApplicationType getOwnerApplication();
+  public abstract wt.epm.EPMAuthoringAppType getAuthoringApplication();
+  public abstract void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "EPMRenameContentFactory.java"
+public class wt.epm.EPMRenameContentFactory implements wt.services.applicationcontext.ApplicationContextChild,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static void renumberAllContents(wt.fc.WTObject, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public static void checkAllContents(wt.fc.WTObject, java.lang.String) throws wt.util.WTException;
+  public wt.services.applicationcontext.ApplicationContext getApplicationContext();
+  public void setApplicationContext(wt.services.applicationcontext.ApplicationContext) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMRenameContentFactory();
+}
+
+Compiled from "epmResource.java"
+public final class wt.epm.epmResource extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String DOC_TYPE;
+  public static final java.lang.String WORKSPACE_NOT_FOUND;
+  public static final java.lang.String WRONG_TYPE_IN_QUERYRESULT;
+  public static final java.lang.String INSTANCE_HAS_NO_FAMILYTABLE;
+  public static final java.lang.String NO_GENERIC_OR_INSTANCE_FOR_VARIANT_LINK;
+  public static final java.lang.String NULL_CACHE_OBJECT;
+  public static final java.lang.String NO_CONTAINEDIN_TO_CREATE_CELL;
+  public static final java.lang.String ATTR_DEF_NOT_FOUND;
+  public static final java.lang.String NO_GHOST_RESOLUTION;
+  public static final java.lang.String GENERIC_NOT_A_GHOST;
+  public static final java.lang.String NO_DOC_FOR_FT_MEMBER;
+  public static final java.lang.String NO_FT_FOR_TOPGENERIC;
+  public static final java.lang.String NO_GENERIC_FOR_FT;
+  public static final java.lang.String NULL_WORKSPACE;
+  public static final java.lang.String INVALID_DEPENDENCY;
+  public static final java.lang.String INVALID_DEPENDENCY_TYPE;
+  public static final java.lang.String NO_FT_FOR_GENERIC;
+  public static final java.lang.String INTANCE_CANT_HAVE_ITEMS;
+  public static final java.lang.String NO_COLUMN_DEFINITION;
+  public static final java.lang.String NO_COLUMN_VALUE;
+  public static final java.lang.String NO_GENERIC;
+  public static final java.lang.String NO_INHERITANCE_VALUE;
+  public static final java.lang.String INVALID_PARAMETER_COLUMN_DEFINITION;
+  public static final java.lang.String INVALID_FEATURE_DEFINITION;
+  public static final java.lang.String CREATED_GHOSTS_WARNING;
+  public static final java.lang.String MISSING_DEPENDENT_RESOLVED_WARNING;
+  public static final java.lang.String ASSOCIATION_DELETED_FOR_DOCUMENT;
+  public static final java.lang.String CHECKOUT_NONLATEST_WITHOUT_CONFLICT_WARNING;
+  public wt.epm.epmResource();
+}
+
+public class wt.epm.epmResource_en extends java.util.ListResourceBundle {
+  public wt.epm.epmResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.epm.epmResource_en_GB extends java.util.ListResourceBundle {
+  public wt.epm.epmResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.epm.epmResource_en_US extends java.util.ListResourceBundle {
+  public wt.epm.epmResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "epmResource_zh_CN.java"
+public final class wt.epm.epmResource_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String DOC_TYPE;
+  public static final java.lang.String WORKSPACE_NOT_FOUND;
+  public static final java.lang.String WRONG_TYPE_IN_QUERYRESULT;
+  public static final java.lang.String INSTANCE_HAS_NO_FAMILYTABLE;
+  public static final java.lang.String NO_GENERIC_OR_INSTANCE_FOR_VARIANT_LINK;
+  public static final java.lang.String NULL_CACHE_OBJECT;
+  public static final java.lang.String NO_CONTAINEDIN_TO_CREATE_CELL;
+  public static final java.lang.String ATTR_DEF_NOT_FOUND;
+  public static final java.lang.String NO_GHOST_RESOLUTION;
+  public static final java.lang.String GENERIC_NOT_A_GHOST;
+  public static final java.lang.String NO_DOC_FOR_FT_MEMBER;
+  public static final java.lang.String NO_FT_FOR_TOPGENERIC;
+  public static final java.lang.String NO_GENERIC_FOR_FT;
+  public static final java.lang.String NULL_WORKSPACE;
+  public static final java.lang.String INVALID_DEPENDENCY;
+  public static final java.lang.String INVALID_DEPENDENCY_TYPE;
+  public static final java.lang.String NO_FT_FOR_GENERIC;
+  public static final java.lang.String INTANCE_CANT_HAVE_ITEMS;
+  public static final java.lang.String NO_COLUMN_DEFINITION;
+  public static final java.lang.String NO_COLUMN_VALUE;
+  public static final java.lang.String NO_GENERIC;
+  public static final java.lang.String NO_INHERITANCE_VALUE;
+  public static final java.lang.String INVALID_PARAMETER_COLUMN_DEFINITION;
+  public static final java.lang.String INVALID_FEATURE_DEFINITION;
+  public static final java.lang.String CREATED_GHOSTS_WARNING;
+  public static final java.lang.String MISSING_DEPENDENT_RESOLVED_WARNING;
+  public static final java.lang.String ASSOCIATION_DELETED_FOR_DOCUMENT;
+  public static final java.lang.String CHECKOUT_NONLATEST_WITHOUT_CONFLICT_WARNING;
+  public wt.epm.epmResource_zh_CN();
+}
+
+Compiled from "_EPMSequence.java"
+public abstract class wt.epm._EPMSequence implements wt.fc.DatastoreSequence {
+  public wt.epm._EPMSequence();
+}
+
+Compiled from "EPMSequence.java"
+public class wt.epm.EPMSequence extends wt.epm._EPMSequence {
+  public wt.epm.EPMSequence();
+}
+
+Compiled from "EPMSoftTypeConstants.java"
+public interface wt.epm.EPMSoftTypeConstants {
+  public static final java.lang.String DEFAULTDOCUMENTTYPE;
+  public static final java.lang.String DEFAULTDOCUMENTMASTERTYPE;
+  public static final java.lang.String DEFAULTMEMBERLINKTYPE;
+  public static final java.lang.String DEFAULTREFERENCELINKTYPE;
+  public static final java.lang.String DEFAULTMODELITEMLINKTYPE;
+  public static final java.lang.String DYNAMICDOCUMENTTYPE;
+  public static final java.lang.String BURSTCONFIGURATIONTYPE;
+  public static final java.lang.String NOTETYPE;
+}
+
+Compiled from "EPMSoftTypeValidator.java"
+public class wt.epm.EPMSoftTypeValidator extends com.ptc.core.lwc.server.cache.AbstractExternalTypeValidator {
+  public wt.epm.EPMSoftTypeValidator();
+  public void registerValidator() throws wt.util.WTException;
+  public static wt.epm.EPMSoftTypeValidator getInstance();
+  public void validatePreCreate(com.ptc.core.lwc.common.view.TypeDefinitionWriteView) throws wt.util.WTException;
+  public void validatePostCreate(com.ptc.core.lwc.common.view.TypeDefinitionReadView) throws wt.util.WTException;
+  public void validatePreUpdate(com.ptc.core.lwc.common.view.TypeDefinitionWriteView) throws wt.util.WTException;
+  public void validatePostUpdate(com.ptc.core.lwc.common.view.TypeDefinitionReadView) throws wt.util.WTException;
+  public void validatePreDelete(com.ptc.core.lwc.common.view.TypeDefinitionReadView) throws wt.util.WTException;
+}
+
+Compiled from "EPMStandardContextManager.java"
+public class wt.epm.EPMStandardContextManager extends wt.services.StandardManager implements wt.epm.EPMContextManager,java.io.Serializable {
+  public java.lang.String getConceptualClassname();
+  public static wt.epm.EPMStandardContextManager newEPMStandardContextManager() throws wt.util.WTException;
+  public void put(java.lang.Object, java.lang.Object) throws wt.util.WTException;
+  public java.lang.Object get(java.lang.Object) throws wt.util.WTException;
+  public wt.epm.EPMVetoableChangeListener[] getChangeListeners() throws wt.util.WTException;
+  public wt.epm.EPMConstructorListener[] getConstructorListeners() throws wt.util.WTException;
+  public wt.epm.EPMStandardContextManager() throws wt.util.WTException;
+}
+
+Compiled from "EPMStandardDocumentManager.java"
+public class wt.epm.EPMStandardDocumentManager extends wt.services.StandardManager implements wt.epm.EPMDocumentManager,java.io.Serializable {
+  public wt.epm.EPMStandardDocumentManager();
+  public java.lang.String getConceptualClassname();
+  public void registerEvents(wt.services.ManagerService);
+  public static wt.epm.EPMStandardDocumentManager newEPMStandardDocumentManager() throws wt.util.WTException;
+  public void removeAllDependencies(wt.epm.EPMDocument) throws wt.util.WTException;
+  public java.util.List checkCompatibility(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public wt.fc.QueryResult[] getBomDifferences(wt.epm.EPMDocument, wt.epm.EPMDocument) throws wt.util.WTException;
+  public void removeAllDependencies(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public wt.fc.QueryResult findReferencedIterations(wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public wt.fc.QueryResult findCheckedOutIterations(wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public java.util.Vector collectRenameVetos(wt.fc.WTObject) throws wt.util.WTException;
+  public wt.epm.EPMDocumentMaster changeCADName(wt.epm.EPMDocumentMaster, java.lang.String) throws wt.util.WTException;
+  public java.util.Vector collectChangeCADNameVetos(wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public java.lang.Boolean isCADNameRequired(wt.epm.EPMAuthoringAppType) throws wt.util.WTException;
+  public void markAsModified(wt.fc.QueryResult) throws wt.util.WTException;
+  public void removeFromFamily(wt.epm.EPMDocument, wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+  public wt.fc.collections.WTKeyedMap reviseAll(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public void addToFamily(wt.epm.EPMDocument, wt.epm.EPMDocument, java.lang.String) throws wt.util.WTException;
+  public wt.epm.EPMDocument makeStandalone(wt.epm.EPMDocument) throws wt.util.WTException;
+  public wt.fc.QueryResult checkCompatibility(wt.fc.QueryResult) throws wt.util.WTException;
+  public void deleteObjects(java.util.Collection) throws wt.util.WTException;
+  public void removeFromFamily(wt.epm.EPMDocument, wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public void addToFamily(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public void markAsModified(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public wt.fc.QueryResult checkoutFamilyTables(java.util.Collection, java.util.Collection, wt.folder.Folder) throws wt.util.WTException;
+  public wt.fc.collections.WTSet changeCADName(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection getCreoAuthoredNonCreoDocuments(wt.fc.collections.WTCollection) throws wt.util.WTException;
+}
+
+Compiled from "EPMTypeDefinitionEventsHandler.java"
+public class wt.epm.EPMTypeDefinitionEventsHandler {
+  public static boolean upgradeSoftTypesForExistingOrg(wt.inf.container.OrgContainer) throws wt.util.WTException;
+  public static boolean doArbortextUpgrade() throws wt.util.WTException;
+  public static boolean doNoteUpgrade() throws wt.util.WTException;
+  public static wt.iba.definition.litedefinition.AttributeDefDefaultView createAttribute(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public static void addIBAsToDefinition(com.ptc.core.meta.type.mgmt.common.TypeDefinitionNodeView, wt.iba.definition.litedefinition.AttributeDefDefaultView[]) throws wt.util.WTException, java.rmi.RemoteException;
+  public static void setSoftTypeDeleteAllowed(boolean);
+  public static boolean isSoftTypeDeleteAllowed();
+}
+
+Compiled from "EPMValidatorUtility.java"
+public class wt.epm.EPMValidatorUtility {
+  public wt.epm.EPMValidatorUtility();
+  public static boolean setFTValidatorEnabled(boolean) throws wt.util.WTException;
+  public static boolean isFTValidatorEnabled() throws wt.util.WTException;
+  public static boolean isFTValidatorActive();
+}
+
+Compiled from "EPMVetoableChangeListener.java"
+public interface wt.epm.EPMVetoableChangeListener extends java.util.EventListener,java.io.Serializable {
+  public abstract void vetoableChange(java.beans.PropertyChangeEvent) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "FamilyOptions.java"
+public class wt.epm.FamilyOptions implements java.io.Externalizable {
+  public wt.epm.EPMDocument topLevelGeneric;
+  public java.lang.String asStoredName;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm.FamilyOptions();
+  public wt.epm.FamilyOptions(wt.epm.EPMDocument, java.lang.String);
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "FTValidatorTransactionListener.java"
+class wt.epm.FTValidatorTransactionListener implements wt.pom.TransactionCommitListener {
+  public void notifyCommit();
+  public void notifyRollback();
+  public void finishTransaction() throws wt.util.WTException;
+  public void beforeCompletion() throws wt.util.WTException;
+}
+
+Compiled from "LoadAuthoringAppVersion.java"
+public class wt.epm.LoadAuthoringAppVersion {
+  public static final boolean VERBOSE;
+  public wt.epm.LoadAuthoringAppVersion();
+  public static boolean createAuthoringAppVersions(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+}
+
+Compiled from "_MasterIteration.java"
+public abstract class wt.epm._MasterIteration extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String MASTER_ROLE;
+  public static final java.lang.String ITERATION_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._MasterIteration();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "MasterIteration.java"
+public class wt.epm.MasterIteration extends wt.epm._MasterIteration implements java.io.Externalizable {
+  public wt.epm.MasterIteration();
+  public static wt.epm.MasterIteration newMasterIteration(wt.epm.EPMDocumentMaster, wt.epm.EPMDocument) throws wt.util.WTException;
+}
+
+Compiled from "_NamespaceMaster.java"
+public abstract class wt.epm._NamespaceMaster extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String NAMESPACE_ROLE;
+  public static final java.lang.String MASTER_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._NamespaceMaster();
+  public wt.epm.EPMCADNamespace getNamespace();
+  public void setNamespace(wt.epm.EPMCADNamespace) throws wt.util.WTPropertyVetoException;
+  public wt.epm.EPMDocumentMaster getMaster();
+  public void setMaster(wt.epm.EPMDocumentMaster) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "NamespaceMaster.java"
+public class wt.epm.NamespaceMaster extends wt.epm._NamespaceMaster implements java.io.Externalizable {
+  public wt.epm.NamespaceMaster();
+  public static wt.epm.NamespaceMaster newNamespaceMaster(wt.epm.EPMCADNamespace, wt.epm.EPMDocumentMaster) throws wt.util.WTException;
+}
+
+Compiled from "RemoveBadCADNamespace.java"
+public class wt.epm.RemoveBadCADNamespace {
+  public wt.epm.RemoveBadCADNamespace();
+  public static void main(java.lang.String[]) throws wt.util.WTException;
+}
+
+Compiled from "ReviseManagerUtility.java"
+class wt.epm.ReviseManagerUtility {
+}
+
+Compiled from "ReviseOptions.java"
+public class wt.epm.ReviseOptions implements java.io.Externalizable {
+  public wt.vc.wip.Workable objectToRevise;
+  public boolean reviseParts;
+  public wt.team.TeamTemplate teamTemplate;
+  public wt.epm.ReviseOptions$ObjectOptions document;
+  public wt.epm.ReviseOptions$ObjectOptions part;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm.ReviseOptions(wt.epm.workspaces.EPMWorkspace);
+  public wt.epm.ReviseOptions();
+  public wt.epm.ReviseOptions(wt.vc.wip.Workable);
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "_TheEPMCADNamespaceContext.java"
+public abstract class wt.epm._TheEPMCADNamespaceContext extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String EPMCADNAMESPACE_ROLE;
+  public static final java.lang.String CONTEXT_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.epm._TheEPMCADNamespaceContext();
+  public wt.epm.EPMCADNamespace getEPMCADNamespace();
+  public void setEPMCADNamespace(wt.epm.EPMCADNamespace) throws wt.util.WTPropertyVetoException;
+  public wt.fc.Persistable getContext();
+  public void setContext(wt.fc.Persistable) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "TheEPMCADNamespaceContext.java"
+public class wt.epm.TheEPMCADNamespaceContext extends wt.epm._TheEPMCADNamespaceContext implements java.io.Externalizable {
+  public wt.epm.TheEPMCADNamespaceContext();
+  public static wt.epm.TheEPMCADNamespaceContext newTheEPMCADNamespaceContext(wt.epm.EPMCADNamespace, wt.fc.Persistable) throws wt.util.WTException;
+}
+

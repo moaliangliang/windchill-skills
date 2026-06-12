@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "windchill-knowledge": {
+      "command": "python3",
+      "args": ["mcp-windchill-server/server.py"],
+      "env": {
+        "WINDCHILL_API_DB": ""
+      }
+    }
+  }
+}

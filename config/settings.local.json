@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "mcp__plugin_claude-mem_mcp-search__smart_search",
+      "mcp__plugin_claude-mem_mcp-search__search",
+      "mcp__sequential-thinking__sequentialthinking",
+      "mcp__filesystem__create_directory",
+      "mcp__context7__resolve-library-id",
+      "mcp__filesystem__read_text_file"
+    ],
+    "ask": [
+      "Bash(rm *)",
+      "Bash(rmdir *)",
+      "Bash(git reset --hard *)",
+      "Bash(git push --force *)",
+      "Bash(git branch -D *)",
+      "Bash(git clean -fd *)"
+    ]
+  }
+}

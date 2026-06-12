@@ -1,0 +1,1077 @@
+// ================================================================
+// 包: wt.method
+// 类总数: 121
+// 来源: /ptc/Windchill_11.0/Windchill/codebase/wt/method
+// ================================================================
+
+Compiled from "AuthenticationException.java"
+public class wt.method.AuthenticationException extends java.lang.Error {
+  public wt.method.MethodAuthenticator authenticator;
+  public wt.method.AuthenticationException();
+  public wt.method.AuthenticationException(java.lang.String);
+  public wt.method.AuthenticationException(wt.method.MethodAuthenticator);
+}
+
+Compiled from "CancelRMIRequest.java"
+public class wt.method.CancelRMIRequest implements java.io.Serializable,wt.method.RemoteAccess {
+  public static final java.lang.String METHODCONTEXTID;
+  public static final java.lang.String REQUESTID;
+  public wt.method.CancelRMIRequest();
+  public static void cancelRMIRequest(wt.method.MethodContextId) throws java.rmi.RemoteException, java.lang.reflect.InvocationTargetException;
+  public static void cancelServletRequest(wt.servlet.RequestId) throws java.rmi.RemoteException, java.lang.reflect.InvocationTargetException;
+}
+
+Compiled from "ClusterMonitor.java"
+public class wt.method.ClusterMonitor extends wt.cache.CacheManager implements wt.method.RemoteAccess {
+  public static final java.lang.String ALL_SERVERS_KEY;
+  public static final java.lang.String SERVER_INFO_KEY;
+  public wt.method.ClusterMonitor() throws java.rmi.RemoteException;
+  public void putEntry(java.lang.Object, java.lang.Object);
+  public java.lang.Object getEntry(java.lang.Object);
+  public void removeEntry(java.lang.Object);
+  public void reset() throws java.rmi.RemoteException;
+  public void ping();
+  public int getDefaultSize();
+  public java.lang.Object getInfo();
+  public static java.util.HashMap getAllInfos();
+  public static java.util.Vector getAllServers();
+  public static void main(java.lang.String[]);
+}
+
+Compiled from "ContextCaptureDelegate.java"
+public class wt.method.ContextCaptureDelegate implements wt.jmx.core.mbeans.NotificationHandlerDelegate {
+  public wt.method.ContextCaptureDelegate();
+  public boolean preHandleNotification(wt.jmx.core.mbeans.NotificationHandlerMBean, javax.management.ObjectName, javax.management.Notification, boolean);
+  public void postHandleNotification();
+}
+
+Compiled from "CORBACallRegistrar.java"
+public final class wt.method.CORBACallRegistrar {
+  public static final wt.util.CallRegistrar registrar;
+  public wt.method.CORBACallRegistrar();
+  public static void installInstrumentation();
+}
+
+Compiled from "DisableRemoteAccess.java"
+public interface wt.method.DisableRemoteAccess extends java.lang.annotation.Annotation {
+}
+
+Compiled from "FeedbackWrapper.java"
+class wt.method.FeedbackWrapper implements java.io.Serializable,wt.method.MethodFeedback {
+  public void execute();
+}
+
+Compiled from "InheritableMethodLocal.java"
+public class wt.method.InheritableMethodLocal<T> extends wt.method.MethodLocal<T> {
+  public wt.method.InheritableMethodLocal();
+}
+
+Compiled from "MCMetrics.java"
+public class wt.method.MCMetrics extends wt.jmx.core.Metrics {
+  public wt.method.MCMetrics(java.lang.String);
+  public final java.lang.String getMethodContextId();
+  public final long getJDBCCalls();
+  public final long getJNDICalls();
+  public final double getJDBCSeconds();
+  public final double getJNDISeconds();
+  public javax.management.AttributeList getData();
+}
+
+Compiled from "MemoryUsageRedirectStrategy.java"
+public final class wt.method.MemoryUsageRedirectStrategy implements wt.method.MethodServerImpl$RedirectStrategy,javax.management.NotificationListener {
+  public wt.method.MemoryUsageRedirectStrategy() throws javax.management.InstanceNotFoundException;
+  public void handleNotification(javax.management.Notification, java.lang.Object);
+  public boolean shouldRedirect(wt.method.MethodServer, wt.method.MethodArgs);
+}
+
+Compiled from "MethodArgs.java"
+public class wt.method.MethodArgs implements java.io.Externalizable {
+  public java.lang.String targetMethod;
+  public java.lang.String targetClass;
+  public java.lang.Object targetObject;
+  public java.lang.Class[] argTypes;
+  public java.lang.Object[] argObjects;
+  public java.lang.Object authentication;
+  public wt.method.MethodArgs();
+  public wt.method.MethodResult newResult();
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+}
+
+Compiled from "MethodArgsReader.java"
+public class wt.method.MethodArgsReader implements wt.method.MethodArgsReaderIfc {
+  public wt.method.MethodArgsReader();
+  public void readExternal(wt.method.MethodArgs, java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "MethodArgsReaderIfc.java"
+public interface wt.method.MethodArgsReaderIfc {
+  public static final java.lang.String versionID;
+  public abstract void readExternal(wt.method.MethodArgs, java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "MethodAuthenticator.java"
+public interface wt.method.MethodAuthenticator {
+  public static final java.lang.String versionID;
+  public abstract wt.method.MethodArgs newMethodArgs();
+  public abstract boolean init();
+  public abstract wt.method.MethodArgs endorse(wt.method.MethodArgs);
+  public abstract boolean failure(wt.method.MethodArgs, wt.method.AuthenticationException);
+  public abstract void setServer(wt.method.RemoteMethodServer);
+  public abstract wt.method.RemoteMethodServer getServer();
+}
+
+Compiled from "MethodContext.java"
+public final class wt.method.MethodContext extends java.util.Hashtable<java.lang.Object, java.lang.Object> implements wt.method.MethodLocal$Scope {
+  public static final java.lang.String REGISTERED;
+  public final wt.method.MethodContextMBean mbean;
+  public org.apache.log4j.Level contextLogLevel;
+  public wt.method.MethodContext(java.lang.String, java.lang.Object);
+  public wt.method.MethodContext(com.infoengine.util.IeContext);
+  public wt.method.MethodContext(wt.method.MethodContext);
+  public wt.method.MethodContext(wt.method.MethodContext, boolean, java.lang.Object);
+  public void setParentMethodContext(wt.method.MethodContext);
+  public wt.method.MethodContextId getParentMethodContextId();
+  public wt.method.MethodContext(wt.method.PseudoMethodArgs);
+  public void unregister(java.lang.Throwable);
+  public synchronized void unregister();
+  public static wt.method.MethodContextMonitorMBean getMonitor();
+  public static void unregisterDeadContexts();
+  public static java.util.Map<java.lang.Long, java.lang.Object[]> getCurrentMinimalDataMap(boolean);
+  public static java.util.Map<java.lang.Long, java.lang.Object> getCurrentContextIdMap();
+  public <T> void registerMethodLocal(wt.method.MethodLocal<T>, wt.method.MethodLocal$ValueHolder<T>);
+  public <T> wt.method.MethodLocal$ValueHolder<T> getMethodLocalValueHolder(wt.method.MethodLocal<T>);
+  public void unregisterMethodLocal(wt.method.MethodLocal<?>);
+  public java.util.Map<java.lang.Object, java.lang.Object> getLocalMap();
+  public synchronized void setThread(java.lang.Thread);
+  public static wt.method.MethodContext getContext();
+  public static wt.method.MethodContext getContext(wt.method.MethodContextId);
+  public static wt.method.MethodContext[] getContexts(wt.servlet.RequestId);
+  public static wt.method.MethodContext getContext(java.lang.String);
+  public java.lang.Throwable getException();
+  public void setException(java.lang.Throwable);
+  public void setExceptionIfUnset(java.lang.Throwable);
+  public static wt.method.MethodContext getContext(java.lang.Thread);
+  public wt.method.MethodContextId getId();
+  public wt.method.MethodArgs getMethodArgs();
+  public java.lang.String getTargetMethodName();
+  public java.lang.String getTargetClassName();
+  public java.lang.Object getTargetObject();
+  public java.lang.Object[] getArgObjects();
+  public java.lang.Class[] getArgTypes();
+  public java.lang.String getClientHost();
+  public java.lang.Object getAuthentication();
+  public void setAuthentication(java.lang.Object);
+  public boolean isForCurrentThread();
+  public static int getActiveCount();
+  public static int getTotalCount();
+  public boolean sendFeedback(wt.method.MethodFeedback);
+  public synchronized void interrupt();
+  public boolean isInterrupted();
+  public static void interrupt(wt.method.MethodContextId);
+  public static void interrupt(java.lang.Thread);
+  public void setAllowRedirect(boolean);
+  public java.lang.String getAccessLogDetail();
+  public void setAccessLogDetail(java.lang.String);
+  public static wt.method.POMHandlerIfc getPomHandler();
+  public static void setPomHandler(wt.method.POMHandlerIfc);
+  public void setLocalPomHandler(wt.method.POMHandlerIfc);
+  public static wt.method.POMHandlerIfc getDefaultPomHandler();
+  public static void setDefaultPomHandler(wt.method.POMHandlerIfc);
+  public wt.method.POMHandlerIfc getCurrentPomHandler();
+  public java.lang.Object getPom() throws java.lang.Exception;
+  public java.lang.Object getConnection() throws java.lang.Exception;
+  public void freeConnection();
+  public static boolean shouldEagerlyReleaseInactiveConnections();
+  public static boolean releaseInactiveConnectionStatic();
+  public boolean releaseInactiveConnection();
+  public void setConnection(wt.pom.WTConnection);
+  public void clearConnection();
+  public static int getTotalConnections();
+  public synchronized void addPropertyChangeListener(java.beans.PropertyChangeListener);
+  public synchronized void removePropertyChangeListener(java.beans.PropertyChangeListener);
+  public java.lang.Object put(java.lang.Object, java.lang.Object);
+  public java.lang.Object remove(java.lang.Object);
+  public java.lang.String getUserName();
+  public wt.fc.WTObjectCounter getWTObjectCounter();
+  public void setWTObjectCounter(wt.fc.WTObjectCounter);
+  public long getResultSetArea();
+  public void setResultSetArea(long);
+  public boolean setAccessEnforced(boolean);
+  public boolean isAccessEnforced();
+  public boolean setAdministrativeLockEnforced(wt.fc.adminlock.AdministrativeLockType, boolean);
+  public java.util.Map<wt.fc.adminlock.AdministrativeLockType, java.lang.Boolean> setAdministrativeLocksEnforced(java.util.Map<wt.fc.adminlock.AdministrativeLockType, java.lang.Boolean>);
+  public boolean isAdministrativeLockEnforced(wt.fc.adminlock.AdministrativeLockType);
+  public void disableNotAuthorizedAudit();
+  public boolean isNotAuthorizedAuditEnabled();
+  public void reenableNotAuthorizedAudit();
+  public java.lang.Object getSessionContext();
+  public java.lang.Object setSessionContext(java.lang.Object);
+  public java.lang.Object getEffectivePrincipal();
+  public java.lang.Object setEffectivePrincipal(java.lang.Object);
+}
+
+Compiled from "MethodContextId.java"
+public final class wt.method.MethodContextId extends wt.util.UniqueIdentifier {
+  public wt.method.MethodContextId();
+  public wt.method.MethodContextId(java.lang.String);
+  public static wt.method.MethodContextId parse(java.lang.String);
+}
+
+Compiled from "MethodContextMBean.java"
+public interface wt.method.MethodContextMBean {
+  public abstract java.lang.String getId();
+  public abstract java.lang.String getParentId();
+  public abstract long getThreadId();
+  public abstract java.lang.String getThreadName();
+  public abstract java.lang.String getSessionId();
+  public abstract java.lang.String getUserName();
+  public abstract java.lang.String getTargetClass();
+  public abstract java.lang.String getTargetMethod();
+  public abstract java.lang.String getResultClass();
+  public abstract java.lang.String getSynopsis();
+  public abstract java.lang.String getAccessLogDetail();
+  public abstract int getRedirects();
+  public abstract boolean isRMICall();
+  public abstract java.lang.String[] getArgTypes();
+  public abstract java.lang.String[] getArgs();
+  public abstract java.lang.String getIeContextId();
+  public abstract java.lang.String[] getIeContextIds();
+  public abstract java.lang.String getServletRequestId();
+  public abstract java.lang.String getRemoteAddr();
+  public abstract java.lang.String getClientHost();
+  public abstract java.sql.Timestamp getStartTime();
+  public abstract boolean isCompleted();
+  public abstract boolean isRedirected();
+  public abstract java.lang.String getExecutionPhase();
+  public abstract double getElapsedUnmarshalSeconds();
+  public abstract double getElapsedExecutionSeconds();
+  public abstract double getElapsedMarshalSeconds();
+  public abstract double getElapsedTotalSeconds();
+  public abstract double getElapsedTotalCpuSeconds();
+  public abstract double getElapsedTotalUserSeconds();
+  public abstract long getBlockedCount();
+  public abstract double getBlockedSeconds();
+  public abstract long getWaitedCount();
+  public abstract double getWaitedSeconds();
+  public abstract long getBytesAllocated();
+  public abstract double getPercentageOfTotalCpuTime();
+  public abstract double getProcessPercentageOfTotalCpuTime();
+  public abstract double getPercentageOfProcessCpuTime();
+  public abstract double getAverageActiveContexts();
+  public abstract long getRemoteCacheCalls();
+  public abstract double getElapsedRemoteCacheSeconds();
+  public abstract double getPercentageOfElapsedTimeInRemoteCaching();
+  public abstract long getJNDICalls();
+  public abstract double getElapsedJNDISeconds();
+  public abstract double getPercentageOfElapsedTimeInJNDI();
+  public abstract long getJDBCQueryCalls();
+  public abstract double getElapsedJDBCSeconds();
+  public abstract double getPercentageOfElapsedTimeInJDBC();
+  public abstract double getJDBCConnectionWaitTimeSeconds();
+  public abstract double getPercentageOfElapsedTimeInJDBCConnWait();
+  public abstract java.lang.String[] getJDBCDatabaseSessionIds();
+  public abstract java.lang.String getCurrentJDBCDatabaseSessionId();
+  public abstract long getCORBACalls();
+  public abstract double getElapsedCORBASeconds();
+  public abstract double getPercentageOfElapsedTimeInCORBA();
+  public abstract boolean isError();
+  public abstract java.lang.String getExceptionClass();
+  public abstract java.lang.String getExceptionMessage();
+  public abstract java.lang.String[] getExceptionStackTrace();
+  public abstract long getWTObjectsConstructed();
+  public abstract long getWTObjectsFinalized();
+  public abstract javax.management.openmbean.CompositeData getObjectCounterData() throws javax.management.openmbean.OpenDataException;
+  public abstract javax.management.openmbean.CompositeData getBlockingCallInfo() throws javax.management.openmbean.OpenDataException;
+  public abstract java.lang.String[] getStackTrace();
+  public abstract java.lang.String[] getRemoteCacheCallReport();
+  public abstract javax.management.openmbean.TabularData getRemoteCacheCallData() throws javax.management.openmbean.OpenDataException;
+  public abstract java.lang.String[] dumpStackTrace();
+  public abstract void emailStackTrace(java.lang.String, java.lang.String) throws java.io.IOException, org.xml.sax.SAXException;
+  public abstract void interrupt();
+}
+
+Compiled from "MethodContextMBeanFilter.java"
+public interface wt.method.MethodContextMBeanFilter {
+  public abstract boolean accept(wt.method.MethodContextMBean);
+}
+
+Compiled from "MethodContextMBeanResource.java"
+public class wt.method.MethodContextMBeanResource extends java.util.ListResourceBundle {
+  public wt.method.MethodContextMBeanResource();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextMBeanResource_en.java"
+public class wt.method.MethodContextMBeanResource_en extends java.util.ListResourceBundle {
+  public wt.method.MethodContextMBeanResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextMBeanResource_en_GB.java"
+public class wt.method.MethodContextMBeanResource_en_GB extends java.util.ListResourceBundle {
+  public wt.method.MethodContextMBeanResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextMBeanResource_en_US.java"
+public class wt.method.MethodContextMBeanResource_en_US extends java.util.ListResourceBundle {
+  public wt.method.MethodContextMBeanResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextMonitorBeanInfo.java"
+public class wt.method.MethodContextMonitorBeanInfo extends wt.jmx.core.OverrideableBeanInfo {
+  public wt.method.MethodContextMonitorBeanInfo() throws java.beans.IntrospectionException;
+}
+
+Compiled from "MethodContextMonitor.java"
+public final class wt.method.MethodContextMonitor extends wt.jmx.core.mbeans.DeluxeStatsAndListenersMonitor<wt.method.MethodContext> implements wt.method.MethodContextMonitorMBean, javax.management.NotificationEmitter {
+  public static final java.lang.String[] NOTIF_TYPES;
+  public static final java.lang.String[][] OBJECT_NAME_POSTFIX;
+  public wt.method.MethodContextMonitor() throws javax.management.NotCompliantMBeanException;
+  public java.lang.String[][] getObjectNameSuffix();
+  public wt.jmx.core.AttributeListWrapper getLogData(javax.management.DynamicMBean);
+  public int getActiveContexts();
+  public int getDatabaseConnections();
+  public long getMinAvailableHeapThreshold();
+  public synchronized void setMinAvailableHeapThreshold(long);
+  public double getMinAvailableHeapPercThreshold();
+  public void setMinAvailableHeapPercThreshold(double);
+  public long getLargeResultSetThreshold();
+  public void setLargeResultSetThreshold(long);
+  public boolean isUseThreadAllocationData();
+  public void setUseThreadAllocationData(boolean);
+  public int getSamplingIntervalSeconds();
+  public void setSamplingIntervalSeconds(int);
+  public java.lang.String[] getStatisticsLoggerOutputAttributesSupported();
+  public double getContextTimeWarnThreshold();
+  public void setContextTimeWarnThreshold(double);
+  public double getVeryLongContextTimeThreshold();
+  public void setVeryLongContextTimeThreshold(double);
+  public int getVeryLongContextTimeCheckIntervalSeconds();
+  public void setVeryLongContextTimeCheckIntervalSeconds(int);
+  public int getMaxAverageActiveContextsThreshold();
+  public void setMaxAverageActiveContextsThreshold(int);
+  public java.lang.String getContextLoggerName();
+  public java.lang.String getContextLoggerLevel();
+  public void setContextLoggerLevel(java.lang.String);
+  public java.lang.String getContextLoggerOutputAttributes();
+  public void setContextLoggerOutputAttributes(java.lang.String);
+  public java.lang.String[] getContextLoggerOutputAttributesSupported();
+  public boolean isContextLoggerUseShortFormat();
+  public void setContextLoggerUseShortFormat(boolean);
+  public boolean isContextLoggerMultiLineFormat();
+  public void setContextLoggerMultiLineFormat(boolean);
+  public java.lang.String getContextLoggerSeparatorString();
+  public void setContextLoggerSeparatorString(java.lang.String);
+  public java.lang.String getContextLoggerFormatString();
+  public void setContextLoggerFormatString(java.lang.String);
+  public boolean isContextRegistrationEnabled();
+  public void setContextRegistrationEnabled(boolean);
+  public boolean getObjectCounterEnabled();
+  public void setObjectCounterEnabled(boolean);
+  public javax.management.openmbean.CompositeData getObjectCounterData() throws javax.management.openmbean.OpenDataException;
+  public boolean isProcessCpuTimeMonitoringEnabled();
+  public void setProcessCpuTimeMonitoringEnabled(boolean);
+  public java.lang.String[] getContextListenerNames();
+  public javax.management.openmbean.TabularData getContextListenerData() throws javax.management.openmbean.OpenDataException;
+  public boolean isDetailedRemoteCacheCallTracking();
+  public void setDetailedRemoteCacheCallTracking(boolean);
+  public void addContextListener(java.lang.String, java.lang.String) throws java.lang.ClassNotFoundException, java.lang.InstantiationException, java.lang.IllegalAccessException;
+  public void removeContextListener(java.lang.String);
+  public void interrupt(java.lang.String);
+  public javax.management.MBeanInfo getContextMBeanInfo();
+  public javax.management.AttributeList[] getActiveContextAttributes(java.lang.String[]);
+  public javax.management.AttributeList[] getActiveContextAttributes(java.lang.String[], double);
+  public javax.management.AttributeList[] getActiveContextAttributes(java.lang.String[], wt.method.MethodContextMBeanFilter);
+  public javax.management.AttributeList getActiveContextAttributes(java.lang.String, java.lang.String[]);
+  public void logActiveContexts();
+  public void logActiveContexts(double);
+  public void logActiveContexts(wt.method.MethodContextMBeanFilter);
+  public void logRawStatistics();
+  public void unregisterDeadContexts();
+  public long captureActiveContext(java.lang.String);
+  public long captureActiveContexts();
+  public void releaseCapturedContexts();
+  public void releaseCapturedContextSet(long);
+  public void emailActiveContexts(java.lang.String, java.lang.String, boolean) throws java.io.IOException, javax.management.MalformedObjectNameException, org.xml.sax.SAXException;
+  public java.lang.String getContextXsltStylesheet();
+  public void setContextXsltStylesheet(java.lang.String);
+  public javax.management.ObjectName getContextSetObjectName(long);
+  public void addNotificationListener(javax.management.NotificationListener, javax.management.NotificationFilter, java.lang.Object) throws java.lang.IllegalArgumentException;
+  public javax.management.MBeanNotificationInfo[] getNotificationInfo();
+  public void removeNotificationListener(javax.management.NotificationListener) throws javax.management.ListenerNotFoundException;
+  public void removeNotificationListener(javax.management.NotificationListener, javax.management.NotificationFilter, java.lang.Object) throws javax.management.ListenerNotFoundException;
+}
+
+Compiled from "MethodContextMonitorMBean.java"
+public interface wt.method.MethodContextMonitorMBean extends wt.jmx.core.mbeans.DeluxeStatsMonitorMBean,wt.jmx.core.mbeans.RawStatisticsProviderMBean {
+  public static final java.lang.String MAX_ACTIVE_CONTEXTS_NOTIF_TYPE;
+  public abstract int getActiveContexts();
+  public abstract int getDatabaseConnections();
+  public abstract int getMaxAverageActiveContextsThreshold();
+  public abstract void setMaxAverageActiveContextsThreshold(int);
+  public abstract double getContextTimeWarnThreshold();
+  public abstract void setContextTimeWarnThreshold(double);
+  public abstract double getVeryLongContextTimeThreshold();
+  public abstract void setVeryLongContextTimeThreshold(double);
+  public abstract int getVeryLongContextTimeCheckIntervalSeconds();
+  public abstract void setVeryLongContextTimeCheckIntervalSeconds(int);
+  public abstract java.lang.String getContextLoggerName();
+  public abstract java.lang.String getContextLoggerLevel();
+  public abstract void setContextLoggerLevel(java.lang.String);
+  public abstract java.lang.String getContextLoggerOutputAttributes();
+  public abstract void setContextLoggerOutputAttributes(java.lang.String);
+  public abstract java.lang.String[] getContextLoggerOutputAttributesSupported();
+  public abstract boolean isContextLoggerUseShortFormat();
+  public abstract void setContextLoggerUseShortFormat(boolean);
+  public abstract boolean isContextLoggerMultiLineFormat();
+  public abstract void setContextLoggerMultiLineFormat(boolean);
+  public abstract java.lang.String getContextLoggerSeparatorString();
+  public abstract void setContextLoggerSeparatorString(java.lang.String);
+  public abstract java.lang.String getContextLoggerFormatString();
+  public abstract void setContextLoggerFormatString(java.lang.String);
+  public abstract boolean isContextRegistrationEnabled();
+  public abstract void setContextRegistrationEnabled(boolean);
+  public abstract boolean getObjectCounterEnabled();
+  public abstract void setObjectCounterEnabled(boolean);
+  public abstract javax.management.openmbean.CompositeData getObjectCounterData() throws javax.management.openmbean.OpenDataException;
+  public abstract boolean isProcessCpuTimeMonitoringEnabled();
+  public abstract void setProcessCpuTimeMonitoringEnabled(boolean);
+  public abstract java.lang.String getContextXsltStylesheet();
+  public abstract void setContextXsltStylesheet(java.lang.String);
+  public abstract long getMinAvailableHeapThreshold();
+  public abstract void setMinAvailableHeapThreshold(long);
+  public abstract double getMinAvailableHeapPercThreshold();
+  public abstract void setMinAvailableHeapPercThreshold(double);
+  public abstract long getLargeResultSetThreshold();
+  public abstract void setLargeResultSetThreshold(long);
+  public abstract boolean isUseThreadAllocationData();
+  public abstract void setUseThreadAllocationData(boolean);
+  public abstract int getSamplingIntervalSeconds();
+  public abstract void setSamplingIntervalSeconds(int);
+  public abstract javax.management.MBeanInfo getContextMBeanInfo();
+  public abstract java.lang.String[] getContextListenerNames();
+  public abstract javax.management.openmbean.TabularData getContextListenerData() throws javax.management.openmbean.OpenDataException;
+  public abstract boolean isDetailedRemoteCacheCallTracking();
+  public abstract void setDetailedRemoteCacheCallTracking(boolean);
+  public abstract void addContextListener(java.lang.String, java.lang.String) throws java.lang.ClassNotFoundException, java.lang.InstantiationException, java.lang.IllegalAccessException;
+  public abstract void removeContextListener(java.lang.String);
+  public abstract void interrupt(java.lang.String);
+  public abstract long captureActiveContext(java.lang.String);
+  public abstract long captureActiveContexts();
+  public abstract void releaseCapturedContexts();
+  public abstract void releaseCapturedContextSet(long);
+  public abstract javax.management.ObjectName getContextSetObjectName(long);
+  public abstract void emailActiveContexts(java.lang.String, java.lang.String, boolean) throws java.lang.Exception;
+  public abstract javax.management.AttributeList[] getActiveContextAttributes(java.lang.String[]);
+  public abstract javax.management.AttributeList[] getActiveContextAttributes(java.lang.String[], double);
+  public abstract javax.management.AttributeList[] getActiveContextAttributes(java.lang.String[], wt.method.MethodContextMBeanFilter);
+  public abstract javax.management.AttributeList getActiveContextAttributes(java.lang.String, java.lang.String[]);
+  public abstract void logActiveContexts();
+  public abstract void logActiveContexts(double);
+  public abstract void logActiveContexts(wt.method.MethodContextMBeanFilter);
+  public abstract void logRawStatistics();
+  public abstract void unregisterDeadContexts();
+}
+
+Compiled from "MethodContextMonitorMBeanResource.java"
+public class wt.method.MethodContextMonitorMBeanResource extends java.util.ListResourceBundle {
+  public wt.method.MethodContextMonitorMBeanResource();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextMonitorMBeanResource_en.java"
+public class wt.method.MethodContextMonitorMBeanResource_en extends java.util.ListResourceBundle {
+  public wt.method.MethodContextMonitorMBeanResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextMonitorMBeanResource_en_GB.java"
+public class wt.method.MethodContextMonitorMBeanResource_en_GB extends java.util.ListResourceBundle {
+  public wt.method.MethodContextMonitorMBeanResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextMonitorMBeanResource_en_US.java"
+public class wt.method.MethodContextMonitorMBeanResource_en_US extends java.util.ListResourceBundle {
+  public wt.method.MethodContextMonitorMBeanResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextSet.java"
+final class wt.method.MethodContextSet extends wt.jmx.core.SelfAwareMBean implements wt.method.MethodContextSetMBean {
+  public java.lang.String[][] getObjectNameSuffix();
+  public long getId();
+  public java.sql.Timestamp getCreationTime();
+  public synchronized int getContextCount();
+  public int getCompletedContextCount();
+  public int getErrorCount();
+  public java.lang.String[] getUsersNames();
+  public java.lang.String[] getSynopses();
+  public double getAverageContextSeconds();
+  public double getLongestContextSeconds();
+  public double getAverageContextCpuSeconds();
+  public double getLongestContextCpuSeconds();
+  public java.lang.String[] getContextIdsByContextTime();
+  public java.lang.String[] getContextIdsByJDBCTime();
+  public java.lang.String[] getContextIdsByCpuTime();
+  public java.lang.String[] getContextIdsByPercentageCpuTime();
+  public synchronized void removeCompletedContexts();
+  public void remove();
+}
+
+Compiled from "MethodContextSetMBean.java"
+public interface wt.method.MethodContextSetMBean extends wt.jmx.core.mbeans.SelfEmailingMBean {
+  public abstract long getId();
+  public abstract java.sql.Timestamp getCreationTime();
+  public abstract int getContextCount();
+  public abstract int getCompletedContextCount();
+  public abstract int getErrorCount();
+  public abstract java.lang.String[] getUsersNames();
+  public abstract java.lang.String[] getSynopses();
+  public abstract double getAverageContextSeconds();
+  public abstract double getLongestContextSeconds();
+  public abstract double getAverageContextCpuSeconds();
+  public abstract double getLongestContextCpuSeconds();
+  public abstract java.lang.String[] getContextIdsByContextTime();
+  public abstract java.lang.String[] getContextIdsByJDBCTime();
+  public abstract java.lang.String[] getContextIdsByCpuTime();
+  public abstract java.lang.String[] getContextIdsByPercentageCpuTime();
+  public abstract void removeCompletedContexts();
+  public abstract void remove();
+}
+
+Compiled from "MethodContextSetMBeanResource.java"
+public class wt.method.MethodContextSetMBeanResource extends java.util.ListResourceBundle {
+  public wt.method.MethodContextSetMBeanResource();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextSetMBeanResource_en.java"
+public class wt.method.MethodContextSetMBeanResource_en extends java.util.ListResourceBundle {
+  public wt.method.MethodContextSetMBeanResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextSetMBeanResource_en_GB.java"
+public class wt.method.MethodContextSetMBeanResource_en_GB extends java.util.ListResourceBundle {
+  public wt.method.MethodContextSetMBeanResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodContextSetMBeanResource_en_US.java"
+public class wt.method.MethodContextSetMBeanResource_en_US extends java.util.ListResourceBundle {
+  public wt.method.MethodContextSetMBeanResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "MethodFeedback.java"
+public interface wt.method.MethodFeedback {
+  public static final java.lang.String versionID;
+  public abstract void execute();
+}
+
+Compiled from "MethodInterruptor.java"
+public class wt.method.MethodInterruptor implements wt.method.RemoteAccess {
+  public wt.method.MethodInterruptor();
+  public static synchronized void init() throws java.rmi.RemoteException;
+  public static void interrupt(wt.method.MethodContextId) throws wt.method.MethodServerException;
+  public static void interrupt(wt.servlet.RequestId);
+}
+
+Compiled from "MethodLocal.java"
+public class wt.method.MethodLocal<T> implements wt.fc.MutableHolder<T> {
+  public wt.method.MethodLocal();
+  public final T get();
+  public final void set(T);
+  public final void remove();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.lang.String toString();
+}
+
+Compiled from "MethodLocalContext.java"
+public final class wt.method.MethodLocalContext {
+  public wt.method.MethodLocalContext();
+  public static void reset();
+}
+
+Compiled from "MethodLocalMap.java"
+public final class wt.method.MethodLocalMap<K, V> extends java.util.AbstractMap<K, V> {
+  public wt.method.MethodLocalMap();
+  public boolean containsKey(java.lang.Object);
+  public V get(java.lang.Object);
+  public V put(K, V);
+  public java.util.Set<java.util.Map$Entry<K, V>> entrySet();
+}
+
+Compiled from "methodResource.java"
+public final class wt.method.methodResource extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String NESTED_EXCEPTION;
+  public static final java.lang.String NO_METHOD_CONTEXT;
+  public static final java.lang.String NO_INSTANTIATE_POM_HANDLER;
+  public static final java.lang.String INTERRUPT_ACCESS_DENIED;
+  public static final java.lang.String CALL_THREAD_INTERRUPT;
+  public static final java.lang.String NO_REMOTE_ACCESS_IMPLEMENT;
+  public static final java.lang.String ACCESS_DENIED;
+  public static final java.lang.String METHOD_FAILED;
+  public static final java.lang.String INVOCATION_FAILED;
+  public static final java.lang.String SERVER_EXCEPTION;
+  public static final java.lang.String NO_INVOKE_REMOTE_METHOD;
+  public static final java.lang.String UNABLE_GET_SERVER_INFO;
+  public static final java.lang.String CANNOT_LOCATE_METHOD_SERVER;
+  public static final java.lang.String PING_FAILED;
+  public static final java.lang.String METHOD_CONTEXT_MONITOR_NOTIF_INFO_DESCRIPTION;
+  public static final java.lang.String AVG_ACTIVE_CTXS_TE_NOTIF_MSG;
+  public static final java.lang.String CANNOT_CAPTURE_CONTEXTS_WHILE_NOT_STARTED;
+  public static final java.lang.String CONTEXT_STATS_DATA_TYPE_DESCR;
+  public static final java.lang.String ACT_CTXTS_START_ITEM_DESCR;
+  public static final java.lang.String ACT_CTXTS_END_ITEM_DESCR;
+  public static final java.lang.String ACT_CTXTS_AVG_ITEM_DESCR;
+  public static final java.lang.String ACT_CTXTS_MAX_ITEM_DESCR;
+  public static final java.lang.String COMPLETED_CTXTS_ITEM_DESCR;
+  public static final java.lang.String ERROR_COUNT_ITEM_DESCR;
+  public static final java.lang.String CTXTS_PER_SEC_ITEM_DESCR;
+  public static final java.lang.String CTXT_SECS_AVG_ITEM_DESCR;
+  public static final java.lang.String CTXT_SECS_MAX_ITEM_DESCR;
+  public static final java.lang.String CTXT_CPU_SECS_AVG_ITEM_DESCR;
+  public static final java.lang.String CTXT_USER_SECS_AVG_ITEM_DESCR;
+  public static final java.lang.String AVG_JDBC_CALLS_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String AVG_JNDI_CALLS_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_JDBC_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_JNDI_ITEM_DESCR;
+  public static final java.lang.String CONTEXT_RAW_DATA_TYPE_DESCR;
+  public static final java.lang.String TIME_MILLIS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_ACTIVE_CTXT_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_COMPLETED_CTXTS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_ERROR_COUNT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CTXT_CPU_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CTXT_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CTXT_USER_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JDBC_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JDBC_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JNDI_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JNDI_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JDBC_WAIT_SECS_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_JDBC_WAIT_ITEM_DESCR;
+  public static final java.lang.String CTXT_JDBC_WAIT_SECS_AVG_ITEM_DESCR;
+  public static final java.lang.String REDIRECT_COUNT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_REDIRECT_COUNT_ITEM_DESCR;
+  public static final java.lang.String TIME_NANOS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_FG_JDBC_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_FG_JNDI_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_FG_CTXTS_ITEM_DESCR;
+  public static final java.lang.String AVG_CACHE_CALLS_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_CACHE_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CACHE_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CACHE_SECS_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_DATA_ENTRY_TYPE_DESCR;
+  public static final java.lang.String REMOTE_CACHE_CACHE_NAME_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_OPER_NAME_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_CALLS_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_ELAPSED_SECS_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_DATA_TYPE_DESCR;
+  public static final java.lang.String TOTAL_BLOCKED_COUNT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_BLOCKED_SECONDS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_WAITED_COUNT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_WAITED_SECONDS_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_BLOCKED_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_WAITED_ITEM_DESCR;
+  public static final java.lang.String AVG_BLOCKED_COUNT_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String AVG_WAITED_COUNT_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CORBA_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_FG_CORBA_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CORBA_SECS_ITEM_DESCR;
+  public static final java.lang.String AVG_CORBA_CALLS_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_CORBA_ITEM_DESCR;
+  public wt.method.methodResource();
+}
+
+public class wt.method.methodResource_en extends java.util.ListResourceBundle {
+  public wt.method.methodResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.method.methodResource_en_GB extends java.util.ListResourceBundle {
+  public wt.method.methodResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.method.methodResource_en_US extends java.util.ListResourceBundle {
+  public wt.method.methodResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "methodResource_zh_CN.java"
+public final class wt.method.methodResource_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String NESTED_EXCEPTION;
+  public static final java.lang.String NO_METHOD_CONTEXT;
+  public static final java.lang.String NO_INSTANTIATE_POM_HANDLER;
+  public static final java.lang.String INTERRUPT_ACCESS_DENIED;
+  public static final java.lang.String CALL_THREAD_INTERRUPT;
+  public static final java.lang.String NO_REMOTE_ACCESS_IMPLEMENT;
+  public static final java.lang.String ACCESS_DENIED;
+  public static final java.lang.String METHOD_FAILED;
+  public static final java.lang.String INVOCATION_FAILED;
+  public static final java.lang.String SERVER_EXCEPTION;
+  public static final java.lang.String NO_INVOKE_REMOTE_METHOD;
+  public static final java.lang.String UNABLE_GET_SERVER_INFO;
+  public static final java.lang.String CANNOT_LOCATE_METHOD_SERVER;
+  public static final java.lang.String PING_FAILED;
+  public static final java.lang.String METHOD_CONTEXT_MONITOR_NOTIF_INFO_DESCRIPTION;
+  public static final java.lang.String AVG_ACTIVE_CTXS_TE_NOTIF_MSG;
+  public static final java.lang.String CANNOT_CAPTURE_CONTEXTS_WHILE_NOT_STARTED;
+  public static final java.lang.String CONTEXT_STATS_DATA_TYPE_DESCR;
+  public static final java.lang.String ACT_CTXTS_START_ITEM_DESCR;
+  public static final java.lang.String ACT_CTXTS_END_ITEM_DESCR;
+  public static final java.lang.String ACT_CTXTS_AVG_ITEM_DESCR;
+  public static final java.lang.String ACT_CTXTS_MAX_ITEM_DESCR;
+  public static final java.lang.String COMPLETED_CTXTS_ITEM_DESCR;
+  public static final java.lang.String ERROR_COUNT_ITEM_DESCR;
+  public static final java.lang.String CTXTS_PER_SEC_ITEM_DESCR;
+  public static final java.lang.String CTXT_SECS_AVG_ITEM_DESCR;
+  public static final java.lang.String CTXT_SECS_MAX_ITEM_DESCR;
+  public static final java.lang.String CTXT_CPU_SECS_AVG_ITEM_DESCR;
+  public static final java.lang.String CTXT_USER_SECS_AVG_ITEM_DESCR;
+  public static final java.lang.String AVG_JDBC_CALLS_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String AVG_JNDI_CALLS_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_JDBC_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_JNDI_ITEM_DESCR;
+  public static final java.lang.String CONTEXT_RAW_DATA_TYPE_DESCR;
+  public static final java.lang.String TIME_MILLIS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_ACTIVE_CTXT_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_COMPLETED_CTXTS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_ERROR_COUNT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CTXT_CPU_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CTXT_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CTXT_USER_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JDBC_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JDBC_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JNDI_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JNDI_SECS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_JDBC_WAIT_SECS_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_JDBC_WAIT_ITEM_DESCR;
+  public static final java.lang.String CTXT_JDBC_WAIT_SECS_AVG_ITEM_DESCR;
+  public static final java.lang.String REDIRECT_COUNT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_REDIRECT_COUNT_ITEM_DESCR;
+  public static final java.lang.String TIME_NANOS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_FG_JDBC_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_FG_JNDI_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_FG_CTXTS_ITEM_DESCR;
+  public static final java.lang.String AVG_CACHE_CALLS_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_CACHE_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CACHE_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CACHE_SECS_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_DATA_ENTRY_TYPE_DESCR;
+  public static final java.lang.String REMOTE_CACHE_CACHE_NAME_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_OPER_NAME_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_CALLS_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_ELAPSED_SECS_ITEM_DESCR;
+  public static final java.lang.String REMOTE_CACHE_DATA_TYPE_DESCR;
+  public static final java.lang.String TOTAL_BLOCKED_COUNT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_BLOCKED_SECONDS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_WAITED_COUNT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_WAITED_SECONDS_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_BLOCKED_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_WAITED_ITEM_DESCR;
+  public static final java.lang.String AVG_BLOCKED_COUNT_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String AVG_WAITED_COUNT_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CORBA_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_FG_CORBA_CALLS_ITEM_DESCR;
+  public static final java.lang.String TOTAL_CORBA_SECS_ITEM_DESCR;
+  public static final java.lang.String AVG_CORBA_CALLS_PER_CTXT_ITEM_DESCR;
+  public static final java.lang.String PERC_CTXT_TIME_IN_CORBA_ITEM_DESCR;
+  public wt.method.methodResource_zh_CN();
+}
+
+Compiled from "MethodResult.java"
+class wt.method.MethodResult implements java.io.Externalizable,java.lang.Runnable {
+  public wt.method.MethodResult();
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void run();
+}
+
+Compiled from "MethodResultException.java"
+public class wt.method.MethodResultException extends java.lang.reflect.InvocationTargetException implements java.io.Externalizable {
+  public wt.method.MethodResultException();
+  public wt.method.MethodResultException(java.lang.Throwable);
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public java.lang.String getMessage();
+  public java.lang.Throwable fillInStackTrace();
+  public java.lang.Throwable getTargetException();
+  public java.lang.Throwable getCause();
+}
+
+Compiled from "MethodResultWriter.java"
+class wt.method.MethodResultWriter implements wt.method.MethodResultWriterIfc {
+  public void writeExternal(wt.method.MethodResult, java.io.ObjectOutput) throws java.io.IOException;
+}
+
+Compiled from "MethodResultWriterIfc.java"
+interface wt.method.MethodResultWriterIfc {
+  public static final java.lang.String versionID;
+  public abstract void writeExternal(wt.method.MethodResult, java.io.ObjectOutput) throws java.io.IOException;
+}
+
+Compiled from "MethodServer.java"
+public interface wt.method.MethodServer extends java.rmi.Remote {
+  public static final java.lang.String SERVER_NAME;
+  public abstract wt.method.MethodResult invoke(wt.method.MethodArgs) throws java.rmi.RemoteException, java.lang.ClassNotFoundException, java.lang.NoSuchMethodException, wt.method.ServerLoadException;
+  public abstract wt.method.MethodServerInfo getInfo() throws java.rmi.RemoteException;
+}
+
+Compiled from "MethodServerException.java"
+public class wt.method.MethodServerException extends java.lang.RuntimeException {
+  public java.lang.Throwable detail;
+  public wt.method.MethodServerException();
+  public wt.method.MethodServerException(java.lang.String);
+  public wt.method.MethodServerException(java.lang.String, java.lang.Throwable);
+  public void throwNestedException() throws java.lang.Throwable;
+  public java.lang.String getMessage();
+}
+
+Compiled from "MethodServerImpl.java"
+public class wt.method.MethodServerImpl extends wt.util.RMIServer implements wt.method.MethodServer,wt.manager.ManagedServer,java.rmi.server.Unreferenced,java.lang.Runnable {
+  public wt.method.MethodServerImpl(boolean) throws java.rmi.RemoteException;
+  public void stop();
+  public static boolean isDoingGracefulShutdown();
+  public void ping();
+  public wt.method.MethodResult invoke(wt.method.MethodArgs) throws java.lang.ClassNotFoundException, java.lang.NoSuchMethodException, wt.method.ServerLoadException;
+  public static void validateRemoteInterface(java.lang.Class<?>);
+  public void run();
+  public static wt.method.MethodServerInfo getLocalInfo();
+  public static java.util.Date getStartDate();
+  public static java.io.Serializable getJmxConnectInfo();
+  public static int getTotalInvokeCalls();
+  public wt.method.MethodServerInfo getInfo();
+  public void unreferenced();
+  public static boolean isReady();
+  public static void addReadyListener(java.lang.Runnable);
+  public static void removeReadyListener(java.lang.Runnable);
+}
+
+public final class wt.method.MethodServerImpl_Stub extends java.rmi.server.RemoteStub implements wt.method.MethodServer,wt.manager.ManagedServer,java.rmi.Remote {
+  public wt.method.MethodServerImpl_Stub(java.rmi.server.RemoteRef);
+  public wt.method.MethodServerInfo getInfo() throws java.rmi.RemoteException;
+  public wt.method.MethodResult invoke(wt.method.MethodArgs) throws java.lang.ClassNotFoundException, java.lang.NoSuchMethodException, java.rmi.RemoteException, wt.method.ServerLoadException;
+  public void ping() throws java.rmi.RemoteException;
+  public void stop() throws java.rmi.RemoteException;
+}
+
+Compiled from "MethodServerInfo.java"
+public class wt.method.MethodServerInfo implements java.io.Serializable {
+  public java.util.Date startDate;
+  public int totalMethods;
+  public int totalContexts;
+  public int activeContexts;
+  public long freeMemory;
+  public long totalMemory;
+  public int numSockets;
+  public long bytesIn;
+  public long bytesOut;
+  public int totalConnections;
+  public java.io.Serializable jmxConnectInfo;
+  public wt.method.MethodServerInfo();
+}
+
+Compiled from "MethodServerLauncher.java"
+public class wt.method.MethodServerLauncher extends wt.manager.BaseServerLauncher {
+  public wt.method.MethodServerLauncher();
+  public wt.method.MethodServerLauncher(java.lang.String);
+}
+
+Compiled from "MethodServerMain.java"
+public class wt.method.MethodServerMain implements java.lang.Runnable,wt.util.AppletListener {
+  public void start();
+  public void destroy();
+  public void stop();
+  public static void main(java.lang.String[]) throws java.lang.InterruptedException;
+  public void run();
+}
+
+Compiled from "MethodServerWaiter.java"
+public final class wt.method.MethodServerWaiter {
+  public wt.method.MethodServerWaiter();
+  public static void waitUntilReady();
+  public static boolean isMethodServerReady();
+}
+
+Compiled from "MethodSummary.java"
+final class wt.method.MethodSummary implements java.lang.Runnable {
+  public synchronized void run();
+}
+
+Compiled from "MethodUtils.java"
+public final class wt.method.MethodUtils {
+  public wt.method.MethodUtils();
+  public static java.lang.String getTargetClassName(java.lang.Object, java.lang.String);
+}
+
+Compiled from "OutputStreamProxy.java"
+public class wt.method.OutputStreamProxy implements java.io.Externalizable {
+  public wt.method.OutputStreamProxy(java.io.OutputStream);
+  public wt.method.OutputStreamProxy();
+  public java.io.OutputStream getOutputStream() throws java.io.IOException;
+  public void closeOutputStream() throws java.io.IOException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException;
+}
+
+Compiled from "PingServer.java"
+public class wt.method.PingServer implements wt.method.RemoteAccess {
+  public wt.method.PingServer();
+  public static void ping();
+  public static boolean streamingSupported();
+}
+
+Compiled from "POMHandlerIfc.java"
+public interface wt.method.POMHandlerIfc {
+  public abstract wt.pom.POMIfc getPom() throws java.lang.Exception;
+  public abstract wt.pom.WTConnection getConnection() throws java.lang.Exception;
+  public abstract void freeConnection(wt.pom.WTConnection);
+  public abstract int getTotalConnections();
+}
+
+Compiled from "PseudoMethodArgs.java"
+public class wt.method.PseudoMethodArgs {
+  public wt.method.PseudoMethodArgs(java.lang.String, java.lang.String);
+  public wt.method.PseudoMethodArgs(java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+  public java.lang.String getTargetMethod();
+  public void setTargetMethod(java.lang.String);
+  public java.lang.String getTargetClass();
+  public void setTargetClass(java.lang.String);
+  public java.lang.String getClientHost();
+  public void setClientHost(java.lang.String);
+  public java.lang.String getUser();
+  public void setUser(java.lang.String);
+  public java.lang.String toString();
+}
+
+Compiled from "RemoteAccess.java"
+public interface wt.method.RemoteAccess {
+  public static final java.lang.String versionID;
+}
+
+Compiled from "RemoteAccessProxy.java"
+public interface wt.method.RemoteAccessProxy {
+  public abstract java.lang.Object getInvocationTarget();
+  public abstract java.lang.String getRemoteInterfaceName();
+}
+
+Compiled from "RemoteInterface.java"
+public interface wt.method.RemoteInterface extends java.lang.annotation.Annotation {
+}
+
+Compiled from "RemoteMethodServer.java"
+public class wt.method.RemoteMethodServer {
+  public static boolean ServerFlag;
+  public static wt.method.RemoteMethodServer getInstance(java.net.URL);
+  public static wt.method.RemoteMethodServer getInstance(java.net.URL, java.lang.String);
+  public static wt.method.RemoteMethodServer getDefault();
+  public static boolean getPrivateAuthentication();
+  public static void setPrivateAuthentication(boolean);
+  public static boolean getDefaultPrivateAuthentication();
+  public static void setDefaultPrivateAuthentication(boolean);
+  public static boolean getPrivateAffinity();
+  public static void setPrivateAffinity(boolean);
+  public static boolean getDefaultPrivateAffinity();
+  public static void setDefaultPrivateAffinity(boolean);
+  public void setUserName(java.lang.String);
+  public java.lang.String getUserName();
+  public void setPassword(java.lang.String);
+  public java.lang.String getPassword();
+  public boolean activeRequest();
+  public wt.method.MethodContextId getActiveRequest();
+  public wt.method.MethodContextId getActiveRequest(java.lang.Thread);
+  public java.lang.Object invoke(java.lang.String, java.lang.String, java.lang.Object, java.lang.Class[], java.lang.Object[]) throws java.rmi.RemoteException, java.lang.reflect.InvocationTargetException;
+  public wt.method.MethodAuthenticator getAuthenticator();
+  public void setAuthenticator(wt.method.MethodAuthenticator);
+  public wt.method.MethodServerInfo getInfo() throws java.rmi.RemoteException;
+  public java.util.Vector getAllInfo() throws java.rmi.RemoteException;
+  public void stopAllServers() throws java.rmi.RemoteException;
+  public boolean streamingSupported() throws java.rmi.RemoteException;
+  public static void ping() throws java.rmi.RemoteException;
+  public static void main(java.lang.String[]) throws java.rmi.RemoteException;
+}
+
+Compiled from "RmiPerfDataReceiver.java"
+final class wt.method.RmiPerfDataReceiver implements wt.perfutil.RmiPerfData$Receiver {
+  public boolean wantsData();
+  public void visitData(wt.perfutil.RmiPerfData$Data);
+}
+
+Compiled from "RmiPerfDataReceiverInstaller.java"
+public final class wt.method.RmiPerfDataReceiverInstaller {
+  public wt.method.RmiPerfDataReceiverInstaller();
+  public static void install();
+}
+
+Compiled from "ServerLoadException.java"
+public final class wt.method.ServerLoadException extends java.lang.Exception {
+  public transient wt.method.MethodServer method_server;
+  public wt.method.ServerLoadException();
+  public wt.method.ServerLoadException(java.lang.String);
+  public wt.method.ServerLoadException(wt.method.MethodServer);
+}
+
+Compiled from "ServicesHandlerIfc.java"
+public interface wt.method.ServicesHandlerIfc {
+  public static final java.lang.String versionID;
+  public abstract void start() throws java.lang.Exception;
+  public abstract void stop();
+}
+
+Compiled from "Stoppable.java"
+public interface wt.method.Stoppable {
+  public abstract void stop();
+}
+
+Compiled from "WCFilter.java"
+public class wt.method.WCFilter implements javax.servlet.Filter {
+  public wt.method.WCFilter();
+  public void destroy();
+  public void doFilter(javax.servlet.ServletRequest, javax.servlet.ServletResponse, javax.servlet.FilterChain) throws java.io.IOException, javax.servlet.ServletException;
+  public void init(javax.servlet.FilterConfig) throws javax.servlet.ServletException;
+}
+
+Compiled from "WriterProxy.java"
+public class wt.method.WriterProxy implements java.io.Serializable {
+  public wt.method.WriterProxy(java.io.Writer);
+  public java.io.Writer getWriter() throws java.io.IOException;
+  public void closeWriter() throws java.io.IOException;
+}
+
+Compiled from "WTAdapter.java"
+public class wt.method.WTAdapter {
+  public static boolean ADAPTER_INITIALIZED;
+  public static int getWtAdapterPort();
+  public wt.method.WTAdapter();
+}
+
+Compiled from "WTAdapterImpl.java"
+public class wt.method.WTAdapterImpl implements com.infoengine.procunit.IeMultithreadedProcessor,com.infoengine.procunit.IeCertificateRetriever,com.infoengine.au.PropertyListener {
+  public static final java.lang.String LOCALE_KEY;
+  public static final java.lang.String SESSION_CONTAINER_KEY;
+  public static final java.lang.String SESSION_USER_KEY;
+  public static final java.lang.String SESSION_TRANSACTION_KEY;
+  public wt.method.WTAdapterImpl();
+  public void initialize(java.lang.String, com.infoengine.log.LogWriter);
+  public void initialize(java.lang.String, java.util.Properties, com.infoengine.log.LogWriter);
+  public void refreshProperties();
+  public com.infoengine.object.IeRequest processRequest(com.infoengine.object.factory.Request) throws com.infoengine.util.IEException;
+  public static void checkSession(wt.method.MethodContext);
+  public java.security.cert.Certificate retrieveCertificate(java.lang.String) throws com.infoengine.util.IEException;
+}
+
+Compiled from "WTAppserverContextListener.java"
+public final class wt.method.WTAppserverContextListener implements javax.servlet.ServletContextListener {
+  public static final java.lang.String LOG4J_CONFIGURATION;
+  public wt.method.WTAppserverContextListener();
+  public void contextInitialized(javax.servlet.ServletContextEvent);
+  public void contextDestroyed(javax.servlet.ServletContextEvent);
+}
+

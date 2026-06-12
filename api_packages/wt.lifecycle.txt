@@ -1,0 +1,2239 @@
+// ================================================================
+// 包: wt.lifecycle
+// 类总数: 147
+// 来源: /ptc/Windchill_11.0/Windchill/codebase/wt/lifecycle
+// ================================================================
+
+Compiled from "_AdHocAclLink.java"
+public abstract class wt.lifecycle._AdHocAclLink extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final java.lang.String PHASE_TEMPLATE_ROLE;
+  public static final java.lang.String ACL_SPEC_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._AdHocAclLink();
+  public wt.lifecycle.PhaseTemplate getPhaseTemplate();
+  public void setPhaseTemplate(wt.lifecycle.PhaseTemplate) throws wt.util.WTPropertyVetoException;
+  public wt.access.AdHocAclSpec getAclSpec();
+  public void setAclSpec(wt.access.AdHocAclSpec) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "AdHocAclLink.java"
+public class wt.lifecycle.AdHocAclLink extends wt.lifecycle._AdHocAclLink {
+  public wt.lifecycle.AdHocAclLink();
+  public static wt.lifecycle.AdHocAclLink newAdHocAclLink(wt.lifecycle.PhaseTemplate, wt.access.AdHocAclSpec) throws wt.util.WTException;
+}
+
+Compiled from "AdHocAclSpecCache.java"
+public class wt.lifecycle.AdHocAclSpecCache extends wt.cache.CacheManager {
+  public wt.lifecycle.AdHocAclSpecCache() throws java.rmi.RemoteException;
+}
+
+Compiled from "AugmentRolesProcessor.java"
+public class wt.lifecycle.AugmentRolesProcessor extends wt.enterprise.BasicTemplateProcessor {
+  public static java.lang.String buildUrl(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public wt.lifecycle.AugmentRolesProcessor(wt.lifecycle.LifeCycleManaged);
+  public wt.lifecycle.AugmentRolesProcessor();
+  public void handleRequest(wt.httpgw.HTTPRequest, wt.httpgw.HTTPResponse) throws wt.util.WTException;
+  public wt.htmlutil.HTMLTemplate getTemplate(java.util.Vector) throws wt.util.WTException;
+  public static void buildAugmentRoles(wt.httpgw.HTTPRequest, wt.httpgw.HTTPResponse) throws java.io.IOException;
+  public void getAppletParameters(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void appletOid(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void updateTeamURL(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+}
+
+Compiled from "CriterionCache.java"
+public class wt.lifecycle.CriterionCache extends wt.cache.CacheManager {
+  public wt.lifecycle.CriterionCache() throws java.rmi.RemoteException;
+  public synchronized java.lang.Object get(java.lang.Object);
+  public synchronized void remove(java.lang.Object);
+  public synchronized void put(java.lang.Object, java.lang.Object);
+}
+
+Compiled from "_Criterion.java"
+public abstract class wt.lifecycle._Criterion extends wt.fc.WTObject implements java.io.Externalizable {
+  public static final java.lang.String ASSERTION;
+  public static final java.lang.String SATISFIED;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._Criterion();
+  public java.lang.String getAssertion();
+  public void setAssertion(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isSatisfied();
+  public void setSatisfied(boolean) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "Criterion.java"
+public class wt.lifecycle.Criterion extends wt.lifecycle._Criterion {
+  public wt.lifecycle.Criterion();
+  public static wt.lifecycle.Criterion newCriterion() throws wt.util.WTException;
+}
+
+Compiled from "_CriterionHistory.java"
+public abstract class wt.lifecycle._CriterionHistory extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final java.lang.String LIFE_CYCLE_HISTORY_ROLE;
+  public static final java.lang.String CRITERION_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._CriterionHistory();
+  public wt.lifecycle.LifeCycleHistory getLifeCycleHistory();
+  public void setLifeCycleHistory(wt.lifecycle.LifeCycleHistory) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.Criterion getCriterion();
+  public void setCriterion(wt.lifecycle.Criterion) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "CriterionHistory.java"
+public class wt.lifecycle.CriterionHistory extends wt.lifecycle._CriterionHistory {
+  public wt.lifecycle.CriterionHistory();
+  public static wt.lifecycle.CriterionHistory newCriterionHistory(wt.lifecycle.LifeCycleHistory, wt.lifecycle.Criterion) throws wt.util.WTException;
+}
+
+Compiled from "_CriterionLink.java"
+public abstract class wt.lifecycle._CriterionLink extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final java.lang.String PHASE_ROLE;
+  public static final java.lang.String CRITERIA_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._CriterionLink();
+  public wt.lifecycle.Phase getPhase();
+  public void setPhase(wt.lifecycle.Phase) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.Criterion getCriteria();
+  public void setCriteria(wt.lifecycle.Criterion) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "CriterionLink.java"
+public class wt.lifecycle.CriterionLink extends wt.lifecycle._CriterionLink {
+  public wt.lifecycle.CriterionLink();
+  public static wt.lifecycle.CriterionLink newCriterionLink(wt.lifecycle.Phase, wt.lifecycle.Criterion) throws wt.util.WTException;
+}
+
+Compiled from "_CurrentPhase.java"
+public interface wt.lifecycle._CurrentPhase extends wt.fc.BinaryLink {
+  public static final java.lang.String PHASE_ROLE;
+  public static final java.lang.String LIFE_CYCLE_MANAGED_ROLE;
+  public abstract wt.lifecycle.Phase getPhase();
+  public abstract void setPhase(wt.lifecycle.Phase) throws wt.util.WTPropertyVetoException;
+  public abstract wt.lifecycle.LifeCycleManaged getLifeCycleManaged();
+  public abstract void setLifeCycleManaged(wt.lifecycle.LifeCycleManaged) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "CurrentPhase.java"
+public interface wt.lifecycle.CurrentPhase extends wt.lifecycle._CurrentPhase {
+}
+
+Compiled from "_CurrentPhaseLink.java"
+public abstract class wt.lifecycle._CurrentPhaseLink extends wt.fc.ObjectToObjectLink implements wt.lifecycle.CurrentPhase,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._CurrentPhaseLink();
+  public wt.lifecycle.Phase getPhase();
+  public void setPhase(wt.lifecycle.Phase) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.LifeCycleManaged getLifeCycleManaged();
+  public void setLifeCycleManaged(wt.lifecycle.LifeCycleManaged) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "CurrentPhaseLink.java"
+public class wt.lifecycle.CurrentPhaseLink extends wt.lifecycle._CurrentPhaseLink {
+  public wt.lifecycle.CurrentPhaseLink();
+  public static wt.lifecycle.CurrentPhaseLink newCurrentPhaseLink(wt.lifecycle.Phase, wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+}
+
+Compiled from "_DefaultCriterion.java"
+public abstract class wt.lifecycle._DefaultCriterion extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final java.lang.String PHASE_TEMPLATE_ROLE;
+  public static final java.lang.String CRITERIA_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._DefaultCriterion();
+  public wt.lifecycle.PhaseTemplate getPhaseTemplate();
+  public void setPhaseTemplate(wt.lifecycle.PhaseTemplate) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.Criterion getCriteria();
+  public void setCriteria(wt.lifecycle.Criterion) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "DefaultCriterion.java"
+public class wt.lifecycle.DefaultCriterion extends wt.lifecycle._DefaultCriterion {
+  public wt.lifecycle.DefaultCriterion();
+  public static wt.lifecycle.DefaultCriterion newDefaultCriterion(wt.lifecycle.PhaseTemplate, wt.lifecycle.Criterion) throws wt.util.WTException;
+}
+
+Compiled from "_Gate.java"
+public abstract class wt.lifecycle._Gate implements wt.fc.ObjectMappable,java.io.Externalizable {
+  public static final java.lang.String WF_PROCESS_ID;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._Gate();
+  public wt.fc.ObjectReference getWfProcessId();
+  public void setWfProcessId(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "Gate.java"
+public class wt.lifecycle.Gate extends wt.lifecycle._Gate {
+  public wt.lifecycle.Gate();
+  public static wt.lifecycle.Gate newGate() throws wt.util.WTException;
+}
+
+Compiled from "_GateWorkflow.java"
+public abstract class wt.lifecycle._GateWorkflow extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String PHASE_TEMPLATE_ROLE;
+  public static final java.lang.String GATE_WORKFLOW_ID_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._GateWorkflow();
+  public wt.lifecycle.PhaseTemplate getPhaseTemplate();
+  public void setPhaseTemplate(wt.lifecycle.PhaseTemplate) throws wt.util.WTPropertyVetoException;
+  public wt.workflow.definer.WfProcessDefinition getGateWorkflowId();
+  public void setGateWorkflowId(wt.workflow.definer.WfProcessDefinition) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "GateWorkflow.java"
+public class wt.lifecycle.GateWorkflow extends wt.lifecycle._GateWorkflow implements java.io.Externalizable {
+  public wt.lifecycle.GateWorkflow();
+  public static wt.lifecycle.GateWorkflow newGateWorkflow(wt.lifecycle.PhaseTemplate, wt.workflow.definer.WfProcessDefinition) throws wt.util.WTException;
+}
+
+Compiled from "InitialPhaseCache.java"
+public class wt.lifecycle.InitialPhaseCache extends wt.cache.CacheManager {
+  public wt.lifecycle.InitialPhaseCache() throws java.rmi.RemoteException;
+}
+
+Compiled from "_IteratedCurrentPhaseLink.java"
+public abstract class wt.lifecycle._IteratedCurrentPhaseLink extends wt.vc.ObjectToVersionLink implements wt.lifecycle.CurrentPhase,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._IteratedCurrentPhaseLink();
+  public wt.lifecycle.Phase getPhase();
+  public void setPhase(wt.lifecycle.Phase) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.LifeCycleManaged getLifeCycleManaged();
+  public void setLifeCycleManaged(wt.lifecycle.LifeCycleManaged) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "IteratedCurrentPhaseLink.java"
+public class wt.lifecycle.IteratedCurrentPhaseLink extends wt.lifecycle._IteratedCurrentPhaseLink {
+  public wt.lifecycle.IteratedCurrentPhaseLink();
+  public static wt.lifecycle.IteratedCurrentPhaseLink newIteratedCurrentPhaseLink(wt.lifecycle.Phase, wt.lifecycle.IteratedLifeCycleManaged) throws wt.util.WTException;
+}
+
+Compiled from "_IteratedLifeCycleManaged.java"
+public interface wt.lifecycle._IteratedLifeCycleManaged extends wt.vc.Iterated,wt.lifecycle.LifeCycleManaged {
+}
+
+Compiled from "IteratedLifeCycleManaged.java"
+public interface wt.lifecycle.IteratedLifeCycleManaged extends wt.lifecycle._IteratedLifeCycleManaged {
+}
+
+Compiled from "LifeCycleDefinition.java"
+public interface wt.lifecycle.LifeCycleDefinition {
+  public abstract wt.lifecycle.LifeCycleTemplate getLifeCycleTemplate() throws wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleTemplateReference getLifeCycleTemplateReference() throws wt.util.WTException;
+}
+
+Compiled from "LifeCycleDefinitionHandler.java"
+public final class wt.lifecycle.LifeCycleDefinitionHandler {
+  public wt.lifecycle.LifeCycleDefinitionHandler();
+}
+
+Compiled from "LifeCycleException.java"
+public class wt.lifecycle.LifeCycleException extends wt.util.WTException implements java.io.Serializable {
+  public wt.lifecycle.LifeCycleException();
+  public wt.lifecycle.LifeCycleException(java.lang.String);
+  public wt.lifecycle.LifeCycleException(java.lang.Exception);
+  public wt.lifecycle.LifeCycleException(java.lang.String, java.lang.String, java.lang.Object[]);
+  public wt.lifecycle.LifeCycleException(java.lang.Exception, java.lang.String);
+  public wt.lifecycle.LifeCycleException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "LifeCycleExportImportHandler.java"
+public final class wt.lifecycle.LifeCycleExportImportHandler {
+  public static final java.lang.String CRITERION;
+  public static final java.lang.String ROLE_HOLDER;
+  public static final java.lang.String ACTOR_ROLE_HOLDER;
+  public static final java.lang.String INDIRECT_ROLE_HOLDER;
+  public static final java.lang.String WT_ACL_ENTRY;
+  public static final java.lang.String SUCCESSION;
+  public static final java.lang.String PREDECESOR_STATE;
+  public static final java.lang.String SUCCESSOR_STATE;
+  public static final java.lang.String SUCCESSION_NAME;
+  public wt.lifecycle.LifeCycleExportImportHandler();
+  public static java.lang.StringBuffer exportTemplateAsStringBuffer(wt.lifecycle.LifeCycleTemplate, java.lang.StringBuffer) throws wt.util.WTException;
+}
+
+Compiled from "LifecycleExportImportHelper.java"
+public class wt.lifecycle.LifecycleExportImportHelper {
+  public wt.lifecycle.LifecycleExportImportHelper();
+}
+
+Compiled from "LifeCycleHelper.java"
+public class wt.lifecycle.LifeCycleHelper {
+  public static final java.lang.String ALL;
+  public static final java.lang.String FIRST;
+  public static final java.lang.String LAST;
+  public static final java.lang.String IGNORE_REVISE_TRANSITION;
+  public static final java.lang.String APPLY_ACL_TO_NON_LATEST_ITERATION;
+  public static final java.lang.String SKIP_PHASE_WORKFLOW_INITIATION;
+  public static final java.lang.String SKIP_LIFECYCLEHISTORY_CREATION;
+  public static final wt.lifecycle.LifeCycleService service;
+  public wt.lifecycle.LifeCycleHelper();
+  public static boolean isFinalPhase(wt.lifecycle.PhaseTemplate) throws wt.util.WTException;
+  public static wt.lifecycle.LifeCycleManaged setLifeCycle(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplate) throws wt.lifecycle.LifeCycleException, wt.util.WTPropertyVetoException;
+  public static wt.lifecycle.LifeCycleManaged setLifeCycle(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference) throws wt.util.WTException, wt.lifecycle.LifeCycleException, wt.util.WTPropertyVetoException;
+  public static boolean isDeterministic(wt.lifecycle.Transition);
+  public static java.util.Map getDefaultTransitions(java.util.List, int) throws wt.lifecycle.LifeCycleException;
+  public static java.util.Vector<java.lang.Object[]> getAllCheckedOutLifeCycleTemplates(java.lang.String) throws wt.query.QueryException, wt.util.WTException, wt.util.WTPropertyVetoException;
+  public static java.util.Vector<java.lang.Object[]> runUtility(java.lang.String) throws wt.util.WTException;
+  public static void checkinUtility(java.util.Vector<java.lang.Object[]>) throws wt.util.WTException;
+}
+
+Compiled from "LifeCycleHistoryActionDelegate.java"
+public class wt.lifecycle.LifeCycleHistoryActionDelegate implements wt.enterprise.ActionDelegate,java.io.Externalizable {
+  public static final java.lang.String CONTEXT_SERVICE_NAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle.LifeCycleHistoryActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Boolean valid(java.lang.Object);
+  public java.lang.Boolean enableable(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getContextServiceName();
+}
+
+Compiled from "_LifeCycleHistory.java"
+public abstract class wt.lifecycle._LifeCycleHistory extends wt.fc.WTObject implements java.io.Externalizable {
+  public static final java.lang.String ACTION;
+  public static final java.lang.String ACTOR_NAME;
+  public static final java.lang.String STATE;
+  public static final java.lang.String LIFE_CYCLE_NAME;
+  public static final java.lang.String PHASE_NAME;
+  public static final java.lang.String TEAM_TEMPLATE_IDENTITY;
+  public static final java.lang.String COMMENTS;
+  public static final java.lang.String IMPORTED;
+  public static final java.lang.String ACTOR_REFERENCE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._LifeCycleHistory();
+  public java.lang.String getAction();
+  public void setAction(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getActorName();
+  public void setActorName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.State getState();
+  public void setState(wt.lifecycle.State) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getLifeCycleName();
+  public void setLifeCycleName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getPhaseName();
+  public void setPhaseName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getTeamTemplateIdentity();
+  public void setTeamTemplateIdentity(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getComments();
+  public void setComments(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isImported();
+  public void setImported(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.org.WTPrincipalReference getActorReference();
+  public void setActorReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "LifeCycleHistory.java"
+public class wt.lifecycle.LifeCycleHistory extends wt.lifecycle._LifeCycleHistory {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final long OLD_VERSION_UID_1;
+  public static final long OLD_FORMAT_VERSION_UID_1;
+  public wt.lifecycle.LifeCycleHistory();
+  public static wt.lifecycle.LifeCycleHistory newLifeCycleHistory() throws wt.util.WTException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public java.lang.String getActorName();
+}
+
+Compiled from "LifeCycleHistoryURLActionDelegate.java"
+public class wt.lifecycle.LifeCycleHistoryURLActionDelegate extends wt.lifecycle.LifeCycleHistoryActionDelegate implements wt.enterprise.URLActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle.LifeCycleHistoryURLActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getActionName();
+  public void setActionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassURL();
+  public void setClassURL(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String URL(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getURLLabel(java.util.Locale);
+}
+
+Compiled from "LifeCycleIXHelper.java"
+public class wt.lifecycle.LifeCycleIXHelper {
+  public wt.lifecycle.LifeCycleIXHelper();
+  public static wt.lifecycle.LifeCycleTemplateMaster getLifeCycleTemplateMaster(java.lang.String, wt.inf.container.WTContainerRef) throws wt.util.WTException;
+}
+
+Compiled from "LifeCycleLWHelper.java"
+public class wt.lifecycle.LifeCycleLWHelper {
+  public static final wt.lifecycle.LifeCycleLWService service;
+  public wt.lifecycle.LifeCycleLWHelper();
+}
+
+Compiled from "LifeCycleLWService.java"
+public interface wt.lifecycle.LifeCycleLWService {
+  public abstract wt.fc.QueryResult getAssociatedLWProcesses(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection getLWVotingEventAudits(wt.fc.ObjectReference) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection getLWWfAssignedAcitivity(wt.workflow.engine.LWWfProcess) throws wt.util.WTException;
+  public abstract java.util.Map<java.lang.Long, wt.workflow.work.LWWfAssignedActivity> getLWWfAssignedActivities(long[], long) throws wt.util.WTException;
+  public abstract java.util.Map<java.lang.Long, wt.workflow.engine.LWWfAssignmentEventAudit> getLWWfAssignmentEventAudits(long[], long) throws wt.util.WTException;
+  public abstract java.util.Map<java.lang.Long, wt.workflow.engine.LWWfProcess> getLWWfProcesses(long[], long) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection getLWWfProcesses(wt.fc.ObjectReference) throws wt.util.WTException;
+  public abstract java.util.Map<java.lang.String, java.util.ArrayList<wt.workflow.engine.LWWfVotingEventAudit>> getLWWfVotingEventAudits(long[], long[], long) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection getLWWorkflowGraph(wt.fc.ObjectReference) throws wt.util.WTException;
+  public abstract java.util.Map<java.lang.Long, wt.workflow.work.LWWorkItem> getLWWorkItems(long[], long) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection getLWWorkItems(wt.fc.ObjectReference) throws wt.util.WTException;
+  public abstract java.util.Map<wt.lifecycle.LifeCycleManaged, wt.fc.collections.WTCollection> getWorkflowGraph(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getLWWfAssignmentHistory(wt.workflow.engine.LWWfProcess) throws wt.util.WTException;
+  public abstract wt.workflow.engine.LWWfVotingEventAudit getLWWfVotingEventAudit(wt.workflow.work.LWWorkItem) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTSet getLWWorkflowObjectsOfPBOs(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTSet getLWWfPRocesses(wt.fc.collections.WTCollection) throws wt.util.WTException;
+}
+
+Compiled from "_LifeCycleManaged.java"
+public interface wt.lifecycle._LifeCycleManaged extends wt.access.AdHocControlled,wt.team.TeamManaged {
+  public static final java.lang.String STATE;
+  public static final java.lang.String LIFE_CYCLE_NAME;
+  public static final java.lang.String LIFE_CYCLE_STATE;
+  public static final java.lang.String LIFE_CYCLE_AT_GATE;
+  public static final java.lang.String LIFE_CYCLE_TEMPLATE;
+  public static final java.lang.String LIFE_CYCLE_BASIC;
+  public abstract wt.lifecycle.LifeCycleState getState();
+  public abstract void setState(wt.lifecycle.LifeCycleState) throws wt.util.WTPropertyVetoException;
+  public abstract java.lang.String getLifeCycleName();
+  public abstract wt.lifecycle.State getLifeCycleState();
+  public abstract boolean isLifeCycleAtGate();
+  public abstract wt.lifecycle.LifeCycleTemplateReference getLifeCycleTemplate();
+  public abstract boolean isLifeCycleBasic();
+}
+
+Compiled from "LifeCycleManaged.java"
+public interface wt.lifecycle.LifeCycleManaged extends wt.lifecycle._LifeCycleManaged {
+}
+
+Compiled from "LifeCycleMethodHelper.java"
+public class wt.lifecycle.LifeCycleMethodHelper {
+  public static final wt.lifecycle.LifeCycleMethodService service;
+  public wt.lifecycle.LifeCycleMethodHelper();
+}
+
+Compiled from "LifeCycleMethodService.java"
+public interface wt.lifecycle.LifeCycleMethodService {
+  public abstract void deleteAllLCIterations(java.lang.Object) throws wt.util.WTException;
+  public abstract void deleteLatestLCIteration(wt.vc.Iterated, wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+}
+
+Compiled from "LifeCycleProcessorService.java"
+public class wt.lifecycle.LifeCycleProcessorService implements wt.templateutil.processor.ProcessorService,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle.LifeCycleProcessorService();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void getLCStates(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public wt.templateutil.processor.HTTPState getState();
+  public void setState(wt.templateutil.processor.HTTPState);
+  public java.lang.String getContextAction();
+  public void setContextAction(java.lang.String);
+  public java.lang.Object getContextObj();
+  public void setContextObj(java.lang.Object);
+  public java.lang.String getContextClassName();
+  public void setContextClassName(java.lang.String);
+  public java.util.Properties getContextProperties();
+  public void setContextProperties(java.util.Properties);
+  public java.util.Vector getResponseExceptions();
+  public void setResponseExceptions(java.util.Vector);
+  public java.util.Vector getResponseFooters();
+  public void setResponseFooters(java.util.Vector);
+  public java.util.Vector getResponseHeaders();
+  public void setResponseHeaders(java.util.Vector);
+  public java.util.Vector getResponseMessages();
+  public void setResponseMessages(java.util.Vector);
+  public java.lang.String getResponseString();
+  public void setResponseString(java.lang.String);
+  public int getStatus();
+  public void setStatus(int);
+  public java.util.Properties getFormData();
+  public void setFormData(java.util.Properties);
+  public java.util.Properties getQueryData();
+  public void setQueryData(java.util.Properties);
+  public void addToResponseExceptions(java.lang.Exception);
+  public void addToResponseMessages(wt.util.LocalizableMessage);
+  public void addToResponseHeaders(wt.util.LocalizableMessage);
+  public void addToResponseFooters(wt.util.LocalizableMessage);
+}
+
+Compiled from "lifecycleResource.java"
+public final class wt.lifecycle.lifecycleResource extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String NULL_OBJECT;
+  public static final java.lang.String NULL_PARAMETER;
+  public static final java.lang.String NO_SUCCESSOR;
+  public static final java.lang.String NO_PREDECESSOR;
+  public static final java.lang.String NOT_PERSISTENT;
+  public static final java.lang.String NO_STATE;
+  public static final java.lang.String NO_PHASE;
+  public static final java.lang.String NO_DEFAULT;
+  public static final java.lang.String NULL_TEMPLATE;
+  public static final java.lang.String NULL_SIGNATURE;
+  public static final java.lang.String NO_SIGNER;
+  public static final java.lang.String NO_VOTE;
+  public static final java.lang.String NOT_ASSIGNED_YET;
+  public static final java.lang.String NOT_SUBMITTED;
+  public static final java.lang.String NOT_ROLEPLAYER;
+  public static final java.lang.String CHECKED_OUT_OBJECT;
+  public static final java.lang.String WORKING_COPY_SUBMIT;
+  public static final java.lang.String INVALID_ASSERTION;
+  public static final java.lang.String INVALID_BC_OBJECT;
+  public static final java.lang.String INVALID_RBC_OBJECT;
+  public static final java.lang.String NO_SYSTEM_FOLDER;
+  public static final java.lang.String INVALID_LINK_ASSERTION;
+  public static final java.lang.String TOO_MANY_DN;
+  public static final java.lang.String ZERO_DN;
+  public static final java.lang.String TOO_MANY_AHAL;
+  public static final java.lang.String ZERO_AHAL;
+  public static final java.lang.String TOO_MANY_DC;
+  public static final java.lang.String ZERO_DC;
+  public static final java.lang.String TOO_MANY_PL;
+  public static final java.lang.String ZERO_PL;
+  public static final java.lang.String TOO_MANY_PREDECESSOR;
+  public static final java.lang.String ZERO_PREDECESSOR;
+  public static final java.lang.String TOO_MANY_SUCCESSOR;
+  public static final java.lang.String ZERO_SUCCESSOR;
+  public static final java.lang.String LCT_IN_USE;
+  public static final java.lang.String SBMTR_ROLE_REQD;
+  public static final java.lang.String PRMTR_ROLE_REQD;
+  public static final java.lang.String NO_SYS_FOLDER;
+  public static final java.lang.String CANNOT_DELETE_LCT;
+  public static final java.lang.String ERROR_ALERT;
+  public static final java.lang.String PROPERTIES_ERROR;
+  public static final java.lang.String VOTE_YES_INDICATOR;
+  public static final java.lang.String VOTE_NO_INDICATOR;
+  public static final java.lang.String SATISFIED_INDICATOR;
+  public static final java.lang.String NOT_SATISFIED_INDICATOR;
+  public static final java.lang.String NO_PROJECT_FOLDER;
+  public static final java.lang.String MULTIPLE_PROJECTS;
+  public static final java.lang.String NONEXISTENT_PROJECT;
+  public static final java.lang.String PROJECT_REF_NOT_SET;
+  public static final java.lang.String NULL_CURRENT_USER;
+  public static final java.lang.String PROHIBIT_DELETE_PROJECT;
+  public static final java.lang.String PROHIBIT_DELETE_LCT;
+  public static final java.lang.String PROHIBIT_IDCHANGE_PROJECT;
+  public static final java.lang.String PROHIBIT_IDCHANGE_LCT;
+  public static final java.lang.String SUBMIT_FROM_GATE;
+  public static final java.lang.String PROMOTE_FROM_FINAL_PHASE;
+  public static final java.lang.String DEMOTE_FROM_INITIAL_PHASE;
+  public static final java.lang.String MISSING_ADMINISTRATOR;
+  public static final java.lang.String BAD_PARAMS;
+  public static final java.lang.String INIT_DUPLICATE_STATE;
+  public static final java.lang.String INIT_DETERMINISTIC_TRANSITION;
+  public static final java.lang.String INIT_ILLEGAL_TRANSITION;
+  public static final java.lang.String INIT_BAD_TOKEN;
+  public static final java.lang.String INVALID_MULTIPLE_TRANSITIONS;
+  public static final java.lang.String NO_DEFINED_TRANSITIONS;
+  public static final java.lang.String PROMOTE;
+  public static final java.lang.String REVIEW;
+  public static final java.lang.String OBSERVE;
+  public static final java.lang.String SUBMIT;
+  public static final java.lang.String APPROVE_VOTE_LABEL;
+  public static final java.lang.String DO_NOT_APPROVE_VOTE_LABEL;
+  public static final java.lang.String PROMOTE_VOTE_LABEL;
+  public static final java.lang.String DENY_VOTE_LABEL;
+  public static final java.lang.String DEMOTE_VOTE_LABEL;
+  public static final java.lang.String DROP_VOTE_LABEL;
+  public static final java.lang.String COLON;
+  public static final java.lang.String LOAD_INVALID_FIELD;
+  public static final java.lang.String LOAD_NO_VALUE;
+  public static final java.lang.String LOAD_NULL_ILLEGAL;
+  public static final java.lang.String LOAD_NO_ROLE_BAD;
+  public static final java.lang.String LOAD_NO_ROLE_OK;
+  public static final java.lang.String LOAD_NO_BOOLEAN_OK;
+  public static final java.lang.String LOAD_NO_BOOLEAN_BAD;
+  public static final java.lang.String LOAD_NO_SYSTEM_CABINET;
+  public static final java.lang.String LOAD_NULL_LOCATION;
+  public static final java.lang.String LOAD_NOT_SYSTEM_CABINET;
+  public static final java.lang.String LOAD_INVALID_FOLDER;
+  public static final java.lang.String LOAD_EXCEPTION;
+  public static final java.lang.String LOAD_NO_CURRENT_PT;
+  public static final java.lang.String LOAD_INSURE_PT_RH;
+  public static final java.lang.String LOAD_INSURE_PT_LCRH;
+  public static final java.lang.String LOAD_INSURE_PT_LCRC;
+  public static final java.lang.String LOAD_INVALID_PRINCIPAL;
+  public static final java.lang.String LOAD_INVALID_STATE;
+  public static final java.lang.String LOAD_MISSING_PTEND;
+  public static final java.lang.String LOAD_NO_CACHE_LCT;
+  public static final java.lang.String LOAD_INVALID_FOLDER_DEFAULT;
+  public static final java.lang.String LOAD_INVALID_FOLDER_FINAL;
+  public static final java.lang.String LOAD_INSURE_PT_PTEND;
+  public static final java.lang.String LOAD_NO_CACHE_PROJECT;
+  public static final java.lang.String LOAD_NO_CACHE_AHNL;
+  public static final java.lang.String LOAD_INVALID_PRINCIPAL_NOTIFY;
+  public static final java.lang.String ROLE_NOT_FOUND;
+  public static final java.lang.String TASK_FAILED_TITLE;
+  public static final java.lang.String TASK_OBJECT_MISSING;
+  public static final java.lang.String VOTE_PENDING_INDICATOR;
+  public static final java.lang.String REVIEW_TABLE_FAILED;
+  public static final java.lang.String REVIEW_COLUMN_LABEL;
+  public static final java.lang.String ROLE_COLUMN_LABEL;
+  public static final java.lang.String APPROVE_COLUMN_LABEL;
+  public static final java.lang.String COMMENTS_COLUMN_LABEL;
+  public static final java.lang.String WAS_SUCCESSFUL;
+  public static final java.lang.String FAILED;
+  public static final java.lang.String OBSOLETE_TASK;
+  public static final java.lang.String PROJECT_IN_USER_LOCATION;
+  public static final java.lang.String PERSONAL_CABINET_SUBMIT;
+  public static final java.lang.String INVALID_PARAMETERS;
+  public static final java.lang.String PROHIBIT_MODIFY_AT_GATE;
+  public static final java.lang.String OBJECT_NOT_LCMD;
+  public static final java.lang.String OBJECT_NOT_LATEST_ITERATION;
+  public static final java.lang.String INFLATE_FAILED;
+  public static final java.lang.String ROBOT_SIGNATURE_TEXT;
+  public static final java.lang.String SEARCH_CRITERIA;
+  public static final java.lang.String LCTEMPLATE_INVALID;
+  public static final java.lang.String NOT_AUTHORIZED_TO_MODIFY;
+  public static final java.lang.String NOT_AUTHORIZED_TO_AUGMENT_ROLE;
+  public static final java.lang.String LC_HISTORY;
+  public static final java.lang.String INVALID_TASK_OBJECT;
+  public static final java.lang.String SUBMIT_URL_LABEL;
+  public static final java.lang.String OBJECT_NOT_SUBMITABLE;
+  public static final java.lang.String AUGMENT_NON_EXISTENT_ROLE;
+  public static final java.lang.String INVALID_STATE;
+  public static final java.lang.String LCT_CABINET_INVALID;
+  public static final java.lang.String SELECTED_LCT_NOT_LATEST;
+  public static final java.lang.String SELECTED_LCT_NOT_ENABLED;
+  public static final java.lang.String CHECKIN_LCT_IS_IN_USE;
+  public static final java.lang.String DELETE_LCT_IS_IN_USE;
+  public static final java.lang.String PROHIBIT_DELETE_LCTM;
+  public static final java.lang.String CANT_SET_LC_WHEN_PERSISTENT;
+  public static final java.lang.String CANT_SET_STATE_WHEN_PERSISTENT;
+  public static final java.lang.String INVALID_STATE_ON_CREATE;
+  public static final java.lang.String PRIMARY_BUSINESS_OBJECT_DELETED;
+  public static final java.lang.String PROHIBIT_MODIFY_LCT_IN_USE;
+  public static final java.lang.String NOT_AUTHORIZED_TO_SET_STATE;
+  public static final java.lang.String COPY_OF;
+  public static final java.lang.String LOAD_INVALID_PHASE_WORKFLOW;
+  public static final java.lang.String LOAD_INVALID_GATE_WORKFLOW;
+  public static final java.lang.String UNABLE_TO_CREATE_DIR;
+  public static final java.lang.String IDENTITY_STRING_DELIMITER;
+  public static final java.lang.String DELETE_WF_IS_IN_USE;
+  public static final java.lang.String PBO_REQUIRED_FOR_LC_TASKS;
+  public static final java.lang.String LOAD_INVALID_SUPPORTED_CLASS;
+  public static final java.lang.String SET_STATE;
+  public static final java.lang.String WORKING_COPY_SET_STATE;
+  public static final java.lang.String PERSONAL_CABINET_SET_STATE;
+  public static final java.lang.String NO_PHASE_FOUND;
+  public static final java.lang.String COMPLETED_LABEL;
+  public static final java.lang.String HISTORY_LABEL;
+  public static final java.lang.String STATES_SEPARATOR;
+  public static final java.lang.String CURRENT_STATE_BEGIN;
+  public static final java.lang.String CURRENT_STATE_END;
+  public static final java.lang.String LABEL_BEGIN;
+  public static final java.lang.String LABEL_END;
+  public static final java.lang.String STATE_LIST_BEGIN;
+  public static final java.lang.String STATE_LIST_END;
+  public static final java.lang.String DROPPED_STATE_BEGIN;
+  public static final java.lang.String DROPPED_STATE_END;
+  public static final java.lang.String HISTORY_NOTATION_BEGIN;
+  public static final java.lang.String HISTORY_NOTATION_END;
+  public static final java.lang.String IS_AT_GATE;
+  public static final java.lang.String IS_NOT_AT_GATE;
+  public static final java.lang.String PHASES_LABEL;
+  public static final java.lang.String NEW_ITERATION_CREATED;
+  public static final java.lang.String LCT_REFERENCES_INVALID_CLASS;
+  public static final java.lang.String MODIFY_NOT_ALLOWED;
+  public static final java.lang.String CREATE_LCT_NOT_ALLOWED;
+  public static final java.lang.String LOAD_NO_CACLE_AHAS;
+  public static final java.lang.String LOAD_NO_CACHE_TEAMTEMPLATE;
+  public static final java.lang.String LIFE_CYCLE_CHECKED_OUT;
+  public static final java.lang.String LOAD_INVALID_MULTI_STATES;
+  public static final java.lang.String MULTI_OBJECT_PROHIBIT_MODIFY_AT_GATE;
+  public static final java.lang.String MULTI_OBJECT_NOT_LATEST_ITERATION;
+  public static final java.lang.String MULTI_OBJECT_WORKING_COPY_SUBMIT;
+  public static final java.lang.String MULTI_OBJECT_CHECKED_OUT;
+  public static final java.lang.String INVALID_LIFECYCLE_STATE;
+  public static final java.lang.String INVALID_LCM_OBJECT;
+  public static final java.lang.String MULTI_OBJECT_WORKING_COPY_SET_STATE;
+  public static final java.lang.String MULTI_OBJECT_PERSONAL_CABINET_SET_STATE;
+  public static final java.lang.String UPDATE_TEAM_LINK_LABEL;
+  public static final java.lang.String PRIVATE_CONSTANT_0;
+  public static final java.lang.String PRIVATE_CONSTANT_1;
+  public static final java.lang.String PRIVATE_CONSTANT_2;
+  public static final java.lang.String PRIVATE_CONSTANT_3;
+  public static final java.lang.String PRIVATE_CONSTANT_4;
+  public static final java.lang.String PRIVATE_CONSTANT_5;
+  public static final java.lang.String PRIVATE_CONSTANT_6;
+  public static final java.lang.String PRIVATE_CONSTANT_7;
+  public static final java.lang.String PRIVATE_CONSTANT_8;
+  public static final java.lang.String PRIVATE_CONSTANT_9;
+  public static final java.lang.String PRIVATE_CONSTANT_10;
+  public static final java.lang.String PRIVATE_CONSTANT_11;
+  public static final java.lang.String LIFECYCLE_HEADER_PREFIX;
+  public static final java.lang.String DATE_HEADER;
+  public static final java.lang.String USER_HEADER;
+  public static final java.lang.String ACTION_HEADER;
+  public static final java.lang.String STATE_HEADER;
+  public static final java.lang.String LIFE_CYCLE_HEADER;
+  public static final java.lang.String TEAM_HEADER;
+  public static final java.lang.String NO_LIFECYCLE_INIT_RULE;
+  public static final java.lang.String LIFECYCLE_DISPLAY_NAME;
+  public static final java.lang.String FAILURE_MESSAGE;
+  public static final java.lang.String FAILURE_MESSAGE1;
+  public static final java.lang.String LIFECYCLE_HISTORY_CAPS;
+  public static final java.lang.String CRITERION_COLON;
+  public static final java.lang.String SATISFIED;
+  public static final java.lang.String ASSERTION;
+  public static final java.lang.String SIGNATURES_COLON;
+  public static final java.lang.String SIGNER;
+  public static final java.lang.String SUBMITTED;
+  public static final java.lang.String SUBMIT_OF;
+  public static final java.lang.String FOR_LABEL;
+  public static final java.lang.String VOTE;
+  public static final java.lang.String NO_VALID_LIFECYCLE;
+  public static final java.lang.String NO_REVISETRANSITION_LATEST;
+  public static final java.lang.String NO_REVISETRANSITION_CURRENT;
+  public static final java.lang.String NO_EXPORT_LC_DISABLED;
+  public static final java.lang.String NO_EXPORT_LC_HIDDEN;
+  public static final java.lang.String NO_IMPORT_LC_DISABLED;
+  public static final java.lang.String NO_IMPORT_LC_HIDDEN;
+  public static final java.lang.String EXIT_PHASE_CONSTANT;
+  public static final java.lang.String CANT_DISABLE_LCT;
+  public static final java.lang.String NULL_LIFECYCCLE_TEMPLATEREF;
+  public static final java.lang.String LIFE_CYCLE_CHECKED_OUT_MSG;
+  public wt.lifecycle.lifecycleResource();
+}
+
+public class wt.lifecycle.lifecycleResource_en extends java.util.ListResourceBundle {
+  public wt.lifecycle.lifecycleResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.lifecycle.lifecycleResource_en_GB extends java.util.ListResourceBundle {
+  public wt.lifecycle.lifecycleResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.lifecycle.lifecycleResource_en_US extends java.util.ListResourceBundle {
+  public wt.lifecycle.lifecycleResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "lifecycleResource_zh_CN.java"
+public final class wt.lifecycle.lifecycleResource_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String NULL_OBJECT;
+  public static final java.lang.String NULL_PARAMETER;
+  public static final java.lang.String NO_SUCCESSOR;
+  public static final java.lang.String NO_PREDECESSOR;
+  public static final java.lang.String NOT_PERSISTENT;
+  public static final java.lang.String NO_STATE;
+  public static final java.lang.String NO_PHASE;
+  public static final java.lang.String NO_DEFAULT;
+  public static final java.lang.String NULL_TEMPLATE;
+  public static final java.lang.String NULL_SIGNATURE;
+  public static final java.lang.String NO_SIGNER;
+  public static final java.lang.String NO_VOTE;
+  public static final java.lang.String NOT_ASSIGNED_YET;
+  public static final java.lang.String NOT_SUBMITTED;
+  public static final java.lang.String NOT_ROLEPLAYER;
+  public static final java.lang.String CHECKED_OUT_OBJECT;
+  public static final java.lang.String WORKING_COPY_SUBMIT;
+  public static final java.lang.String INVALID_ASSERTION;
+  public static final java.lang.String INVALID_BC_OBJECT;
+  public static final java.lang.String INVALID_RBC_OBJECT;
+  public static final java.lang.String NO_SYSTEM_FOLDER;
+  public static final java.lang.String INVALID_LINK_ASSERTION;
+  public static final java.lang.String TOO_MANY_DN;
+  public static final java.lang.String ZERO_DN;
+  public static final java.lang.String TOO_MANY_AHAL;
+  public static final java.lang.String ZERO_AHAL;
+  public static final java.lang.String TOO_MANY_DC;
+  public static final java.lang.String ZERO_DC;
+  public static final java.lang.String TOO_MANY_PL;
+  public static final java.lang.String ZERO_PL;
+  public static final java.lang.String TOO_MANY_PREDECESSOR;
+  public static final java.lang.String ZERO_PREDECESSOR;
+  public static final java.lang.String TOO_MANY_SUCCESSOR;
+  public static final java.lang.String ZERO_SUCCESSOR;
+  public static final java.lang.String LCT_IN_USE;
+  public static final java.lang.String SBMTR_ROLE_REQD;
+  public static final java.lang.String PRMTR_ROLE_REQD;
+  public static final java.lang.String NO_SYS_FOLDER;
+  public static final java.lang.String CANNOT_DELETE_LCT;
+  public static final java.lang.String ERROR_ALERT;
+  public static final java.lang.String PROPERTIES_ERROR;
+  public static final java.lang.String VOTE_YES_INDICATOR;
+  public static final java.lang.String VOTE_NO_INDICATOR;
+  public static final java.lang.String SATISFIED_INDICATOR;
+  public static final java.lang.String NOT_SATISFIED_INDICATOR;
+  public static final java.lang.String NO_PROJECT_FOLDER;
+  public static final java.lang.String MULTIPLE_PROJECTS;
+  public static final java.lang.String NONEXISTENT_PROJECT;
+  public static final java.lang.String PROJECT_REF_NOT_SET;
+  public static final java.lang.String NULL_CURRENT_USER;
+  public static final java.lang.String PROHIBIT_DELETE_PROJECT;
+  public static final java.lang.String PROHIBIT_DELETE_LCT;
+  public static final java.lang.String PROHIBIT_IDCHANGE_PROJECT;
+  public static final java.lang.String PROHIBIT_IDCHANGE_LCT;
+  public static final java.lang.String SUBMIT_FROM_GATE;
+  public static final java.lang.String PROMOTE_FROM_FINAL_PHASE;
+  public static final java.lang.String DEMOTE_FROM_INITIAL_PHASE;
+  public static final java.lang.String MISSING_ADMINISTRATOR;
+  public static final java.lang.String BAD_PARAMS;
+  public static final java.lang.String INIT_DUPLICATE_STATE;
+  public static final java.lang.String INIT_DETERMINISTIC_TRANSITION;
+  public static final java.lang.String INIT_ILLEGAL_TRANSITION;
+  public static final java.lang.String INIT_BAD_TOKEN;
+  public static final java.lang.String INVALID_MULTIPLE_TRANSITIONS;
+  public static final java.lang.String NO_DEFINED_TRANSITIONS;
+  public static final java.lang.String PROMOTE;
+  public static final java.lang.String REVIEW;
+  public static final java.lang.String OBSERVE;
+  public static final java.lang.String SUBMIT;
+  public static final java.lang.String APPROVE_VOTE_LABEL;
+  public static final java.lang.String DO_NOT_APPROVE_VOTE_LABEL;
+  public static final java.lang.String PROMOTE_VOTE_LABEL;
+  public static final java.lang.String DENY_VOTE_LABEL;
+  public static final java.lang.String DEMOTE_VOTE_LABEL;
+  public static final java.lang.String DROP_VOTE_LABEL;
+  public static final java.lang.String COLON;
+  public static final java.lang.String LOAD_INVALID_FIELD;
+  public static final java.lang.String LOAD_NO_VALUE;
+  public static final java.lang.String LOAD_NULL_ILLEGAL;
+  public static final java.lang.String LOAD_NO_ROLE_BAD;
+  public static final java.lang.String LOAD_NO_ROLE_OK;
+  public static final java.lang.String LOAD_NO_BOOLEAN_OK;
+  public static final java.lang.String LOAD_NO_BOOLEAN_BAD;
+  public static final java.lang.String LOAD_NO_SYSTEM_CABINET;
+  public static final java.lang.String LOAD_NULL_LOCATION;
+  public static final java.lang.String LOAD_NOT_SYSTEM_CABINET;
+  public static final java.lang.String LOAD_INVALID_FOLDER;
+  public static final java.lang.String LOAD_EXCEPTION;
+  public static final java.lang.String LOAD_NO_CURRENT_PT;
+  public static final java.lang.String LOAD_INSURE_PT_RH;
+  public static final java.lang.String LOAD_INSURE_PT_LCRH;
+  public static final java.lang.String LOAD_INSURE_PT_LCRC;
+  public static final java.lang.String LOAD_INVALID_PRINCIPAL;
+  public static final java.lang.String LOAD_INVALID_STATE;
+  public static final java.lang.String LOAD_MISSING_PTEND;
+  public static final java.lang.String LOAD_NO_CACHE_LCT;
+  public static final java.lang.String LOAD_INVALID_FOLDER_DEFAULT;
+  public static final java.lang.String LOAD_INVALID_FOLDER_FINAL;
+  public static final java.lang.String LOAD_INSURE_PT_PTEND;
+  public static final java.lang.String LOAD_NO_CACHE_PROJECT;
+  public static final java.lang.String LOAD_NO_CACHE_AHNL;
+  public static final java.lang.String LOAD_INVALID_PRINCIPAL_NOTIFY;
+  public static final java.lang.String ROLE_NOT_FOUND;
+  public static final java.lang.String TASK_FAILED_TITLE;
+  public static final java.lang.String TASK_OBJECT_MISSING;
+  public static final java.lang.String VOTE_PENDING_INDICATOR;
+  public static final java.lang.String REVIEW_TABLE_FAILED;
+  public static final java.lang.String REVIEW_COLUMN_LABEL;
+  public static final java.lang.String ROLE_COLUMN_LABEL;
+  public static final java.lang.String APPROVE_COLUMN_LABEL;
+  public static final java.lang.String COMMENTS_COLUMN_LABEL;
+  public static final java.lang.String WAS_SUCCESSFUL;
+  public static final java.lang.String FAILED;
+  public static final java.lang.String OBSOLETE_TASK;
+  public static final java.lang.String PROJECT_IN_USER_LOCATION;
+  public static final java.lang.String PERSONAL_CABINET_SUBMIT;
+  public static final java.lang.String INVALID_PARAMETERS;
+  public static final java.lang.String PROHIBIT_MODIFY_AT_GATE;
+  public static final java.lang.String OBJECT_NOT_LCMD;
+  public static final java.lang.String OBJECT_NOT_LATEST_ITERATION;
+  public static final java.lang.String INFLATE_FAILED;
+  public static final java.lang.String ROBOT_SIGNATURE_TEXT;
+  public static final java.lang.String SEARCH_CRITERIA;
+  public static final java.lang.String LCTEMPLATE_INVALID;
+  public static final java.lang.String NOT_AUTHORIZED_TO_MODIFY;
+  public static final java.lang.String NOT_AUTHORIZED_TO_AUGMENT_ROLE;
+  public static final java.lang.String LC_HISTORY;
+  public static final java.lang.String INVALID_TASK_OBJECT;
+  public static final java.lang.String SUBMIT_URL_LABEL;
+  public static final java.lang.String OBJECT_NOT_SUBMITABLE;
+  public static final java.lang.String AUGMENT_NON_EXISTENT_ROLE;
+  public static final java.lang.String INVALID_STATE;
+  public static final java.lang.String LCT_CABINET_INVALID;
+  public static final java.lang.String SELECTED_LCT_NOT_LATEST;
+  public static final java.lang.String SELECTED_LCT_NOT_ENABLED;
+  public static final java.lang.String CHECKIN_LCT_IS_IN_USE;
+  public static final java.lang.String DELETE_LCT_IS_IN_USE;
+  public static final java.lang.String PROHIBIT_DELETE_LCTM;
+  public static final java.lang.String CANT_SET_LC_WHEN_PERSISTENT;
+  public static final java.lang.String CANT_SET_STATE_WHEN_PERSISTENT;
+  public static final java.lang.String INVALID_STATE_ON_CREATE;
+  public static final java.lang.String PRIMARY_BUSINESS_OBJECT_DELETED;
+  public static final java.lang.String PROHIBIT_MODIFY_LCT_IN_USE;
+  public static final java.lang.String NOT_AUTHORIZED_TO_SET_STATE;
+  public static final java.lang.String COPY_OF;
+  public static final java.lang.String LOAD_INVALID_PHASE_WORKFLOW;
+  public static final java.lang.String LOAD_INVALID_GATE_WORKFLOW;
+  public static final java.lang.String UNABLE_TO_CREATE_DIR;
+  public static final java.lang.String IDENTITY_STRING_DELIMITER;
+  public static final java.lang.String DELETE_WF_IS_IN_USE;
+  public static final java.lang.String PBO_REQUIRED_FOR_LC_TASKS;
+  public static final java.lang.String LOAD_INVALID_SUPPORTED_CLASS;
+  public static final java.lang.String SET_STATE;
+  public static final java.lang.String WORKING_COPY_SET_STATE;
+  public static final java.lang.String PERSONAL_CABINET_SET_STATE;
+  public static final java.lang.String NO_PHASE_FOUND;
+  public static final java.lang.String COMPLETED_LABEL;
+  public static final java.lang.String HISTORY_LABEL;
+  public static final java.lang.String STATES_SEPARATOR;
+  public static final java.lang.String CURRENT_STATE_BEGIN;
+  public static final java.lang.String CURRENT_STATE_END;
+  public static final java.lang.String LABEL_BEGIN;
+  public static final java.lang.String LABEL_END;
+  public static final java.lang.String STATE_LIST_BEGIN;
+  public static final java.lang.String STATE_LIST_END;
+  public static final java.lang.String DROPPED_STATE_BEGIN;
+  public static final java.lang.String DROPPED_STATE_END;
+  public static final java.lang.String HISTORY_NOTATION_BEGIN;
+  public static final java.lang.String HISTORY_NOTATION_END;
+  public static final java.lang.String IS_AT_GATE;
+  public static final java.lang.String IS_NOT_AT_GATE;
+  public static final java.lang.String PHASES_LABEL;
+  public static final java.lang.String NEW_ITERATION_CREATED;
+  public static final java.lang.String LCT_REFERENCES_INVALID_CLASS;
+  public static final java.lang.String MODIFY_NOT_ALLOWED;
+  public static final java.lang.String CREATE_LCT_NOT_ALLOWED;
+  public static final java.lang.String LOAD_NO_CACLE_AHAS;
+  public static final java.lang.String LOAD_NO_CACHE_TEAMTEMPLATE;
+  public static final java.lang.String LIFE_CYCLE_CHECKED_OUT;
+  public static final java.lang.String LOAD_INVALID_MULTI_STATES;
+  public static final java.lang.String MULTI_OBJECT_PROHIBIT_MODIFY_AT_GATE;
+  public static final java.lang.String MULTI_OBJECT_NOT_LATEST_ITERATION;
+  public static final java.lang.String MULTI_OBJECT_WORKING_COPY_SUBMIT;
+  public static final java.lang.String MULTI_OBJECT_CHECKED_OUT;
+  public static final java.lang.String INVALID_LIFECYCLE_STATE;
+  public static final java.lang.String INVALID_LCM_OBJECT;
+  public static final java.lang.String MULTI_OBJECT_WORKING_COPY_SET_STATE;
+  public static final java.lang.String MULTI_OBJECT_PERSONAL_CABINET_SET_STATE;
+  public static final java.lang.String UPDATE_TEAM_LINK_LABEL;
+  public static final java.lang.String PRIVATE_CONSTANT_0;
+  public static final java.lang.String PRIVATE_CONSTANT_1;
+  public static final java.lang.String PRIVATE_CONSTANT_2;
+  public static final java.lang.String PRIVATE_CONSTANT_3;
+  public static final java.lang.String PRIVATE_CONSTANT_4;
+  public static final java.lang.String PRIVATE_CONSTANT_5;
+  public static final java.lang.String PRIVATE_CONSTANT_6;
+  public static final java.lang.String PRIVATE_CONSTANT_7;
+  public static final java.lang.String PRIVATE_CONSTANT_8;
+  public static final java.lang.String PRIVATE_CONSTANT_9;
+  public static final java.lang.String PRIVATE_CONSTANT_10;
+  public static final java.lang.String PRIVATE_CONSTANT_11;
+  public static final java.lang.String LIFECYCLE_HEADER_PREFIX;
+  public static final java.lang.String DATE_HEADER;
+  public static final java.lang.String USER_HEADER;
+  public static final java.lang.String ACTION_HEADER;
+  public static final java.lang.String STATE_HEADER;
+  public static final java.lang.String LIFE_CYCLE_HEADER;
+  public static final java.lang.String TEAM_HEADER;
+  public static final java.lang.String NO_LIFECYCLE_INIT_RULE;
+  public static final java.lang.String LIFECYCLE_DISPLAY_NAME;
+  public static final java.lang.String FAILURE_MESSAGE;
+  public static final java.lang.String FAILURE_MESSAGE1;
+  public static final java.lang.String LIFECYCLE_HISTORY_CAPS;
+  public static final java.lang.String CRITERION_COLON;
+  public static final java.lang.String SATISFIED;
+  public static final java.lang.String ASSERTION;
+  public static final java.lang.String SIGNATURES_COLON;
+  public static final java.lang.String SIGNER;
+  public static final java.lang.String SUBMITTED;
+  public static final java.lang.String SUBMIT_OF;
+  public static final java.lang.String FOR_LABEL;
+  public static final java.lang.String VOTE;
+  public static final java.lang.String NO_VALID_LIFECYCLE;
+  public static final java.lang.String NO_REVISETRANSITION_LATEST;
+  public static final java.lang.String NO_REVISETRANSITION_CURRENT;
+  public static final java.lang.String NO_EXPORT_LC_DISABLED;
+  public static final java.lang.String NO_EXPORT_LC_HIDDEN;
+  public static final java.lang.String NO_IMPORT_LC_DISABLED;
+  public static final java.lang.String NO_IMPORT_LC_HIDDEN;
+  public static final java.lang.String EXIT_PHASE_CONSTANT;
+  public static final java.lang.String CANT_DISABLE_LCT;
+  public static final java.lang.String NULL_LIFECYCCLE_TEMPLATEREF;
+  public static final java.lang.String LIFE_CYCLE_CHECKED_OUT_MSG;
+  public wt.lifecycle.lifecycleResource_zh_CN();
+}
+
+Compiled from "LifeCycleServerHelper.java"
+public class wt.lifecycle.LifeCycleServerHelper {
+  public static final wt.lifecycle.LifeCycleServiceSvr service;
+  public wt.lifecycle.LifeCycleServerHelper();
+  public static wt.lifecycle.LifeCycleManaged setState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State) throws wt.lifecycle.LifeCycleException, wt.util.WTPropertyVetoException;
+}
+
+Compiled from "LifeCycleService.java"
+public interface wt.lifecycle.LifeCycleService {
+  public abstract wt.lifecycle.LifeCycleManaged submitForApproval(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleSignature vote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged promote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged demote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged deny(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged drop(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged reassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleTemplate getLifeCycleTemplate(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getSignatures(wt.lifecycle.LifeCycleManaged, wt.org.WTUser, wt.project.Role) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getSignatures(wt.lifecycle.LifeCycleManaged, wt.project.Role) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getSignatures(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getSignatures(wt.lifecycle.LifeCycleManaged, wt.org.WTUser) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getAllSignatures(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getAllSignaturesAllIteration(wt.lifecycle.LifeCycleManaged, java.util.Vector<wt.lifecycle.LifeCycleManaged>) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleSignature createLifeCycleSignature(wt.fc.Persistable, wt.org.WTPrincipal, java.lang.String, wt.project.Role, boolean) throws wt.util.WTException;
+  public abstract java.util.Vector getReviewerList(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getAllReviewerList(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getRoles(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getCriteria(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.container.batch.TransactionResult saveLifeCycleTemplate(wt.container.batch.TransactionContainer) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector saveCriteria(wt.lifecycle.LifeCycleManaged, java.util.Vector) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.State[] allStates() throws wt.util.WTException;
+  public abstract wt.lifecycle.State[] selectableStates() throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getHistory(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.Phase getCurrentPhase(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public abstract boolean isA(wt.lifecycle.LifeCycleManaged, wt.org.WTUser, wt.project.Role) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract boolean isInInitialPhase(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public abstract boolean isInFinalPhase(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleTemplate getLifeCycleTemplate(java.lang.String) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleManaged validateSubmitForApproval(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract boolean hasAugmentRoleAccess(wt.project.Role, wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findCandidateTemplates(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findCandidateTemplates(java.lang.Class) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findStates(wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract boolean isState(wt.lifecycle.LifeCycleTemplate, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Enumeration findPredecessorStates(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Enumeration findSuccessorStates(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void setEnabled(wt.lifecycle.LifeCycleTemplate, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void setEnabled(wt.lifecycle.LifeCycleTemplateMaster, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findCandidateMasterReferences(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findCandidateMasterReferences(java.lang.Class) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleTemplateMaster getLifeCycleTemplateMaster(java.lang.String) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleTemplateReference getLifeCycleTemplateReference(java.lang.String) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleTemplateReference getLifeCycleTemplateReference(java.lang.String, wt.inf.container.WTContainerRef) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleManaged setLifeCycleState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged setLifeCycleState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findAssociatedProcesses(wt.lifecycle.LifeCycleManaged, wt.workflow.engine.WfState) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleTemplate copyTemplate(wt.lifecycle.LifeCycleTemplate, java.lang.String, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findAllTemplates() throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleTemplate getLatestIteration(wt.lifecycle.LifeCycleTemplateMaster) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleTemplateReference getLatestIteration(wt.lifecycle.LifeCycleTemplateMasterReference) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getPhaseTemplates(wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.ObjectReference getCurrentWorkflow(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.lang.String getStateLink(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.Phase augmentRoles(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.State getSuccessorState(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.State getPredecessorState(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract boolean canCreateLifeCycleTemplate(wt.org.WTUser) throws wt.util.WTException;
+  public abstract void augmentRoles(wt.team.Team) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleTemplate getLifeCycleTemplate(java.lang.String, wt.inf.container.WTContainerRef) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleTemplate getLifecycleTemplate(java.lang.String, wt.inf.container.WTContainerRef, boolean) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public abstract java.util.Vector findAllTemplates(wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleTemplateMaster getLifeCycleTemplateMaster(java.lang.String, wt.inf.container.WTContainerRef) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleManaged reassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.container.batch.TransactionResult saveLifeCycleTemplate(wt.container.batch.TransactionContainer, wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findCandidateMasterReferences(java.lang.Class, wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.QueryResult findAllTemplateMasters(wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void setRouting(wt.lifecycle.LifeCycleTemplate, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void setRouting(wt.lifecycle.LifeCycleTemplateMaster, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findRoutingTemplates(wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findAllTemplates(wt.inf.container.WTContainerRef, boolean, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findAllTemplates(wt.inf.container.WTContainerRef, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract boolean canCreateLifeCycleTemplate(wt.org.WTUser, wt.inf.container.WTContainerRef) throws wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleTemplate copyTemplate(wt.lifecycle.LifeCycleTemplate, java.lang.String, java.lang.String, wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleTemplate copyTemplate(wt.lifecycle.LifeCycleTemplate, java.lang.String, java.lang.String, wt.inf.container.WTContainerRef, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Set navigate(wt.lifecycle.LifeCycleManaged, wt.lifecycle.Transition, boolean) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTList reassign(wt.fc.collections.WTList, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.collections.WTList reassign(wt.fc.collections.WTList, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.collections.WTList setLifeCycleState(wt.fc.collections.WTList, wt.lifecycle.State, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Set navigate(wt.lifecycle.LifeCycleTemplateReference, wt.lifecycle.State, wt.lifecycle.Transition, boolean) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTKeyedMap findSetStateCandidates(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract java.util.Map navigate(wt.fc.collections.WTCollection, wt.lifecycle.Transition, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.ArrayList getSignatures(wt.lifecycle.LifeCycleHistory) throws wt.util.WTException;
+  public abstract java.util.ArrayList getCriterion(wt.lifecycle.LifeCycleHistory) throws wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleManaged setLifeCycleState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State, boolean, java.sql.Timestamp) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Map navigate(wt.fc.collections.WTKeyedMap, wt.lifecycle.Transition, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.collections.WTKeyedMap getSeriesSelectors(wt.fc.collections.WTSet) throws wt.util.WTException;
+  public abstract void createDefaultTransitions(wt.fc.collections.WTCollection, boolean) throws wt.util.WTException;
+  public abstract java.util.Vector findAllTemplates(java.lang.Class, wt.inf.container.WTContainerRef, boolean, boolean, boolean) throws wt.util.WTException;
+  public abstract java.util.Vector findAllTemplates(java.lang.String, wt.inf.container.WTContainerRef, boolean, boolean, boolean) throws wt.util.WTException;
+  public abstract wt.container.batch.TransactionResult saveLifeCycleTemplate(wt.container.batch.TransactionContainer, wt.inf.container.WTContainerRef, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Set findTransitions(wt.fc.collections.WTSet) throws wt.util.WTException;
+  public abstract java.util.Set findTransitions(wt.fc.collections.WTSet, wt.lifecycle.Transition) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTList setLifeCycleState(wt.fc.collections.WTList, java.util.Map, wt.fc.collections.WTList) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.collections.WTKeyedMap findSetStateCandidates(wt.fc.collections.WTCollection, boolean) throws wt.util.WTException;
+  public abstract int reassignMultipleLC(java.util.HashMap) throws wt.util.WTException;
+  public abstract java.util.Vector findCandidateTemplates(java.lang.Class, wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.HashMap getHistoryForIterations(java.util.ArrayList) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged reassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.collections.WTList reassign(wt.fc.collections.WTList, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, wt.lifecycle.State, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.collections.WTList reassign(wt.fc.collections.WTList, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, boolean, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector findLifeCycleTemplates(wt.inf.container.WTContainerRef, boolean, boolean, boolean) throws wt.util.WTException;
+  public abstract wt.lifecycle.LifeCycleTemplateMaster getLCTemplateMaster(wt.fc.ObjectReference) throws wt.util.WTException;
+  public abstract java.util.Vector getLifecycleVotingHistory(java.lang.String) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getHistory(wt.lifecycle.LifeCycleManaged, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.collections.WTCollection augmentRoles(java.util.Set<wt.lifecycle.LifeCycleManaged>) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Vector getShortClasses(wt.inf.container.WTContainerRef) throws wt.util.WTException;
+  public abstract java.util.Hashtable getClassesHashtable() throws wt.util.WTException;
+  public abstract java.util.Map findReviseTransistion(wt.fc.collections.WTKeyedMap) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Map navigateForReviseAction(wt.fc.collections.WTKeyedMap, wt.lifecycle.Transition, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.List getSelectedTemplates(java.lang.String);
+}
+
+Compiled from "LifeCycleServiceEvent.java"
+public class wt.lifecycle.LifeCycleServiceEvent extends wt.events.KeyedEvent implements java.io.Serializable {
+  public static final java.lang.String STATE_CHANGE;
+  public static final java.lang.String ROLEHOLDER_CHANGE;
+  public static final java.lang.String ENABLE_LIFECYCLE;
+  public static final java.lang.String DISABLE_LIFECYCLE;
+  public static final java.lang.String SUBMIT;
+  public static final java.lang.String PROMOTE;
+  public static final java.lang.String VOTE;
+  public static final java.lang.String DEMOTE;
+  public static final java.lang.String DENY;
+  public static final java.lang.String DROP;
+  public static final java.lang.String REASSIGN;
+  public static final java.lang.String AUGMENT;
+  public static final java.lang.String SET_STATE;
+  public wt.lifecycle.LifeCycleService getService();
+  public wt.lifecycle.LifeCycleServiceEvent(wt.lifecycle.LifeCycleService, java.lang.String, java.lang.Object) throws wt.lifecycle.LifeCycleException, wt.util.WTPropertyVetoException;
+  public wt.lifecycle.LifeCycleServiceEvent(java.lang.String, java.lang.Object) throws wt.lifecycle.LifeCycleException, wt.util.WTPropertyVetoException;
+  public wt.lifecycle.LifeCycleServiceEvent(java.lang.String, wt.fc.collections.WTCollection) throws wt.lifecycle.LifeCycleException, wt.util.WTPropertyVetoException;
+  public static java.lang.String generateEventKey(java.lang.String);
+  public wt.lifecycle.LifeCycleManaged getTarget();
+  public wt.fc.collections.WTCollection getTargets();
+  public wt.fc.ObjectReference getWfProcessReference();
+}
+
+Compiled from "LifeCycleServiceSvr.java"
+public interface wt.lifecycle.LifeCycleServiceSvr {
+  public abstract wt.fc.Persistable assignToLifeCycle(wt.fc.Persistable) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged doSubmit(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged doPromote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged doDemote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged doDeny(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged doDrop(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged doReassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged validateSubmit(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleSignature validatePromote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleSignature validateDemote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleSignature validateDeny(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleSignature validateDrop(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleSignature validateVote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged validateReassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleHistory saveHistory(wt.lifecycle.LifeCycleManaged, wt.lifecycle.Phase, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.lang.String getPhaseName(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract java.util.Enumeration getRunningInstances(java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void submit(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void promote(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void demote(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void deny(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void drop(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged setState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged setState(wt.lifecycle.LifeCycleManaged, int) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.PhaseTemplate validateSetState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.PhaseTemplate validateSetState(wt.lifecycle.LifeCycleManaged, int) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleManaged doSetState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.PhaseTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.QueryResult whereUsed(wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.QueryResult whereUsed(wt.lifecycle.LifeCycleTemplateMaster) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.WTObject setState(wt.fc.WTObject, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.WTObject setState(wt.fc.WTObject, java.lang.Integer) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.QueryResult whereUsed(wt.workflow.definer.WfProcessTemplateMaster) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.QueryResult whereUsed(wt.workflow.definer.WfProcessTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.collections.WTList setState(wt.fc.collections.WTList, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract wt.fc.collections.WTList setState(wt.fc.collections.WTList, java.util.Map) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void updateHistory(java.lang.String, java.lang.String) throws wt.lifecycle.LifeCycleException;
+  public abstract wt.lifecycle.LifeCycleHistory saveHistory(wt.lifecycle.LifeCycleManaged, wt.lifecycle.Phase, java.lang.String, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public abstract void initiatePhaseWorkflow(wt.fc.collections.WTKeyedMap, wt.fc.collections.WTKeyedMap, wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTKeyedMap getCurrentPhases(wt.fc.collections.WTList) throws wt.util.WTException;
+  public abstract void updateHistory(wt.org.WTUser, wt.org.WTUser) throws wt.lifecycle.LifeCycleException;
+}
+
+Compiled from "_LifeCycleSignature.java"
+public abstract class wt.lifecycle._LifeCycleSignature extends wt.fc.WTObject implements wt.lifecycle.Signable,java.io.Externalizable {
+  public static final java.lang.String ROLE_NAME;
+  public static final java.lang.String VOTE;
+  public static final java.lang.String PHASE_NAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._LifeCycleSignature();
+  public java.lang.String getRoleName();
+  public void setRoleName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isVote();
+  public void setVote(boolean) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getPhaseName();
+  public void setPhaseName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getSignerName();
+  public void setSignerName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getComments();
+  public void setComments(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.fc.ObjectReference getSignedObject();
+  public void setSignedObject(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public wt.org.WTPrincipalReference getSigner();
+  public void setSigner(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "LifeCycleSignature.java"
+public class wt.lifecycle.LifeCycleSignature extends wt.lifecycle._LifeCycleSignature {
+  public wt.lifecycle.LifeCycleSignature();
+  public static wt.lifecycle.LifeCycleSignature newLifeCycleSignature(wt.fc.Persistable, wt.org.WTPrincipal, java.lang.String, wt.project.Role, boolean) throws wt.util.WTException;
+  public static wt.lifecycle.LifeCycleSignature newLifeCycleSignature() throws wt.util.WTException;
+  public static wt.query.SearchCondition getSearchCondition(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public static wt.query.SearchCondition getSearchCondition(wt.project.Role) throws wt.util.WTException;
+  public static wt.query.SearchCondition getSearchCondition(wt.org.WTUser) throws wt.util.WTException;
+  public static wt.query.SearchCondition getSearchCondition(java.lang.String) throws wt.util.WTException;
+  public static wt.query.SearchCondition getSearchCondition(java.util.Vector<wt.lifecycle.LifeCycleManaged>) throws wt.util.WTException;
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "_LifeCycleState.java"
+public abstract class wt.lifecycle._LifeCycleState implements wt.fc.ObjectMappable,wt.util.Evolvable {
+  public static final java.lang.String STATE;
+  public static final java.lang.String AT_GATE;
+  public static final java.lang.String LIFE_CYCLE_ID;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._LifeCycleState();
+  public wt.lifecycle.State getState();
+  public void setState(wt.lifecycle.State) throws wt.util.WTPropertyVetoException;
+  public boolean isAtGate();
+  public void setAtGate(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.LifeCycleTemplateReference getLifeCycleId();
+  public void setLifeCycleId(wt.lifecycle.LifeCycleTemplateReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "LifeCycleState.java"
+public class wt.lifecycle.LifeCycleState extends wt.lifecycle._LifeCycleState {
+  public wt.lifecycle.LifeCycleState();
+  public java.lang.String toString();
+  public wt.lifecycle.Phase getPhase();
+  public void setPhase(wt.lifecycle.Phase) throws wt.util.WTPropertyVetoException;
+  public static wt.lifecycle.LifeCycleState newLifeCycleState() throws wt.util.WTException;
+}
+
+Compiled from "LifeCycleStatusService.java"
+public interface wt.lifecycle.LifeCycleStatusService {
+  public abstract java.lang.Long calculateTimeDifference(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State) throws wt.util.WTException;
+  public abstract java.util.HashMap<wt.lifecycle.LifeCycleManaged, java.util.HashMap<wt.lifecycle.State, java.lang.Long>> calculateTimeDifference(java.util.List<wt.lifecycle.LifeCycleManaged>) throws wt.util.WTException;
+}
+
+Compiled from "LifeCycleTaskCompleteDelegate.java"
+public class wt.lifecycle.LifeCycleTaskCompleteDelegate extends wt.templateutil.processor.FormTaskDelegate {
+  public wt.lifecycle.LifeCycleTaskCompleteDelegate();
+  public java.util.Properties getContextProperties();
+  public void processAction(wt.content.ContentHTTPStream) throws java.lang.Exception;
+}
+
+Compiled from "LifeCycleTaskProcessor.java"
+public class wt.lifecycle.LifeCycleTaskProcessor extends wt.workflow.worklist.WfTaskProcessor {
+  public static final java.lang.String DO_SUBMIT_ACTION;
+  public static final java.lang.String SUBMIT_TASK_ACTION;
+  public static final java.lang.String PROMOTE_TASK_ACTION;
+  public static final java.lang.String REVIEW_TASK_ACTION;
+  public static final java.lang.String OBSERVE_TASK_ACTION;
+  public static final java.lang.String APPROVE_VOTE;
+  public static final java.lang.String DO_NOT_APPROVE_VOTE;
+  public static final java.lang.String PROMOTE_VOTE;
+  public static final java.lang.String DENY_VOTE;
+  public static final java.lang.String DEMOTE_VOTE;
+  public static final java.lang.String DROP_VOTE;
+  public static final java.lang.String COMMENT_AREA;
+  public static final java.lang.String VOTE_ACTION;
+  public static final java.lang.String CHECKED;
+  public wt.lifecycle.LifeCycleTaskProcessor();
+  public void readContext(wt.httpgw.HTTPRequest) throws wt.util.WTException;
+  public void soloTaskCompleteButton(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void beginForm(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void createWfNavigationBar(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void getReviewRows(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void getAllReviewRows(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void getReviewCaptions(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getRole(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void getTask(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void promotionCriteria(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void voteActions(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void hiddenVoteActions(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void enterComments(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void setLCMObject(wt.lifecycle.LifeCycleManaged);
+  public wt.lifecycle.LifeCycleManaged getLCMObject();
+  public java.lang.String getMessageText();
+  public void setMessageText(java.lang.String);
+  public void setTask(java.lang.String);
+  public java.lang.String getTask();
+  public void setRole(wt.project.Role);
+  public wt.project.Role getRole();
+  public void setLangPrefs(java.util.Vector);
+  public java.util.Vector getLangPrefs();
+  public java.util.Locale getLocale();
+  public void setLocale(java.util.Locale);
+  public void taskCompleteButton(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void messageText(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public static java.lang.String buildUrl(wt.lifecycle.LifeCycleManaged, wt.project.Role, wt.lifecycle.State) throws wt.util.WTException;
+  public boolean isWorkItemOwner();
+  public java.lang.String escapeHtml(java.lang.String);
+}
+
+Compiled from "LifeCycleTemplateCache.java"
+public class wt.lifecycle.LifeCycleTemplateCache extends wt.cache.CacheManager {
+  public wt.lifecycle.LifeCycleTemplateCache() throws java.rmi.RemoteException;
+}
+
+Compiled from "_LifeCycleTemplate.java"
+public abstract class wt.lifecycle._LifeCycleTemplate extends wt.enterprise.IteratedFolderResident implements wt.lifecycle.LifeCycleDefinition,java.io.Externalizable {
+  public static final java.lang.String BASIC;
+  public static final java.lang.String PHASE_TEMPLATE_ID;
+  public static final java.lang.String NAME;
+  public static final java.lang.String ENABLED;
+  public static final java.lang.String DESCRIPTION;
+  public static final java.lang.String SUPPORTED_CLASS;
+  public static final java.lang.String CONTAINER_REFERENCE;
+  public static final java.lang.String ROUTING;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._LifeCycleTemplate();
+  public boolean isBasic();
+  public void setBasic(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.fc.ObjectReference getPhaseTemplateId();
+  public void setPhaseTemplateId(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isEnabled();
+  public void setEnabled(boolean) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getDescription();
+  public void setDescription(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getSupportedClass();
+  public void setSupportedClass(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public boolean isRouting();
+  public void setRouting(boolean) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "LifeCycleTemplate.java"
+public final class wt.lifecycle.LifeCycleTemplate extends wt.lifecycle._LifeCycleTemplate {
+  public wt.lifecycle.LifeCycleTemplate();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isEnabled();
+  public java.lang.String getDescription();
+  public void setDescription(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getSupportedClass();
+  public void setSupportedClass(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public boolean isRouting();
+  public void setMaster(wt.vc.Mastered) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public java.lang.String getIdentity();
+  public wt.inf.container.WTContainer getContainer();
+  public void setContainer(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public wt.admin.AdminDomainRef getSystemDomainReference();
+  public static wt.lifecycle.LifeCycleTemplate newLifeCycleTemplate() throws wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplate getLifeCycleTemplate() throws wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplateReference getLifeCycleTemplateReference() throws wt.util.WTException;
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "LifeCycleTemplateConstants.java"
+public class wt.lifecycle.LifeCycleTemplateConstants {
+  public static final java.lang.String XML_ATTR_LIFE_CYCLE_TEMPLATE_MASTER;
+  public static final java.lang.String XML_ATTR_LIFE_CYCLE_TEMPLATE;
+  public static final java.lang.String XML_ATTR_PHASE_TEMPLATE;
+  public static final java.lang.String XML_ATTR_ENABLED;
+  public static final java.lang.String XML_ATTR_ROUTING;
+  public static final java.lang.String XML_ATTR_SERIES;
+  public static final java.lang.String XML_ATTR_SUPPORTEDCLASS;
+  public static final java.lang.String XML_ATTR_PHASETEMPLATE_ID;
+  public static final java.lang.String XML_ATTR_FOLDER_LOCATION;
+  public static final java.lang.String XML_ATTR_BASIC_LCT;
+  public static final java.lang.String XML_ATTR_PHASE_STATE;
+  public static final java.lang.String XML_ATTR_PHASE_WORKFLOW;
+  public static final java.lang.String XML_ATTR_GATE_WORKFLOW;
+  public static final java.lang.String XML_ATTR_ID;
+  public static final java.lang.String XML_ATTR_SERIES_SELECTOR;
+  public static final java.lang.String XML_ATTR_FINAL_PHASE;
+  public static final java.lang.String XML_ATTR_PHASE_ROLES;
+  public static final java.lang.String XML_ATTR_ROLE;
+  public static final java.lang.String XML_ATTR_ACCESS_ROLE;
+  public static final java.lang.String XML_ATTR_ROLE_ID;
+  public static final java.lang.String ROLE_PRINCIPAL;
+  public static final java.lang.String ACTOR_ROLE_TARGET;
+  public static final java.lang.String ASSERTION;
+  public static final java.lang.String IS_ASSERTION_SATISFIED;
+  public static final java.lang.String WT_ACL_ENTRY_PERMISSIONS;
+  public static final java.lang.String WT_ACL_ENTRY_PERMISSION;
+  public static final java.lang.String XML_ATTR_ADHOCACLSPEC;
+  public static final java.lang.String XML_ATTR_CRITERION;
+  public static final java.lang.String XML_ATTR_ROLEA_TEMPLATE;
+  public static final java.lang.String XML_ATTR_ROLEB_TEMPLATE;
+  public static final java.lang.String XML_ATTR_ROLEALIFE_CYCLE_TEMPLATE;
+  public static final java.lang.String XML_ATTR_ROLE_ADHOCACLSPEC;
+  public static final java.lang.String XML_ATTR_ROLE_CRITERION;
+  public static final java.lang.String XML_ATTR_LCT_IDENTITY;
+  public static final java.lang.String XML_ATTR_PHASE_SUCCESSION;
+  public static final java.lang.String XML_ATTR_IX_ADHOC_ACL_SPEC;
+  public wt.lifecycle.LifeCycleTemplateConstants();
+}
+
+Compiled from "_LifeCycleTemplateIdentity.java"
+public abstract class wt.lifecycle._LifeCycleTemplateIdentity extends wt.fc.IdentificationObject implements java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._LifeCycleTemplateIdentity();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "LifeCycleTemplateIdentity.java"
+public class wt.lifecycle.LifeCycleTemplateIdentity extends wt.lifecycle._LifeCycleTemplateIdentity {
+  public wt.lifecycle.LifeCycleTemplateIdentity();
+  public void setToObject(wt.fc.Identified) throws wt.util.WTException;
+  public java.lang.String getIdentity();
+  public static wt.lifecycle.LifeCycleTemplateIdentity newLifeCycleTemplateIdentity(java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "LifeCycleTemplateMasterCache.java"
+public class wt.lifecycle.LifeCycleTemplateMasterCache extends wt.cache.CacheManager {
+  public wt.lifecycle.LifeCycleTemplateMasterCache() throws java.rmi.RemoteException;
+}
+
+Compiled from "_LifeCycleTemplateMaster.java"
+public abstract class wt.lifecycle._LifeCycleTemplateMaster extends wt.enterprise.Master implements wt.lifecycle.LifeCycleDefinition,wt.fc.Identified,wt.inf.container.WTContained,wt.inf.container.WTContainedFilterable,java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String ENABLED;
+  public static final java.lang.String DESCRIPTION;
+  public static final java.lang.String SUPPORTED_CLASS;
+  public static final java.lang.String ROUTING;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._LifeCycleTemplateMaster();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isEnabled();
+  public java.lang.String getDescription();
+  public void setDescription(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getSupportedClass();
+  public void setSupportedClass(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public boolean isRouting();
+  public java.lang.String getContainerName();
+  public wt.inf.container.WTContainer getContainer();
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainer(wt.inf.container.WTContainer) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "LifeCycleTemplateMaster.java"
+public final class wt.lifecycle.LifeCycleTemplateMaster extends wt.lifecycle._LifeCycleTemplateMaster {
+  public wt.lifecycle.LifeCycleTemplateMaster();
+  public wt.fc.IdentificationObject getIdentificationObject() throws wt.util.WTException;
+  public java.lang.String getIdentity();
+  public static wt.lifecycle.LifeCycleTemplateMaster newLifeCycleTemplateMaster() throws wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplate getLifeCycleTemplate() throws wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplateReference getLifeCycleTemplateReference() throws wt.util.WTException;
+}
+
+Compiled from "_LifeCycleTemplateMasterIdentity.java"
+public abstract class wt.lifecycle._LifeCycleTemplateMasterIdentity extends wt.fc.IdentificationObject implements java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._LifeCycleTemplateMasterIdentity();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "LifeCycleTemplateMasterIdentity.java"
+public class wt.lifecycle.LifeCycleTemplateMasterIdentity extends wt.lifecycle._LifeCycleTemplateMasterIdentity {
+  public wt.lifecycle.LifeCycleTemplateMasterIdentity();
+  public static wt.lifecycle.LifeCycleTemplateMasterIdentity newLifeCycleTemplateMasterIdentity(wt.lifecycle.LifeCycleTemplateMaster) throws wt.util.WTException;
+  public java.lang.String getIdentity();
+}
+
+Compiled from "_LifeCycleTemplateMasterReference.java"
+public abstract class wt.lifecycle._LifeCycleTemplateMasterReference extends wt.fc.CachedObjectReference implements wt.util.Evolvable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String ENABLED;
+  public static final java.lang.String IDENTITY;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._LifeCycleTemplateMasterReference();
+  public java.lang.String getName();
+  public boolean isEnabled();
+  public java.lang.String getIdentity();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "LifeCycleTemplateMasterReference.java"
+public class wt.lifecycle.LifeCycleTemplateMasterReference extends wt.lifecycle._LifeCycleTemplateMasterReference {
+  public wt.lifecycle.LifeCycleTemplateMasterReference();
+  public java.lang.String getName();
+  public boolean isEnabled();
+  public java.lang.String getIdentity();
+  public static wt.lifecycle.LifeCycleTemplateMasterReference newLifeCycleTemplateMasterReference(wt.lifecycle.LifeCycleTemplateMaster) throws wt.util.WTException;
+  public static wt.lifecycle.LifeCycleTemplateMasterReference newLifeCycleTemplateMasterReference(wt.lifecycle.LifeCycleTemplateMasterReference) throws wt.util.WTException;
+  public static wt.lifecycle.LifeCycleTemplateMasterReference newLifeCycleTemplateMasterReference(wt.fc.ObjectIdentifier) throws wt.util.WTException;
+  public void inflate(wt.fc.Persistable);
+  public void inflate(wt.fc.CachedObjectReference);
+}
+
+Compiled from "LifeCycleTemplateNameCache.java"
+public class wt.lifecycle.LifeCycleTemplateNameCache extends wt.cache.CacheManager {
+  public wt.lifecycle.LifeCycleTemplateNameCache() throws java.rmi.RemoteException;
+  public java.lang.Object get(java.lang.Object);
+  public void reset() throws java.rmi.RemoteException;
+  public int getDefaultSize(boolean);
+}
+
+Compiled from "_LifeCycleTemplateReference.java"
+public abstract class wt.lifecycle._LifeCycleTemplateReference extends wt.fc.CachedObjectReference implements wt.util.Evolvable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String ENABLED;
+  public static final java.lang.String IDENTITY;
+  public static final java.lang.String BASIC;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._LifeCycleTemplateReference();
+  public java.lang.String getName();
+  public boolean isEnabled();
+  public java.lang.String getIdentity();
+  public boolean isBasic();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "LifeCycleTemplateReference.java"
+public class wt.lifecycle.LifeCycleTemplateReference extends wt.lifecycle._LifeCycleTemplateReference {
+  public wt.lifecycle.LifeCycleTemplateReference();
+  public java.lang.String getName();
+  public boolean isEnabled();
+  public java.lang.String getIdentity();
+  public boolean isBasic();
+  public static wt.lifecycle.LifeCycleTemplateReference newLifeCycleTemplateReference() throws wt.util.WTException;
+  public static wt.lifecycle.LifeCycleTemplateReference newLifeCycleTemplateReference(wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException;
+  public static wt.lifecycle.LifeCycleTemplateReference newLifeCycleTemplateReference(wt.lifecycle.LifeCycleTemplateReference) throws wt.util.WTException;
+  public static wt.lifecycle.LifeCycleTemplateReference newLifeCycleTemplateReference(wt.fc.ObjectIdentifier) throws wt.util.WTException;
+  public void inflate(wt.fc.Persistable);
+  public void inflate(wt.fc.CachedObjectReference);
+}
+
+Compiled from "LifeCycleTemplateReferenceSearch.java"
+public class wt.lifecycle.LifeCycleTemplateReferenceSearch extends wt.fc.ObjectReferenceSearch implements java.io.Serializable {
+  public wt.lifecycle.LifeCycleTemplateReferenceSearch(java.lang.String, java.lang.String);
+  public wt.lifecycle.LifeCycleTemplateReferenceSearch(java.lang.String);
+  public void setValue(wt.lifecycle.LifeCycleTemplate) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+}
+
+Compiled from "LoadLifeCycle.java"
+public class wt.lifecycle.LoadLifeCycle {
+  public wt.lifecycle.LoadLifeCycle();
+  public static java.lang.String getStringValue(java.util.Hashtable, java.util.Hashtable, java.lang.String, boolean) throws wt.lifecycle.LifeCycleException;
+  public static wt.project.Role getRoleValue(java.util.Hashtable, java.util.Hashtable, java.lang.String, boolean, boolean) throws wt.lifecycle.LifeCycleException;
+  public static boolean getBooleanValue(java.util.Hashtable, java.util.Hashtable, java.lang.String, boolean, boolean) throws wt.lifecycle.LifeCycleException;
+  public static boolean createLifeCycleTemplate(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean createLifeCycleTemplate(java.util.Hashtable, java.util.Hashtable, java.util.Vector, wt.inf.container.WTContainerRef);
+  public static boolean createLifeCycleTemplateEnd(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean createCriterion(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean createPhaseTemplateBegin(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean createPhaseTemplateEnd(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean createPhaseSuccessionBegin(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean createWTAclEntry(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static wt.folder.Folder getFolder(wt.inf.container.WTContainerRef, java.lang.String) throws java.lang.IllegalArgumentException;
+  public static wt.project.Role getRole(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static java.lang.String getStringValue(java.util.Hashtable, java.util.Hashtable, java.lang.String, boolean, boolean) throws wt.lifecycle.LifeCycleException;
+}
+
+Compiled from "_MasterIteration.java"
+public abstract class wt.lifecycle._MasterIteration extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String MASTER_ROLE;
+  public static final java.lang.String ITERATION_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._MasterIteration();
+  public wt.lifecycle.LifeCycleTemplateMaster getMaster();
+  public void setMaster(wt.lifecycle.LifeCycleTemplateMaster) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "MasterIteration.java"
+public class wt.lifecycle.MasterIteration extends wt.lifecycle._MasterIteration implements java.io.Externalizable {
+  public wt.lifecycle.MasterIteration();
+  public static wt.lifecycle.MasterIteration newMasterIteration(wt.lifecycle.LifeCycleTemplateMaster, wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException;
+}
+
+Compiled from "_ObjectHistory.java"
+public abstract class wt.lifecycle._ObjectHistory extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final java.lang.String LIFE_CYCLE_MANAGED_ROLE;
+  public static final java.lang.String HISTORY_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._ObjectHistory();
+  public wt.lifecycle.LifeCycleManaged getLifeCycleManaged();
+  public void setLifeCycleManaged(wt.lifecycle.LifeCycleManaged) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.LifeCycleHistory getHistory();
+  public void setHistory(wt.lifecycle.LifeCycleHistory) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "ObjectHistory.java"
+public class wt.lifecycle.ObjectHistory extends wt.lifecycle._ObjectHistory {
+  public wt.lifecycle.ObjectHistory();
+  public static wt.lifecycle.ObjectHistory newObjectHistory(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleHistory) throws wt.util.WTException;
+}
+
+Compiled from "_Phase.java"
+public abstract class wt.lifecycle._Phase extends wt.fc.WTObject implements java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String PHASE_TEMPLATE_ID;
+  public static final java.lang.String GATE;
+  public static final java.lang.String WF_PROCESS_ID;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._Phase();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.fc.ObjectReference getPhaseTemplateId();
+  public void setPhaseTemplateId(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.Gate getGate();
+  public void setGate(wt.lifecycle.Gate) throws wt.util.WTPropertyVetoException;
+  public wt.fc.ObjectReference getWfProcessId();
+  public void setWfProcessId(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "Phase.java"
+public final class wt.lifecycle.Phase extends wt.lifecycle._Phase {
+  public wt.lifecycle.Phase();
+  public static wt.lifecycle.Phase newPhase() throws wt.util.WTException;
+}
+
+Compiled from "_PhaseLink.java"
+public abstract class wt.lifecycle._PhaseLink extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final java.lang.String TEMPLATE_ROLE;
+  public static final java.lang.String PHASE_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._PhaseLink();
+  public wt.lifecycle.LifeCycleTemplate getTemplate();
+  public void setTemplate(wt.lifecycle.LifeCycleTemplate) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.PhaseTemplate getPhase();
+  public void setPhase(wt.lifecycle.PhaseTemplate) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PhaseLink.java"
+public class wt.lifecycle.PhaseLink extends wt.lifecycle._PhaseLink {
+  public wt.lifecycle.PhaseLink();
+  public static wt.lifecycle.PhaseLink newPhaseLink(wt.lifecycle.LifeCycleTemplate, wt.lifecycle.PhaseTemplate) throws wt.util.WTException;
+}
+
+Compiled from "_PhaseSuccession.java"
+public abstract class wt.lifecycle._PhaseSuccession extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String PREDECESSOR_ROLE;
+  public static final java.lang.String SUCCESSOR_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._PhaseSuccession();
+  public wt.lifecycle.Transition getName();
+  public void setName(wt.lifecycle.Transition) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.PhaseTemplate getPredecessor();
+  public void setPredecessor(wt.lifecycle.PhaseTemplate) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.PhaseTemplate getSuccessor();
+  public void setSuccessor(wt.lifecycle.PhaseTemplate) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PhaseSuccession.java"
+public class wt.lifecycle.PhaseSuccession extends wt.lifecycle._PhaseSuccession {
+  public wt.lifecycle.PhaseSuccession();
+  public static wt.lifecycle.PhaseSuccession newPhaseSuccession(wt.lifecycle.PhaseTemplate, wt.lifecycle.PhaseTemplate) throws wt.util.WTException;
+}
+
+Compiled from "PhaseSuccessionContainer.java"
+public class wt.lifecycle.PhaseSuccessionContainer extends wt.container.batch.impl.AttributedRoleBatchContainerImpl {
+  public wt.lifecycle.PhaseSuccessionContainer(wt.container.batch.TransactionContainer, java.lang.String, java.lang.String, java.lang.Object);
+  public boolean add(wt.lifecycle.PhaseTemplate, wt.lifecycle.Transition);
+  public boolean contains(wt.lifecycle.PhaseTemplate, wt.lifecycle.Transition);
+  public boolean populate(wt.lifecycle.PhaseTemplate, wt.lifecycle.Transition);
+  public boolean remove(wt.lifecycle.PhaseTemplate, wt.lifecycle.Transition);
+  public boolean add(java.lang.Object);
+  public boolean contains(java.lang.Object);
+  public boolean populate(java.util.Enumeration);
+  public boolean populate(java.lang.Object);
+  public boolean remove(java.lang.Object);
+  public boolean replace(java.lang.Object);
+}
+
+Compiled from "PhaseSuccessionContainerFactory.java"
+public class wt.lifecycle.PhaseSuccessionContainerFactory extends wt.container.batch.impl.BatchContainerFactoryImpl {
+  public wt.lifecycle.PhaseSuccessionContainerFactory();
+  public wt.container.batch.RoleBatchContainer instantiateRoleBatchContainer(wt.container.batch.TransactionContainer, java.lang.String, java.lang.String, java.lang.String, java.lang.Object);
+  public wt.container.batch.AttributedRoleBatchContainer instantiateAttributedRoleBatchContainer(wt.container.batch.TransactionContainer, java.lang.String, java.lang.String, java.lang.String, java.lang.Object);
+}
+
+Compiled from "PhaseTemplateCache.java"
+public class wt.lifecycle.PhaseTemplateCache extends wt.cache.CacheManager {
+  public wt.lifecycle.PhaseTemplateCache() throws java.rmi.RemoteException;
+}
+
+Compiled from "_PhaseTemplate.java"
+public abstract class wt.lifecycle._PhaseTemplate extends wt.project.WTIndirectRoleHolder implements java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String PHASE_STATE;
+  public static final java.lang.String FINAL_PHASE;
+  public static final java.lang.String SERIES_SELECTOR;
+  public static final java.lang.String GATE_WORKFLOW_ID;
+  public static final java.lang.String GATE_WORKFLOW_ID_REFERENCE;
+  public static final java.lang.String PHASE_WORKFLOW_ID;
+  public static final java.lang.String PHASE_WORKFLOW_ID_REFERENCE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._PhaseTemplate();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.State getPhaseState();
+  public void setPhaseState(wt.lifecycle.State) throws wt.util.WTPropertyVetoException;
+  public boolean isFinalPhase();
+  public void setFinalPhase(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.series.SeriesRangeSelector getSeriesSelector();
+  public void setSeriesSelector(wt.series.SeriesRangeSelector) throws wt.util.WTPropertyVetoException;
+  public wt.workflow.definer.WfProcessDefinition getGateWorkflowId();
+  public wt.fc.ObjectReference getGateWorkflowIdReference();
+  public void setGateWorkflowId(wt.workflow.definer.WfProcessDefinition) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setGateWorkflowIdReference(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public wt.workflow.definer.WfProcessDefinition getPhaseWorkflowId();
+  public wt.fc.ObjectReference getPhaseWorkflowIdReference();
+  public void setPhaseWorkflowId(wt.workflow.definer.WfProcessDefinition) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setPhaseWorkflowIdReference(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PhaseTemplate.java"
+public final class wt.lifecycle.PhaseTemplate extends wt.lifecycle._PhaseTemplate {
+  public wt.lifecycle.PhaseTemplate();
+  public static wt.lifecycle.PhaseTemplate newPhaseTemplate() throws wt.util.WTException;
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "_PhaseWorkflow.java"
+public abstract class wt.lifecycle._PhaseWorkflow extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String PHASE_TEMPLATE_ROLE;
+  public static final java.lang.String PHASE_WORKFLOW_ID_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._PhaseWorkflow();
+  public wt.lifecycle.PhaseTemplate getPhaseTemplate();
+  public void setPhaseTemplate(wt.lifecycle.PhaseTemplate) throws wt.util.WTPropertyVetoException;
+  public wt.workflow.definer.WfProcessDefinition getPhaseWorkflowId();
+  public void setPhaseWorkflowId(wt.workflow.definer.WfProcessDefinition) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PhaseWorkflow.java"
+public class wt.lifecycle.PhaseWorkflow extends wt.lifecycle._PhaseWorkflow implements java.io.Externalizable {
+  public wt.lifecycle.PhaseWorkflow();
+  public static wt.lifecycle.PhaseWorkflow newPhaseWorkflow(wt.lifecycle.PhaseTemplate, wt.workflow.definer.WfProcessDefinition) throws wt.util.WTException;
+}
+
+Compiled from "RemoveAdhocACLEntries.java"
+public class wt.lifecycle.RemoveAdhocACLEntries {
+  public static java.lang.String CLASSNAME;
+  public static void main(java.lang.String[]);
+  public wt.lifecycle.RemoveAdhocACLEntries();
+  public static int getInputs();
+  public static java.sql.Connection getConnection();
+  public static java.util.ArrayList getContainerList(java.lang.String);
+  public static void removePermissionsofObjects(wt.inf.container.WTContainer);
+  public static boolean removePermissions(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+}
+
+Compiled from "_Signable.java"
+public interface wt.lifecycle._Signable extends wt.fc.Persistable {
+  public static final java.lang.String SIGNER_NAME;
+  public static final java.lang.String COMMENTS;
+  public static final java.lang.String SIGNED_OBJECT;
+  public static final java.lang.String SIGNER;
+  public abstract java.lang.String getSignerName();
+  public abstract void setSignerName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public abstract java.lang.String getComments();
+  public abstract void setComments(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public abstract wt.fc.ObjectReference getSignedObject();
+  public abstract void setSignedObject(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public abstract wt.org.WTPrincipalReference getSigner();
+  public abstract void setSigner(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "Signable.java"
+public interface wt.lifecycle.Signable extends wt.lifecycle._Signable {
+}
+
+Compiled from "_SignatureHistory.java"
+public abstract class wt.lifecycle._SignatureHistory extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final java.lang.String LIFE_CYCLE_HISTORY_ROLE;
+  public static final java.lang.String SIGNATURE_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle._SignatureHistory();
+  public wt.lifecycle.LifeCycleHistory getLifeCycleHistory();
+  public void setLifeCycleHistory(wt.lifecycle.LifeCycleHistory) throws wt.util.WTPropertyVetoException;
+  public wt.lifecycle.LifeCycleSignature getSignature();
+  public void setSignature(wt.lifecycle.LifeCycleSignature) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "SignatureHistory.java"
+public class wt.lifecycle.SignatureHistory extends wt.lifecycle._SignatureHistory {
+  public wt.lifecycle.SignatureHistory();
+  public static wt.lifecycle.SignatureHistory newSignatureHistory(wt.lifecycle.LifeCycleHistory, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException;
+}
+
+Compiled from "StandardLifeCycleLWService.java"
+public class wt.lifecycle.StandardLifeCycleLWService extends wt.services.StandardManager implements wt.lifecycle.LifeCycleLWService,java.io.Serializable {
+  public wt.lifecycle.StandardLifeCycleLWService();
+  public static wt.lifecycle.StandardLifeCycleLWService newStandardLifeCycleLWService() throws wt.util.WTException;
+  public wt.fc.QueryResult getAssociatedLWProcesses(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection getLWVotingEventAudits(wt.fc.ObjectReference) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection getLWWfAssignedAcitivity(wt.workflow.engine.LWWfProcess) throws wt.util.WTException;
+  public java.util.Map<java.lang.Long, wt.workflow.work.LWWfAssignedActivity> getLWWfAssignedActivities(long[], long) throws wt.util.WTException;
+  public java.util.Map<java.lang.Long, wt.workflow.engine.LWWfAssignmentEventAudit> getLWWfAssignmentEventAudits(long[], long) throws wt.util.WTException;
+  public java.util.Map<java.lang.Long, wt.workflow.engine.LWWfProcess> getLWWfProcesses(long[], long) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection getLWWfProcesses(wt.fc.ObjectReference) throws wt.util.WTException;
+  public java.util.Map<java.lang.String, java.util.ArrayList<wt.workflow.engine.LWWfVotingEventAudit>> getLWWfVotingEventAudits(long[], long[], long) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection getLWWorkflowGraph(wt.fc.ObjectReference) throws wt.util.WTException;
+  public java.util.Map<java.lang.Long, wt.workflow.work.LWWorkItem> getLWWorkItems(long[], long) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection getLWWorkItems(wt.fc.ObjectReference) throws wt.util.WTException;
+  public java.util.Map<wt.lifecycle.LifeCycleManaged, wt.fc.collections.WTCollection> getWorkflowGraph(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public wt.fc.QueryResult getLWWfAssignmentHistory(wt.workflow.engine.LWWfProcess) throws wt.util.WTException;
+  public wt.workflow.engine.LWWfVotingEventAudit getLWWfVotingEventAudit(wt.workflow.work.LWWorkItem) throws wt.util.WTException;
+  public wt.fc.collections.WTSet getLWWfPRocesses(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public wt.fc.collections.WTSet getLWWorkflowObjectsOfPBOs(wt.fc.collections.WTCollection) throws wt.util.WTException;
+}
+
+Compiled from "StandardLifeCycleMethodService.java"
+public class wt.lifecycle.StandardLifeCycleMethodService extends wt.services.StandardManager implements wt.lifecycle.LifeCycleMethodService {
+  public wt.lifecycle.StandardLifeCycleMethodService();
+  public static wt.lifecycle.StandardLifeCycleMethodService newStandardLifeCycleMethodService() throws wt.util.WTException;
+  public void deleteAllLCIterations(java.lang.Object) throws wt.util.WTException;
+  public void deleteLatestLCIteration(wt.vc.Iterated, wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+}
+
+Compiled from "StandardLifeCycleService.java"
+public class wt.lifecycle.StandardLifeCycleService extends wt.services.StandardManager implements wt.lifecycle.LifeCycleService,wt.lifecycle.LifeCycleServiceSvr,java.io.Serializable {
+  public static final java.lang.String DISABLE_PROHIBIT_CHANGE_AT_GATE_VETO;
+  public wt.lifecycle.StandardLifeCycleService();
+  public java.lang.String getConceptualClassname();
+  public void registerEvents(wt.services.ManagerService);
+  public static wt.lifecycle.StandardLifeCycleService newStandardLifeCycleService() throws wt.util.WTException;
+  public wt.lifecycle.LifeCycleManaged submitForApproval(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleSignature vote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged promote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged demote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged deny(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged drop(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged reassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleTemplate getLifeCycleTemplate(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getSignatures(wt.lifecycle.LifeCycleManaged, wt.org.WTUser, wt.project.Role) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getSignatures(wt.lifecycle.LifeCycleManaged, wt.project.Role) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getSignatures(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getSignatures(wt.lifecycle.LifeCycleManaged, wt.org.WTUser) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getSignatures(wt.lifecycle.LifeCycleManaged, java.util.Vector<wt.lifecycle.LifeCycleManaged>) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getAllSignatures(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getAllSignaturesAllIteration(wt.lifecycle.LifeCycleManaged, java.util.Vector<wt.lifecycle.LifeCycleManaged>) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleSignature createLifeCycleSignature(wt.fc.Persistable, wt.org.WTPrincipal, java.lang.String, wt.project.Role, boolean) throws wt.util.WTException;
+  public java.util.Vector getReviewerList(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getAllReviewerList(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getRoles(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getCriteria(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.container.batch.TransactionResult saveLifeCycleTemplate(wt.container.batch.TransactionContainer) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector saveCriteria(wt.lifecycle.LifeCycleManaged, java.util.Vector) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.State[] allStates() throws wt.util.WTException;
+  public wt.lifecycle.State[] selectableStates() throws wt.util.WTException;
+  public wt.fc.QueryResult getHistory(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.Phase getCurrentPhase(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public boolean isA(wt.lifecycle.LifeCycleManaged, wt.org.WTUser, wt.project.Role) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public boolean isInInitialPhase(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public boolean isInFinalPhase(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplate getLifeCycleTemplate(java.lang.String) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public wt.lifecycle.LifeCycleManaged validateSubmitForApproval(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public boolean hasAugmentRoleAccess(wt.project.Role, wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findCandidateTemplates(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findCandidateTemplates(java.lang.Class) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findStates(wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public boolean isState(wt.lifecycle.LifeCycleTemplate, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Enumeration findPredecessorStates(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Enumeration findSuccessorStates(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void setEnabled(wt.lifecycle.LifeCycleTemplate, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void setEnabled(wt.lifecycle.LifeCycleTemplateMaster, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findCandidateMasterReferences(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findCandidateMasterReferences(java.lang.Class) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleTemplateMaster getLifeCycleTemplateMaster(java.lang.String) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplateReference getLifeCycleTemplateReference(java.lang.String) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public wt.lifecycle.LifeCycleManaged setLifeCycleState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged setLifeCycleState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findAssociatedProcesses(wt.lifecycle.LifeCycleManaged, wt.workflow.engine.WfState) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleTemplate copyTemplate(wt.lifecycle.LifeCycleTemplate, java.lang.String, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findAllTemplates() throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleTemplate getLatestIteration(wt.lifecycle.LifeCycleTemplateMaster) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleTemplateReference getLatestIteration(wt.lifecycle.LifeCycleTemplateMasterReference) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getPhaseTemplates(wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.ObjectReference getCurrentWorkflow(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.lang.String getStateLink(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.Phase augmentRoles(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTCollection augmentRoles(java.util.Set<wt.lifecycle.LifeCycleManaged>) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.State getSuccessorState(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.State getPredecessorState(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public boolean canCreateLifeCycleTemplate(wt.org.WTUser) throws wt.util.WTException;
+  public void augmentRoles(wt.team.Team) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleTemplate getLifeCycleTemplate(java.lang.String, wt.inf.container.WTContainerRef) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplateReference getLifeCycleTemplateReference(java.lang.String, wt.inf.container.WTContainerRef) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public java.util.Vector findAllTemplates(wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleTemplateMaster getLifeCycleTemplateMaster(java.lang.String, wt.inf.container.WTContainerRef) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public wt.lifecycle.LifeCycleManaged reassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.container.batch.TransactionResult saveLifeCycleTemplate(wt.container.batch.TransactionContainer, wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findCandidateMasterReferences(java.lang.Class, wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.QueryResult findAllTemplateMasters(wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void setRouting(wt.lifecycle.LifeCycleTemplate, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void setRouting(wt.lifecycle.LifeCycleTemplateMaster, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findRoutingTemplates(wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findAllTemplates(wt.inf.container.WTContainerRef, boolean, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findAllTemplates(wt.inf.container.WTContainerRef, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public boolean canCreateLifeCycleTemplate(wt.org.WTUser, wt.inf.container.WTContainerRef) throws wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplate copyTemplate(wt.lifecycle.LifeCycleTemplate, java.lang.String, java.lang.String, wt.inf.container.WTContainerRef) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplate copyTemplate(wt.lifecycle.LifeCycleTemplate, java.lang.String, java.lang.String, wt.inf.container.WTContainerRef, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Set navigate(wt.lifecycle.LifeCycleManaged, wt.lifecycle.Transition, boolean) throws wt.util.WTException;
+  public wt.fc.collections.WTList reassign(wt.fc.collections.WTList, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTList reassign(wt.fc.collections.WTList, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTList setLifeCycleState(wt.fc.collections.WTList, wt.lifecycle.State, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Set navigate(wt.lifecycle.LifeCycleTemplateReference, wt.lifecycle.State, wt.lifecycle.Transition, boolean) throws wt.util.WTException;
+  public wt.fc.collections.WTKeyedMap findSetStateCandidates(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public java.util.Map navigate(wt.fc.collections.WTCollection, wt.lifecycle.Transition, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.ArrayList getSignatures(wt.lifecycle.LifeCycleHistory) throws wt.util.WTException;
+  public java.util.ArrayList getCriterion(wt.lifecycle.LifeCycleHistory) throws wt.util.WTException;
+  public wt.lifecycle.LifeCycleManaged setLifeCycleState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State, boolean, java.sql.Timestamp) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Map navigate(wt.fc.collections.WTKeyedMap, wt.lifecycle.Transition, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTKeyedMap getSeriesSelectors(wt.fc.collections.WTSet) throws wt.util.WTException;
+  public void createDefaultTransitions(wt.fc.collections.WTCollection, boolean) throws wt.util.WTException;
+  public java.util.Vector findAllTemplates(java.lang.Class, wt.inf.container.WTContainerRef, boolean, boolean, boolean) throws wt.util.WTException;
+  public java.util.Vector findAllTemplates(java.lang.String, wt.inf.container.WTContainerRef, boolean, boolean, boolean) throws wt.util.WTException;
+  public wt.container.batch.TransactionResult saveLifeCycleTemplate(wt.container.batch.TransactionContainer, wt.inf.container.WTContainerRef, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Set findTransitions(wt.fc.collections.WTSet) throws wt.util.WTException;
+  public java.util.Set findTransitions(wt.fc.collections.WTSet, wt.lifecycle.Transition) throws wt.util.WTException;
+  public wt.fc.collections.WTList setLifeCycleState(wt.fc.collections.WTList, java.util.Map, wt.fc.collections.WTList) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTKeyedMap findSetStateCandidates(wt.fc.collections.WTCollection, boolean) throws wt.util.WTException;
+  public int reassignMultipleLC(java.util.HashMap) throws wt.util.WTException;
+  public java.util.Vector findCandidateTemplates(java.lang.Class, wt.inf.container.WTContainerRef) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.HashMap getHistoryForIterations(java.util.ArrayList) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged reassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTList reassign(wt.fc.collections.WTList, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, wt.lifecycle.State, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTList reassign(wt.fc.collections.WTList, wt.lifecycle.LifeCycleTemplateReference, wt.inf.container.WTContainerRef, boolean, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector findLifeCycleTemplates(wt.inf.container.WTContainerRef, boolean, boolean, boolean) throws wt.util.WTException;
+  public wt.lifecycle.LifeCycleTemplateMaster getLCTemplateMaster(wt.fc.ObjectReference) throws wt.util.WTException;
+  public wt.fc.Persistable assignToLifeCycle(wt.fc.Persistable) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged doSubmit(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged doPromote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged doDemote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged doDeny(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged doDrop(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged doReassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged validateSubmit(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleSignature validatePromote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleSignature validateDemote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleSignature validateDeny(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleSignature validateDrop(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleSignature validateVote(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleSignature) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged validateReassign(wt.lifecycle.LifeCycleManaged, wt.lifecycle.LifeCycleTemplateReference) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleHistory saveHistory(wt.lifecycle.LifeCycleManaged, wt.lifecycle.Phase, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.lang.String getPhaseName(wt.lifecycle.LifeCycleManaged) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Enumeration getRunningInstances(java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void submit(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void promote(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void demote(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void deny(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void drop(wt.fc.WTObject) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged setState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged setState(wt.lifecycle.LifeCycleManaged, int) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.PhaseTemplate validateSetState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.PhaseTemplate validateSetState(wt.lifecycle.LifeCycleManaged, int) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleManaged doSetState(wt.lifecycle.LifeCycleManaged, wt.lifecycle.PhaseTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.QueryResult whereUsed(wt.lifecycle.LifeCycleTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.QueryResult whereUsed(wt.lifecycle.LifeCycleTemplateMaster) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.WTObject setState(wt.fc.WTObject, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.WTObject setState(wt.fc.WTObject, java.lang.Integer) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.QueryResult whereUsed(wt.workflow.definer.WfProcessTemplateMaster) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.QueryResult whereUsed(wt.workflow.definer.WfProcessTemplate) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTList setState(wt.fc.collections.WTList, wt.lifecycle.State) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTList setState(wt.fc.collections.WTList, java.util.Map) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void updateHistory(java.lang.String, java.lang.String) throws wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleHistory saveHistory(wt.lifecycle.LifeCycleManaged, wt.lifecycle.Phase, java.lang.String, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.lifecycle.LifeCycleTemplate getLifecycleTemplate(java.lang.String, wt.inf.container.WTContainerRef, boolean) throws wt.lifecycle.LifeCycleException, wt.util.WTException;
+  public wt.fc.collections.WTList saveHistory(wt.fc.collections.WTList, wt.fc.collections.WTKeyedMap, java.lang.String) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public void initiatePhaseWorkflow(wt.fc.collections.WTKeyedMap, wt.fc.collections.WTKeyedMap, wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public wt.fc.QueryResult whereUsed(wt.workflow.engine.WfProcess) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public wt.fc.collections.WTKeyedMap getCurrentPhases(wt.fc.collections.WTList) throws wt.util.WTException;
+  public java.util.Vector getLifecycleVotingHistory(java.lang.String) throws wt.util.WTException;
+  public wt.fc.QueryResult getHistory(wt.lifecycle.LifeCycleManaged, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Vector getShortClasses(wt.inf.container.WTContainerRef) throws wt.util.WTException;
+  public java.util.Hashtable getClassesHashtable() throws wt.util.WTException;
+  public java.util.Map findReviseTransistion(wt.fc.collections.WTKeyedMap) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.Map navigateForReviseAction(wt.fc.collections.WTKeyedMap, wt.lifecycle.Transition, boolean) throws wt.util.WTException, wt.lifecycle.LifeCycleException;
+  public java.util.List getSelectedTemplates(java.lang.String);
+  public void updateHistory(wt.org.WTUser, wt.org.WTUser) throws wt.lifecycle.LifeCycleException;
+}
+
+Compiled from "StandardLifeCycleStatusService.java"
+public class wt.lifecycle.StandardLifeCycleStatusService extends wt.services.StandardManager implements wt.lifecycle.LifeCycleStatusService {
+  public wt.lifecycle.StandardLifeCycleStatusService();
+  public static wt.lifecycle.StandardLifeCycleStatusService newStandardLifeCycleStatusService() throws wt.util.WTException;
+  public java.lang.Long calculateTimeDifference(wt.lifecycle.LifeCycleManaged, wt.lifecycle.State) throws wt.util.WTException;
+  public java.util.HashMap<wt.lifecycle.LifeCycleManaged, java.util.HashMap<wt.lifecycle.State, java.lang.Long>> calculateTimeDifference(java.util.List<wt.lifecycle.LifeCycleManaged>) throws wt.util.WTException;
+}
+
+Compiled from "_State.java"
+public abstract class wt.lifecycle._State extends wt.fc.EnumeratedType {
+  public wt.lifecycle._State();
+  public static wt.lifecycle.State newState(int) throws java.lang.IllegalAccessException;
+  public static wt.lifecycle.State toState(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.lifecycle.State getStateDefault();
+  public static wt.lifecycle.State[] getStateSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "State.java"
+public class wt.lifecycle.State extends wt.lifecycle._State {
+  public static final wt.lifecycle.State INWORK;
+  public static final wt.lifecycle.State UNDERREVIEW;
+  public static final wt.lifecycle.State RELEASED;
+  public static final wt.lifecycle.State DROPPED;
+  public wt.lifecycle.State();
+}
+
+Compiled from "StateProcessorService.java"
+public class wt.lifecycle.StateProcessorService implements wt.templateutil.processor.ProcessorService,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle.StateProcessorService();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void getStateLabel(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getState(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getStateLink(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getStatesLabel(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getStates(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getStatesLink(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getLifeCycleLabel(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getTemplateName(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getTemplateNameLink(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getAtGateLabel(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void isAtGate(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getHistoryLink(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getObjPropBrief(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getObjProp(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void getObjPropVerbose(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public wt.templateutil.processor.HTTPState getState();
+  public void setState(wt.templateutil.processor.HTTPState);
+  public java.lang.String getContextAction();
+  public void setContextAction(java.lang.String);
+  public java.lang.Object getContextObj();
+  public void setContextObj(java.lang.Object);
+  public java.lang.String getContextClassName();
+  public void setContextClassName(java.lang.String);
+  public java.util.Properties getContextProperties();
+  public void setContextProperties(java.util.Properties);
+  public java.util.Vector getResponseExceptions();
+  public void setResponseExceptions(java.util.Vector);
+  public java.util.Vector getResponseFooters();
+  public void setResponseFooters(java.util.Vector);
+  public java.util.Vector getResponseHeaders();
+  public void setResponseHeaders(java.util.Vector);
+  public java.util.Vector getResponseMessages();
+  public void setResponseMessages(java.util.Vector);
+  public java.lang.String getResponseString();
+  public void setResponseString(java.lang.String);
+  public int getStatus();
+  public void setStatus(int);
+  public java.util.Properties getFormData();
+  public void setFormData(java.util.Properties);
+  public java.util.Properties getQueryData();
+  public void setQueryData(java.util.Properties);
+  public void addToResponseExceptions(java.lang.Exception);
+  public void addToResponseMessages(wt.util.LocalizableMessage);
+  public void addToResponseHeaders(wt.util.LocalizableMessage);
+  public void addToResponseFooters(wt.util.LocalizableMessage);
+}
+
+Compiled from "SubmitActionDelegate.java"
+public class wt.lifecycle.SubmitActionDelegate implements wt.enterprise.ActionDelegate,java.io.Externalizable {
+  public static final java.lang.String CONTEXT_SERVICE_NAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle.SubmitActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Boolean valid(java.lang.Object);
+  public java.lang.Boolean enableable(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getContextServiceName();
+}
+
+Compiled from "SubmitURLActionDelegate.java"
+public class wt.lifecycle.SubmitURLActionDelegate extends wt.lifecycle.SubmitActionDelegate implements wt.enterprise.URLActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.lifecycle.SubmitURLActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getActionName();
+  public void setActionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassURL();
+  public void setClassURL(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String URL(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getURLLabel(java.util.Locale);
+}
+
+Compiled from "_Transition.java"
+public abstract class wt.lifecycle._Transition extends wt.fc.EnumeratedType {
+  public wt.lifecycle._Transition();
+  public static wt.lifecycle.Transition newTransition(int) throws java.lang.IllegalAccessException;
+  public static wt.lifecycle.Transition toTransition(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.lifecycle.Transition getTransitionDefault();
+  public static wt.lifecycle.Transition[] getTransitionSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "Transition.java"
+public class wt.lifecycle.Transition extends wt.lifecycle._Transition {
+  public static final wt.lifecycle.Transition PROMOTE;
+  public static final wt.lifecycle.Transition CHANGE;
+  public static final wt.lifecycle.Transition PRODUCTION_RELEASED;
+  public static final wt.lifecycle.Transition OBSOLESCENCE;
+  public static final wt.lifecycle.Transition REVISE;
+  public static final wt.lifecycle.Transition SET_STATE;
+  public static final wt.lifecycle.Transition NEXT;
+  public static final wt.lifecycle.Transition LOCK;
+}
+

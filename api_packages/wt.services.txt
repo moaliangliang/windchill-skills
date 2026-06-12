@@ -1,0 +1,301 @@
+// ================================================================
+// 包: wt.services
+// 类总数: 35
+// 来源: /ptc/Windchill_11.0/Windchill/codebase/wt/services
+// ================================================================
+
+Compiled from "DefaultStartupHandler.java"
+public final class wt.services.DefaultStartupHandler extends wt.services.StartupHandler {
+  public wt.services.DefaultStartupHandler(wt.services.ManagerImplementation[]);
+}
+
+Compiled from "LightweightServiceHelper.java"
+public final class wt.services.LightweightServiceHelper implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.services.LightweightServiceHelper();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static java.lang.Object invoke(java.lang.String, java.lang.String, java.lang.Class[], java.lang.Object[]) throws wt.util.WTException;
+}
+
+Compiled from "Manager.java"
+public interface wt.services.Manager extends wt.fc.NetFactor {
+  public static final int STATUS_SHUTDOWN;
+  public static final int STATUS_STARTING_UP;
+  public static final int STATUS_STARTED;
+  public static final int STATUS_STARTED_ERRORS;
+  public static final int STATUS_STARTUP_FAILURE;
+  public static final int STATUS_SHUTTING_DOWN;
+  public static final int STATUS_SHUTDOWN_ERRORS;
+  public static final int STATUS_SHUTDOWN_FAILURE;
+  public static final int STATUS_EMERGENCY_SHUTTING_DOWN;
+  public static final int STATUS_EMERGENCY_SHUTDOWN;
+  public static final java.lang.String STARTUP_AUTOMATIC;
+  public static final java.lang.String STARTUP_MANUAL;
+  public static final java.lang.String MANAGER_SERVICE;
+  public abstract void startup() throws wt.services.ManagerException;
+  public abstract void shutdown() throws wt.services.ManagerException;
+  public abstract void emergencyShutdown() throws wt.services.ManagerException;
+  public abstract boolean isStarted();
+  public abstract void registerEvents(wt.services.ManagerService);
+  public abstract void setManagerService(wt.services.ManagerService);
+  public abstract java.lang.String getName();
+  public abstract java.lang.String getStartupType();
+  public abstract int getManagerStatus();
+  public abstract wt.services.ManagerService getManagerService();
+}
+
+Compiled from "ManagerEvent.java"
+public class wt.services.ManagerEvent {
+  public static final java.lang.String STARTED;
+  public static final java.lang.String SHUTDOWN;
+  public static final java.lang.String STARTING_UP;
+  public static final java.lang.String SHUTTING_DOWN;
+  public static final java.lang.String STARTED_ERRORS;
+  public static final java.lang.String STARTUP_FAILURE;
+  public static final java.lang.String SHUTDOWN_ERRORS;
+  public static final java.lang.String SHUTDOWN_FAILURE;
+  public static final java.lang.String SHUTDOWN_SUCCESS;
+  public static final java.lang.String EMERGENCY_SHUTTING_DOWN;
+  public static final java.lang.String EMERGENCY_SHUTDOWN_COMPLETE;
+  public java.lang.String getEventType();
+  public wt.services.Manager getManager();
+  public wt.services.ManagerEvent(java.lang.String, wt.services.Manager);
+  public java.lang.String getEventKey();
+  public java.lang.String generateEventKey(java.lang.String, java.lang.Class);
+}
+
+Compiled from "ManagerException.java"
+public class wt.services.ManagerException extends wt.util.WTException {
+  public wt.services.ManagerException(java.lang.String);
+  public wt.services.ManagerException(wt.services.Manager);
+  public wt.services.ManagerException(wt.services.Manager, java.lang.String);
+  public wt.services.ManagerException(wt.services.Manager, java.lang.String, java.lang.String, java.lang.Object[]);
+  public wt.services.ManagerException(wt.services.Manager, java.lang.Throwable);
+  public wt.services.ManagerException(wt.services.Manager, java.lang.Throwable, java.lang.String);
+  public wt.services.ManagerException(wt.services.Manager, java.lang.Throwable, java.lang.String, java.lang.String, java.lang.Object[]);
+  public wt.services.Manager getManager();
+}
+
+Compiled from "ManagerImplementation.java"
+public final class wt.services.ManagerImplementation extends wt.services.StartupHandler implements java.lang.Comparable {
+  public static final java.lang.String DEFAULT_GROUP_NAME;
+  public static final java.lang.String GROUP_NAMES_PROPERTY;
+  public static final java.lang.String NAME_SEPARATOR;
+  public static final java.util.Map GROUP_MAP;
+  public final java.lang.String groupName;
+  public final int groupIndex;
+  public final int startupIndex;
+  public final java.lang.Class managerClass;
+  public final java.lang.Class implementationClass;
+  public int compareTo(java.lang.Object);
+}
+
+Compiled from "ManagerResourceFactory.java"
+public interface wt.services.ManagerResourceFactory {
+  public static final java.lang.String SERVICE_IMPL;
+  public static final java.lang.String SERVICE_IMPL_SUFFIX;
+  public abstract java.lang.Class[] getAllManagerClasses();
+  public abstract wt.services.Manager getManager(java.lang.Class) throws java.lang.InstantiationException, java.lang.IllegalAccessException;
+  public abstract java.lang.String getManagerStartupType(java.lang.Class);
+  public abstract wt.services.StartupHandler getStartupHandler();
+}
+
+Compiled from "ManagerService.java"
+public interface wt.services.ManagerService extends wt.services.Manager,wt.events.KeyedEventDispatcher {
+  public abstract wt.services.Manager getManager(java.lang.Class);
+  public abstract boolean hasManager(java.lang.Class);
+  public abstract wt.services.Manager getManager(java.lang.Class, java.lang.Object);
+  public abstract boolean hasManager(java.lang.Class, java.lang.Object);
+}
+
+Compiled from "ManagerServiceFactory.java"
+public abstract class wt.services.ManagerServiceFactory {
+  public static final boolean VERBOSE;
+  public static final boolean VERBOSE_EVENTS;
+  public wt.services.ManagerServiceFactory();
+  public static wt.services.ManagerService getDefault();
+  public static void setDefault(wt.services.ManagerService);
+  public static void printLog(java.lang.String);
+  public static void printErr(java.lang.String);
+  public static void printErr(java.lang.String, java.lang.Throwable);
+}
+
+Compiled from "ServiceEventDispatcher.java"
+public class wt.services.ServiceEventDispatcher implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.services.ServiceEventDispatcher();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "ServiceEventListenerAdapter.java"
+public class wt.services.ServiceEventListenerAdapter implements wt.events.KeyedEventListener {
+  public wt.services.ServiceEventListenerAdapter(java.lang.String);
+  public void logNotification(wt.events.KeyedEvent);
+  public void logException(wt.events.KeyedEvent);
+  public void logException(wt.events.KeyedEvent, java.lang.Throwable);
+  public java.lang.String getServiceId();
+  public void notifyEvent(java.lang.Object);
+  public void notifyVetoableEvent(java.lang.Object) throws java.lang.Exception;
+  public void notifyMultiObjectEvent(java.lang.Object);
+  public void notifyVetoableMultiObjectEvent(java.lang.Object) throws java.lang.Exception;
+  public wt.events.KeyedEventBranch getKeyedEventBranch();
+  public void setKeyedEventBranch(wt.events.KeyedEventBranch) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "ServiceFactory.java"
+public final class wt.services.ServiceFactory {
+  public static <T> T getService(java.lang.Class<T>);
+  public static <T> T getManagerImpl(T);
+}
+
+Compiled from "ServiceProviderHelper.java"
+public class wt.services.ServiceProviderHelper {
+  public wt.services.ServiceProviderHelper();
+  public static void setRemoteClientFlag(boolean);
+  public static boolean isRemoteClient();
+  public static java.lang.Object getService(java.lang.Class, java.lang.String);
+  public static java.lang.Object getService(java.lang.Class, java.lang.Object);
+}
+
+Compiled from "servicesResource.java"
+public final class wt.services.servicesResource extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String BRANCH_EXISTS;
+  public static final java.lang.String CLASS_LOAD_ERROR;
+  public static final java.lang.String CREATE_MANAGER_ERROR;
+  public static final java.lang.String START_MANAGER_ERROR;
+  public static final java.lang.String START_MANAGER_FAIL;
+  public static final java.lang.String SHUTDOWN_FAIL;
+  public static final java.lang.String ALL_MANAGERS_STARTED;
+  public static final java.lang.String ALL_MANAGERS_SHUTDOWN;
+  public static final java.lang.String UNABLE_TO_INITIALIZE_MANAGER_SERVICE;
+  public static final java.lang.String UNABLE_TO_LOAD_FILE;
+  public static final java.lang.String UNABLE_TO_CLOSE_FILE;
+  public static final java.lang.String ENTRY_EXISTS_IN_OTHER_GROUP;
+  public static final java.lang.String UNABLE_TO_CREATE_GROUP;
+  public static final java.lang.String UNABLE_TO_CREATE_REPOSITORY;
+  public static final java.lang.String UNEXPECTED_FORMAT;
+  public static final java.lang.String UNABLE_TO_FIND_MANAGER_CLASS;
+  public static final java.lang.String UNABLE_TO_FIND_MANAGER_IMPLEMENTATION;
+  public static final java.lang.String UNABLE_TO_CREATE_MANAGER;
+  public static final java.lang.String STANDARD_MANAGER_SERVICE_STARTED;
+  public static final java.lang.String UNABLE_TO_START_MANAGER;
+  public wt.services.servicesResource();
+}
+
+public class wt.services.servicesResource_en extends java.util.ListResourceBundle {
+  public wt.services.servicesResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.services.servicesResource_en_GB extends java.util.ListResourceBundle {
+  public wt.services.servicesResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.services.servicesResource_en_US extends java.util.ListResourceBundle {
+  public wt.services.servicesResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "servicesResource_zh_CN.java"
+public final class wt.services.servicesResource_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String BRANCH_EXISTS;
+  public static final java.lang.String CLASS_LOAD_ERROR;
+  public static final java.lang.String CREATE_MANAGER_ERROR;
+  public static final java.lang.String START_MANAGER_ERROR;
+  public static final java.lang.String START_MANAGER_FAIL;
+  public static final java.lang.String SHUTDOWN_FAIL;
+  public static final java.lang.String ALL_MANAGERS_STARTED;
+  public static final java.lang.String ALL_MANAGERS_SHUTDOWN;
+  public static final java.lang.String UNABLE_TO_INITIALIZE_MANAGER_SERVICE;
+  public static final java.lang.String UNABLE_TO_LOAD_FILE;
+  public static final java.lang.String UNABLE_TO_CLOSE_FILE;
+  public static final java.lang.String ENTRY_EXISTS_IN_OTHER_GROUP;
+  public static final java.lang.String UNABLE_TO_CREATE_GROUP;
+  public static final java.lang.String UNABLE_TO_CREATE_REPOSITORY;
+  public static final java.lang.String UNEXPECTED_FORMAT;
+  public static final java.lang.String UNABLE_TO_FIND_MANAGER_CLASS;
+  public static final java.lang.String UNABLE_TO_FIND_MANAGER_IMPLEMENTATION;
+  public static final java.lang.String UNABLE_TO_CREATE_MANAGER;
+  public static final java.lang.String STANDARD_MANAGER_SERVICE_STARTED;
+  public static final java.lang.String UNABLE_TO_START_MANAGER;
+  public wt.services.servicesResource_zh_CN();
+}
+
+Compiled from "StandardManager.java"
+public class wt.services.StandardManager implements wt.services.Manager,java.io.Serializable {
+  public wt.services.StandardManager();
+  public java.lang.String getConceptualClassname();
+  public java.lang.String toString();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getName();
+  public java.lang.String getStartupType();
+  public int getManagerStatus();
+  public wt.services.ManagerService getManagerService();
+  public static wt.services.StandardManager newStandardManager() throws wt.util.WTException;
+  public static wt.services.StandardManager newStandardManager(java.lang.String, java.lang.String) throws wt.util.WTException;
+  public synchronized void startup() throws wt.services.ManagerException;
+  public synchronized void shutdown() throws wt.services.ManagerException;
+  public synchronized void emergencyShutdown() throws wt.services.ManagerException;
+  public boolean isStarted();
+  public void registerEvents(wt.services.ManagerService);
+  public void setManagerService(wt.services.ManagerService);
+}
+
+Compiled from "StandardManagerFactory.java"
+public class wt.services.StandardManagerFactory implements wt.services.ManagerResourceFactory {
+  public static final java.lang.String DEFAULT_STARTUP_FILE;
+  public static final java.lang.String STARTUP_FILES_PROPERTY;
+  public wt.services.StandardManagerFactory() throws wt.util.WTException;
+  public java.lang.Class[] getAllManagerClasses();
+  public wt.services.Manager getManager(java.lang.Class) throws java.lang.InstantiationException, java.lang.IllegalAccessException;
+  public java.lang.String getManagerStartupType(java.lang.Class);
+  public wt.services.StartupHandler getStartupHandler();
+}
+
+Compiled from "StandardManagerService.java"
+public class wt.services.StandardManagerService extends wt.services.StandardManager implements wt.services.ManagerService {
+  public wt.services.StandardManagerService();
+  public java.lang.String getConceptualClassname();
+  public static wt.services.StandardManagerService newStandardManagerService() throws wt.util.WTException;
+  public wt.services.Manager getManager(java.lang.Class);
+  public boolean hasManager(java.lang.Class);
+  public wt.services.Manager getManager(java.lang.Class, java.lang.Object);
+  public boolean hasManager(java.lang.Class, java.lang.Object);
+  public synchronized wt.events.KeyedEventBranch addEventBranch(java.lang.String, java.lang.String, java.lang.String) throws java.lang.IllegalArgumentException;
+  public wt.events.KeyedEventBranch getEventBranch(java.lang.String);
+  public wt.events.KeyedEventBranch removeEventBranch(java.lang.String);
+  public java.util.Enumeration getAllEventBranches();
+  public synchronized void addEventListener(wt.events.KeyedEventListener, java.lang.String);
+  public synchronized void removeEventListener(wt.events.KeyedEventListener, java.lang.String);
+  public void dispatchEvent(java.lang.Object, java.lang.String);
+  public void dispatchVetoableEvent(java.lang.Object, java.lang.String) throws wt.util.WTException;
+  public void dispatchMultiObjectEvent(java.lang.Object, java.lang.String);
+  public void dispatchVetoableMultiObjectEvent(java.lang.Object, java.lang.String) throws wt.util.WTException;
+  public void printAllEventBranches();
+  public java.util.Vector getKeyedEventBranches();
+  public void setKeyedEventBranches(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public void intDispatchVetoableEvent(java.lang.Object, java.lang.String, boolean) throws wt.util.WTException;
+}
+
+Compiled from "StandardManagerServiceEvent.java"
+public class wt.services.StandardManagerServiceEvent extends wt.events.KeyedEvent {
+  public static final java.lang.String ALL_SERVICES_STARTED;
+  public wt.services.StandardManagerServiceEvent(java.lang.String);
+  public static java.lang.String generateEventKey(java.lang.String);
+}
+
+Compiled from "StandardServicesHandler.java"
+public class wt.services.StandardServicesHandler implements wt.method.ServicesHandlerIfc {
+  public wt.services.StandardServicesHandler();
+  public void start() throws java.lang.Exception;
+  public void stop();
+}
+
+Compiled from "StartupHandler.java"
+public abstract class wt.services.StartupHandler {
+  public wt.services.StartupHandler();
+}
+

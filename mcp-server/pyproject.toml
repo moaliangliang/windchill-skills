@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windchill-mcp"
+version = "1.0.0"
+description = "Windchill MCP Knowledge Server — API lookup, code validation, and knowledge base management"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+]
+
+[project.scripts]
+windchill-mcp = "windchill_mcp:main"
+
+[tool.setuptools]
+packages = ["windchill_mcp"]

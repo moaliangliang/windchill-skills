@@ -1,0 +1,2602 @@
+// ================================================================
+// 包: wt.fc
+// 类总数: 245
+// 来源: /ptc/Windchill_11.0/Windchill/codebase/wt/fc
+// ================================================================
+
+Compiled from "AbstractBinaryLinkVerifier.java"
+public abstract class wt.fc.AbstractBinaryLinkVerifier implements wt.verification.Verifier {
+  public wt.fc.AbstractBinaryLinkVerifier();
+  public boolean verify(wt.fc.Persistable) throws wt.util.WTException;
+  public boolean verify(wt.fc.collections.WTCollection) throws wt.util.WTException;
+}
+
+Compiled from "_AbstractDatastoreArray.java"
+public abstract class wt.fc._AbstractDatastoreArray extends java.util.ArrayList implements wt.fc.DatastoreType {
+  public wt.fc._AbstractDatastoreArray();
+}
+
+Compiled from "AbstractDatastoreArray.java"
+public abstract class wt.fc.AbstractDatastoreArray extends wt.fc._AbstractDatastoreArray {
+  public wt.fc.AbstractDatastoreArray();
+  public java.lang.Object getValues() throws wt.util.WTException;
+  public void setValues(java.lang.Object) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public static java.lang.Class getArrayType(wt.introspection.ClassInfo);
+}
+
+Compiled from "_AbstractDatastoreStruct.java"
+public abstract class wt.fc._AbstractDatastoreStruct implements wt.fc.DatastoreType,wt.fc.DatastoreStruct {
+  public wt.fc._AbstractDatastoreStruct();
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "AbstractDatastoreStruct.java"
+public abstract class wt.fc.AbstractDatastoreStruct extends wt.fc._AbstractDatastoreStruct {
+  public wt.fc.AbstractDatastoreStruct();
+  public java.lang.Object getValues() throws wt.util.WTException;
+  public void setValues(java.lang.Object) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+}
+
+Compiled from "AbstractFilterResultProcessor.java"
+public abstract class wt.fc.AbstractFilterResultProcessor implements wt.fc.FilterResultProcessor,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc.AbstractFilterResultProcessor();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public abstract void addElement(java.lang.Object) throws wt.util.WTException;
+  public int size();
+  public void clear() throws wt.util.WTException;
+  public wt.fc.ResultProcessor getResultProcessor();
+  public void setResultProcessor(wt.fc.ResultProcessor) throws wt.util.WTPropertyVetoException;
+  public boolean isAtLimit();
+  public void setAtLimit(boolean);
+  public void clearResultProcessor();
+}
+
+Compiled from "AbstractOidChunkResultProcessor.java"
+public abstract class wt.fc.AbstractOidChunkResultProcessor implements wt.fc.ResultProcessor {
+  public wt.fc.AbstractOidChunkResultProcessor();
+  public void addElement(java.lang.Object) throws wt.util.WTException;
+  public int size();
+  public void complete() throws wt.util.WTException;
+}
+
+Compiled from "ActionIconDelegate.java"
+public class wt.fc.ActionIconDelegate extends wt.fc.IconDelegate implements wt.services.applicationcontext.ApplicationContextChild,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getAction();
+  public void setAction(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.fc.ActionIconDelegate();
+  public wt.util.IconSelector getStandardIconSelector() throws wt.util.WTException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public wt.util.IconSelector getOpenIconSelector() throws wt.util.WTException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public wt.services.applicationcontext.ApplicationContext getApplicationContext();
+  public void setApplicationContext(wt.services.applicationcontext.ApplicationContext) throws wt.util.WTPropertyVetoException;
+  public wt.services.applicationcontext.ApplicationContextServices getApplContextServices();
+}
+
+Compiled from "BasicObjectVector.java"
+public abstract class wt.fc.BasicObjectVector implements wt.fc.ObjectVectorIfc,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc.BasicObjectVector();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public abstract void addElement(java.lang.Object);
+  public abstract void removeElement(java.lang.Object);
+  public abstract void makeNonPersistent();
+  public final java.util.Vector getVector();
+  public int size();
+  public void removeAllElements();
+  public java.lang.Object firstElement();
+  public java.lang.Object lastElement();
+  public boolean isEmpty();
+  public boolean contains(java.lang.Object);
+  public void append(wt.fc.ObjectVectorIfc);
+  public final java.util.Enumeration elements();
+  public java.lang.String toString();
+}
+
+Compiled from "_BinaryLink.java"
+public interface wt.fc._BinaryLink extends wt.fc.Link {
+  public static final java.lang.String ROLE_AOBJECT_REF;
+  public static final java.lang.String ROLE_BOBJECT_REF;
+  public static final java.lang.String ROLE_AOBJECT_ROLE;
+  public static final java.lang.String ROLE_BOBJECT_ROLE;
+  public abstract wt.fc.WTReference getRoleAObjectRef();
+  public abstract void setRoleAObjectRef(wt.fc.WTReference);
+  public abstract wt.fc.WTReference getRoleBObjectRef();
+  public abstract void setRoleBObjectRef(wt.fc.WTReference);
+  public abstract wt.fc.Persistable getRoleAObject();
+  public abstract void setRoleAObject(wt.fc.Persistable);
+  public abstract wt.fc.Persistable getRoleBObject();
+  public abstract void setRoleBObject(wt.fc.Persistable);
+}
+
+Compiled from "BinaryLink.java"
+public interface wt.fc.BinaryLink extends wt.fc._BinaryLink {
+  public static final java.lang.String ALL_ROLES;
+  public static final java.lang.String BOTH_ROLES;
+  public static final java.lang.String ROLE_AOBJECT_REF;
+  public static final java.lang.String ROLE_BOBJECT_REF;
+  public abstract wt.introspection.LinkInfo getLinkInfo() throws wt.introspection.WTIntrospectionException;
+  public abstract wt.fc.Persistable getObject(java.lang.String) throws wt.util.WTException, wt.fc.InvalidRoleException;
+  public abstract wt.fc.Persistable getOtherObject(wt.fc.Persistable) throws wt.fc.ObjectNotForLinkException;
+  public abstract java.lang.String getRole(wt.fc.Persistable) throws wt.util.WTException, wt.fc.ObjectNotForLinkException;
+  public abstract wt.fc.Persistable getRoleAObject();
+  public abstract void setRoleAObject(wt.fc.Persistable);
+  public abstract wt.fc.QueryKey getRoleAObjectId();
+  public abstract wt.fc.Persistable getRoleBObject();
+  public abstract void setRoleBObject(wt.fc.Persistable);
+  public abstract wt.fc.QueryKey getRoleBObjectId();
+}
+
+Compiled from "BinaryLinkUtilities.java"
+public class wt.fc.BinaryLinkUtilities {
+  public wt.fc.BinaryLinkUtilities();
+  public static wt.introspection.LinkInfo getLinkInfo(wt.fc.BinaryLink) throws wt.introspection.WTIntrospectionException;
+  public static wt.fc.Persistable getOtherObject(wt.fc.BinaryLink, wt.fc.Persistable) throws wt.fc.ObjectNotForLinkException;
+  public static java.lang.String getRole(wt.fc.BinaryLink, wt.fc.Persistable) throws wt.util.WTException, wt.fc.ObjectNotForLinkException;
+  public static wt.fc.Persistable getRoleAObject(wt.fc.BinaryLink);
+  public static void setRoleAObject(wt.fc.BinaryLink, wt.fc.Persistable);
+  public static wt.fc.QueryKey getRoleAObjectId(wt.fc.BinaryLink);
+  public static wt.fc.Persistable getRoleBObject(wt.fc.BinaryLink);
+  public static void setRoleBObject(wt.fc.BinaryLink, wt.fc.Persistable);
+  public static wt.fc.QueryKey getRoleBObjectId(wt.fc.BinaryLink);
+  public static java.lang.Object[] getAllObjects(wt.fc.BinaryLink);
+  public static java.lang.Object getRoleObject(wt.fc.BinaryLink, java.lang.String) throws wt.util.WTException;
+  public static void setRoleObject(wt.fc.BinaryLink, java.lang.Object, java.lang.String) throws wt.util.WTException;
+  public static boolean isRoleAObject(wt.fc.BinaryLink, wt.fc.Persistable);
+  public static boolean isRoleBObject(wt.fc.BinaryLink, wt.fc.Persistable);
+}
+
+Compiled from "BothRolesBinaryLinkVerifier.java"
+public class wt.fc.BothRolesBinaryLinkVerifier extends wt.fc.AbstractBinaryLinkVerifier {
+  public wt.fc.BothRolesBinaryLinkVerifier();
+}
+
+Compiled from "BusinessInformation.java"
+public interface wt.fc.BusinessInformation {
+  public static final java.lang.String IDENTITY;
+  public static final java.lang.String BUSINESS_TYPE;
+  public abstract java.lang.String getIdentity();
+  public abstract java.lang.String getBusinessType();
+}
+
+Compiled from "_CachedObjectReference.java"
+public abstract class wt.fc._CachedObjectReference extends wt.fc.ObjectReference implements wt.util.Evolvable {
+  public static final java.lang.String INFLATED;
+  public static final java.lang.String READ_ONLY_OBJECT;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._CachedObjectReference();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "CachedObjectReference.java"
+public abstract class wt.fc.CachedObjectReference extends wt.fc._CachedObjectReference {
+  public wt.fc.CachedObjectReference();
+  public void deflate() throws wt.util.WTException;
+  public final void inflate() throws wt.util.WTRuntimeException;
+  public abstract void inflate(wt.fc.Persistable);
+  public abstract void inflate(wt.fc.CachedObjectReference);
+  public wt.fc.Persistable getObject() throws wt.util.WTRuntimeException;
+  public wt.fc.Persistable getReadOnlyObject() throws wt.util.WTRuntimeException;
+  public void refresh() throws wt.util.WTException;
+  public void reset() throws wt.util.WTException;
+  public void setObjectNull();
+  public boolean isObjectInflated();
+}
+
+Compiled from "CheckLastCheckedPrincipal.java"
+class wt.fc.CheckLastCheckedPrincipal {
+}
+
+Compiled from "_DatastoreArray.java"
+public interface wt.fc._DatastoreArray extends wt.fc.DatastoreElement {
+}
+
+Compiled from "DatastoreArray.java"
+public interface wt.fc.DatastoreArray extends wt.fc._DatastoreArray {
+}
+
+Compiled from "DatastoreElement.java"
+public interface wt.fc.DatastoreElement {
+}
+
+Compiled from "_DatastoreSequence.java"
+public interface wt.fc._DatastoreSequence {
+}
+
+Compiled from "DatastoreSequence.java"
+public interface wt.fc.DatastoreSequence extends wt.fc._DatastoreSequence {
+}
+
+Compiled from "_DatastoreStruct.java"
+public interface wt.fc._DatastoreStruct extends wt.fc.ObjectMappable,wt.fc.DatastoreElement {
+}
+
+Compiled from "DatastoreStruct.java"
+public interface wt.fc.DatastoreStruct extends wt.fc._DatastoreStruct {
+}
+
+Compiled from "_DatastoreTable.java"
+public interface wt.fc._DatastoreTable extends wt.fc.DatastoreElement,wt.fc.ObjectMappable {
+}
+
+Compiled from "DatastoreTable.java"
+public interface wt.fc.DatastoreTable extends wt.fc._DatastoreTable {
+}
+
+Compiled from "DatastoreType.java"
+public interface wt.fc.DatastoreType extends wt.fc.DatastoreElement {
+  public static final java.lang.String VALUES;
+  public abstract java.lang.Object getValues() throws wt.util.WTException;
+  public abstract void setValues(java.lang.Object) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+}
+
+Compiled from "DefaultInflator.java"
+public final class wt.fc.DefaultInflator implements wt.fc.Inflator {
+  public boolean isCacheEnabled();
+  public void setCacheEnabled(boolean);
+  public void clear();
+  public wt.fc.Persistable get(wt.fc.CachedObjectReference) throws wt.util.WTRuntimeException;
+  public wt.fc.Persistable refresh(wt.fc.CachedObjectReference) throws wt.util.WTException;
+  public wt.fc.Persistable get(wt.fc.ObjectIdentifier) throws wt.util.WTRuntimeException;
+  public wt.fc.Persistable refresh(wt.fc.ObjectIdentifier) throws wt.util.WTException;
+  public wt.vc.Iterated get(wt.vc.VersionForeignKey) throws wt.util.WTRuntimeException;
+  public wt.vc.Iterated refresh(wt.vc.VersionForeignKey) throws wt.util.WTException;
+}
+
+Compiled from "_DynamicEnumType.java"
+public abstract class wt.fc._DynamicEnumType extends wt.fc.EnumeratedType {
+  public wt.fc._DynamicEnumType();
+}
+
+Compiled from "DynamicEnumType.java"
+public abstract class wt.fc.DynamicEnumType extends wt.fc._DynamicEnumType {
+  public wt.fc.DynamicEnumType();
+  public java.lang.String getDisplay(java.util.Locale);
+  public java.lang.String getShortDescription(java.util.Locale);
+}
+
+Compiled from "EnumeratedType.java"
+public abstract class wt.fc.EnumeratedType implements wt.meta.EnumeratedType,java.lang.Comparable,java.io.Serializable {
+  public java.lang.String getComment();
+  public int getOrder();
+  public boolean isDefaultValue();
+  public boolean isSelectable();
+  public boolean equals(java.lang.Object);
+  public java.lang.String getDisplay(java.util.Locale);
+  public abstract wt.fc.EnumeratedType[] getValueSet();
+  public int hashCode();
+  public java.lang.String toString();
+  public int compareTo(java.lang.Object);
+  public java.lang.String getAbbreviatedDisplay();
+  public java.lang.String getDisplay();
+  public java.lang.String getFullDisplay();
+  public java.lang.String getShortDescription();
+  public java.lang.String getLongDescription();
+  public static void main(java.lang.String[]);
+  public java.lang.String getStringValue();
+  public static java.lang.String getStringValue(java.lang.String, java.lang.String);
+  public static wt.fc.EnumeratedType toEnumeratedType(java.lang.String, java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.fc.EnumeratedType toEnumeratedType(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public java.lang.String getLocalizedMessage(java.util.Locale);
+  public boolean isDefaultValue(java.util.Locale);
+  public wt.fc.EnumeratedType[] getSelectableValueSet();
+  public java.lang.String getComment(java.util.Locale);
+  public java.lang.String getShortDescription(java.util.Locale);
+  public java.lang.String getLongDescription(java.util.Locale);
+}
+
+Compiled from "EnumeratedTypeComparator.java"
+public abstract class wt.fc.EnumeratedTypeComparator implements java.util.Comparator<wt.fc.EnumeratedType> {
+  public wt.fc.EnumeratedTypeComparator();
+}
+
+Compiled from "EnumeratedTypeUtil.java"
+public class wt.fc.EnumeratedTypeUtil {
+  public static java.lang.String getStringValue(java.lang.String, java.lang.String);
+  public static void main(java.lang.String[]);
+  public static wt.fc.EnumeratedType toEnumeratedType(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.fc.EnumeratedType toEnumeratedType(java.lang.String, java.lang.String) throws wt.util.WTInvalidParameterException;
+}
+
+Compiled from "EvolvableHelper.java"
+public class wt.fc.EvolvableHelper {
+  public wt.fc.EvolvableHelper();
+  public static final void requestRewriteOfEvolvedBlobbedObject();
+}
+
+Compiled from "_ExtendedPageResults.java"
+public abstract class wt.fc._ExtendedPageResults extends wt.fc.AbstractDatastoreStruct implements java.io.Serializable {
+  public static final java.lang.String SESSION_ID;
+  public static final java.lang.String ROW_ORDER;
+  public static final java.lang.String ROW_EXTENSION;
+  public static final java.lang.String CLASS_NAME1;
+  public static final java.lang.String OID1;
+  public static final java.lang.String CLASS_NAME2;
+  public static final java.lang.String OID2;
+  public static final java.lang.String CLASS_NAME3;
+  public static final java.lang.String OID3;
+  public static final java.lang.String CLASS_NAME4;
+  public static final java.lang.String OID4;
+  public static final java.lang.String CLASS_NAME5;
+  public static final java.lang.String OID5;
+  public wt.fc._ExtendedPageResults();
+  public java.lang.String getSessionId();
+  public void setSessionId(java.lang.String);
+  public long getRowOrder();
+  public void setRowOrder(long);
+  public long getRowExtension();
+  public void setRowExtension(long);
+  public java.lang.String getClassName1();
+  public void setClassName1(java.lang.String);
+  public long getOid1();
+  public void setOid1(long);
+  public java.lang.String getClassName2();
+  public void setClassName2(java.lang.String);
+  public long getOid2();
+  public void setOid2(long);
+  public java.lang.String getClassName3();
+  public void setClassName3(java.lang.String);
+  public long getOid3();
+  public void setOid3(long);
+  public java.lang.String getClassName4();
+  public void setClassName4(java.lang.String);
+  public long getOid4();
+  public void setOid4(long);
+  public java.lang.String getClassName5();
+  public void setClassName5(java.lang.String);
+  public long getOid5();
+  public void setOid5(long);
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "ExtendedPageResults.java"
+public class wt.fc.ExtendedPageResults extends wt.fc._ExtendedPageResults {
+  public static final java.lang.String TABLE_NAME;
+  public static final java.lang.String[] OID_NAMES;
+  public static final java.lang.String[] CLASSNAMES;
+  public static final int MAX_OID_COUNT;
+  public wt.fc.ExtendedPageResults();
+  public void setOids(long[]);
+  public void setClassNames(java.lang.String[]);
+  public static wt.fc.ExtendedPageResults newExtendedPageResults() throws wt.util.WTException;
+}
+
+Compiled from "_ExtendedPageResultsList.java"
+public abstract class wt.fc._ExtendedPageResultsList extends wt.fc.AbstractDatastoreArray implements wt.fc.DatastoreArray {
+  public wt.fc._ExtendedPageResultsList();
+}
+
+Compiled from "ExtendedPageResultsList.java"
+public class wt.fc.ExtendedPageResultsList extends wt.fc._ExtendedPageResultsList {
+  public wt.fc.ExtendedPageResultsList();
+}
+
+Compiled from "_ExtendedPageResultTable.java"
+public abstract class wt.fc._ExtendedPageResultTable implements wt.fc.DatastoreTable {
+  public static final java.lang.String SESSION_ID;
+  public static final java.lang.String ROW_ORDER;
+  public static final java.lang.String ROW_EXTENSION;
+  public static final java.lang.String CLASS_NAME1;
+  public static final java.lang.String OID1;
+  public static final java.lang.String CLASS_NAME2;
+  public static final java.lang.String OID2;
+  public static final java.lang.String CLASS_NAME3;
+  public static final java.lang.String OID3;
+  public static final java.lang.String CLASS_NAME4;
+  public static final java.lang.String OID4;
+  public static final java.lang.String CLASS_NAME5;
+  public static final java.lang.String OID5;
+  public wt.fc._ExtendedPageResultTable();
+  public java.lang.Long getSessionId();
+  public void setSessionId(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getRowOrder();
+  public void setRowOrder(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getRowExtension();
+  public void setRowExtension(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName1();
+  public void setClassName1(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid1();
+  public void setOid1(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName2();
+  public void setClassName2(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid2();
+  public void setOid2(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName3();
+  public void setClassName3(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid3();
+  public void setOid3(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName4();
+  public void setClassName4(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid4();
+  public void setOid4(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName5();
+  public void setClassName5(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid5();
+  public void setOid5(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "ExtendedPageResultTable.java"
+public class wt.fc.ExtendedPageResultTable extends wt.fc._ExtendedPageResultTable {
+  public wt.fc.ExtendedPageResultTable();
+  public static wt.fc.ExtendedPageResultTable newExtendedPageResultTable() throws wt.util.WTException;
+}
+
+Compiled from "fcResource.java"
+public final class wt.fc.fcResource extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String OPERATION_FAILURE;
+  public static final java.lang.String UNABLE_TO_INSTANTIATE;
+  public static final java.lang.String ALREADY_PERSISTENT;
+  public static final java.lang.String NOT_PERSISTENT;
+  public static final java.lang.String RELATED_NOT_PERSISTENT;
+  public static final java.lang.String INVALID_NAVIGATE_SOURCE;
+  public static final java.lang.String CANNOT_CREATE;
+  public static final java.lang.String SPECIFIED_NOT_PERSISTENT;
+  public static final java.lang.String INVALID_ROLE;
+  public static final java.lang.String MALFORMED_URL;
+  public static final java.lang.String NOT_LINK_CLASS_MEMBER;
+  public static final java.lang.String UPPER_LIMIT;
+  public static final java.lang.String LOWER_LIMIT;
+  public static final java.lang.String REQUIRED_ATTRIBUTE;
+  public static final java.lang.String IDENTITY_NOT_FOUND;
+  public static final java.lang.String PERSISTENT_NAME_CHANGE;
+  public static final java.lang.String INVALID_ENUM_VALUE;
+  public static final java.lang.String CLASS_NOT_FOUND;
+  public static final java.lang.String CONSTRUCTOR_NOT_FOUND;
+  public static final java.lang.String CONSTRUCTOR_NOT_PUBLIC;
+  public static final java.lang.String DUPLICATE_IDENTITY;
+  public static final java.lang.String DUPLICATE_NEW_IDENTITY;
+  public static final java.lang.String UNIQUENESS_EXCEPTION;
+  public static final java.lang.String DELETED_OBJECT_EXCEPTION;
+  public static final java.lang.String CANNOT_GET_ICON;
+  public static final java.lang.String FRIEND_ACCESS;
+  public static final java.lang.String WRONG_TYPE;
+  public static final java.lang.String CHANGE_RESTRICTION;
+  public static final java.lang.String MANY_OBJECTS_FOUND;
+  public static final java.lang.String RELFECTED_CLASS_NOT_FOUND;
+  public static final java.lang.String ERROR_INITIALIZING;
+  public static final java.lang.String UNREGISTERED_SERVICE;
+  public static final java.lang.String CREATE_UNIQUENESS_EXCEPTION;
+  public static final java.lang.String UPDATE_UNIQUENESS_EXCEPTION;
+  public static final java.lang.String ITERATED_OBJECT_VECTOR_CLASS_CAST;
+  public static final java.lang.String SINGLE_OBJECT_EVENT_DISPATCH_NOT_SUPPORTED;
+  public static final java.lang.String REFERENIAL_INTEGRITY_VOILATION;
+  public static final java.lang.String REFERENIAL_INTEGRITY_VOILATIONS;
+  public static final java.lang.String REFERENIAL_INTEGRITY_LINK_VOILATION;
+  public static final java.lang.String INVALID_ROLE_REFERENCE_TYPE;
+  public static final java.lang.String PER_CLASS_DATA_ROW_TYPE_DESCR;
+  public static final java.lang.String OBJECT_CLASS_ITEM_DESCR;
+  public static final java.lang.String INITIALIZED_ITEM_DESCR;
+  public static final java.lang.String FINALIZED_ITEM_DESCR;
+  public static final java.lang.String LIVE_REFS_ITEM_DESCR;
+  public static final java.lang.String PER_CLASS_DATA_TYPE_DESCR;
+  public static final java.lang.String PER_CLASS_DATA_ITEM_DESCR;
+  public static final java.lang.String OVERALL_DATA_TYPE_DESCR;
+  public static final java.lang.String REFERENIAL_INTEGRITY_OWNER_VOILATION;
+  public static final java.lang.String RESULT_PROCESSOR_LIMIT;
+  public static final java.lang.String INVALID_LANGAUAGE;
+  public wt.fc.fcResource();
+}
+
+public class wt.fc.fcResource_en extends java.util.ListResourceBundle {
+  public wt.fc.fcResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.fc.fcResource_en_GB extends java.util.ListResourceBundle {
+  public wt.fc.fcResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.fc.fcResource_en_US extends java.util.ListResourceBundle {
+  public wt.fc.fcResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "fcResource_zh_CN.java"
+public final class wt.fc.fcResource_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String OPERATION_FAILURE;
+  public static final java.lang.String UNABLE_TO_INSTANTIATE;
+  public static final java.lang.String ALREADY_PERSISTENT;
+  public static final java.lang.String NOT_PERSISTENT;
+  public static final java.lang.String RELATED_NOT_PERSISTENT;
+  public static final java.lang.String INVALID_NAVIGATE_SOURCE;
+  public static final java.lang.String CANNOT_CREATE;
+  public static final java.lang.String SPECIFIED_NOT_PERSISTENT;
+  public static final java.lang.String INVALID_ROLE;
+  public static final java.lang.String MALFORMED_URL;
+  public static final java.lang.String NOT_LINK_CLASS_MEMBER;
+  public static final java.lang.String UPPER_LIMIT;
+  public static final java.lang.String LOWER_LIMIT;
+  public static final java.lang.String REQUIRED_ATTRIBUTE;
+  public static final java.lang.String IDENTITY_NOT_FOUND;
+  public static final java.lang.String PERSISTENT_NAME_CHANGE;
+  public static final java.lang.String INVALID_ENUM_VALUE;
+  public static final java.lang.String CLASS_NOT_FOUND;
+  public static final java.lang.String CONSTRUCTOR_NOT_FOUND;
+  public static final java.lang.String CONSTRUCTOR_NOT_PUBLIC;
+  public static final java.lang.String DUPLICATE_IDENTITY;
+  public static final java.lang.String DUPLICATE_NEW_IDENTITY;
+  public static final java.lang.String UNIQUENESS_EXCEPTION;
+  public static final java.lang.String DELETED_OBJECT_EXCEPTION;
+  public static final java.lang.String CANNOT_GET_ICON;
+  public static final java.lang.String FRIEND_ACCESS;
+  public static final java.lang.String WRONG_TYPE;
+  public static final java.lang.String CHANGE_RESTRICTION;
+  public static final java.lang.String MANY_OBJECTS_FOUND;
+  public static final java.lang.String RELFECTED_CLASS_NOT_FOUND;
+  public static final java.lang.String ERROR_INITIALIZING;
+  public static final java.lang.String UNREGISTERED_SERVICE;
+  public static final java.lang.String CREATE_UNIQUENESS_EXCEPTION;
+  public static final java.lang.String UPDATE_UNIQUENESS_EXCEPTION;
+  public static final java.lang.String ITERATED_OBJECT_VECTOR_CLASS_CAST;
+  public static final java.lang.String SINGLE_OBJECT_EVENT_DISPATCH_NOT_SUPPORTED;
+  public static final java.lang.String REFERENIAL_INTEGRITY_VOILATION;
+  public static final java.lang.String REFERENIAL_INTEGRITY_VOILATIONS;
+  public static final java.lang.String REFERENIAL_INTEGRITY_LINK_VOILATION;
+  public static final java.lang.String INVALID_ROLE_REFERENCE_TYPE;
+  public static final java.lang.String PER_CLASS_DATA_ROW_TYPE_DESCR;
+  public static final java.lang.String OBJECT_CLASS_ITEM_DESCR;
+  public static final java.lang.String INITIALIZED_ITEM_DESCR;
+  public static final java.lang.String FINALIZED_ITEM_DESCR;
+  public static final java.lang.String LIVE_REFS_ITEM_DESCR;
+  public static final java.lang.String PER_CLASS_DATA_TYPE_DESCR;
+  public static final java.lang.String PER_CLASS_DATA_ITEM_DESCR;
+  public static final java.lang.String OVERALL_DATA_TYPE_DESCR;
+  public static final java.lang.String REFERENIAL_INTEGRITY_OWNER_VOILATION;
+  public static final java.lang.String RESULT_PROCESSOR_LIMIT;
+  public static final java.lang.String INVALID_LANGAUAGE;
+  public wt.fc.fcResource_zh_CN();
+}
+
+Compiled from "FcUtil.java"
+public class wt.fc.FcUtil {
+  public wt.fc.FcUtil();
+  public static wt.fc.WTObject newInstance(java.lang.String) throws wt.util.WTException;
+  public static wt.fc.WTObject newInstance(wt.fc.WTObject) throws wt.util.WTException;
+}
+
+Compiled from "FilterResultProcessor.java"
+public interface wt.fc.FilterResultProcessor extends wt.fc.ResultProcessor {
+  public static final java.lang.String RESULT_PROCESSOR;
+  public abstract wt.fc.ResultProcessor getResultProcessor();
+  public abstract void setResultProcessor(wt.fc.ResultProcessor) throws wt.util.WTPropertyVetoException;
+  public abstract void filter() throws wt.util.WTException;
+  public abstract void clear() throws wt.util.WTException;
+  public abstract boolean isAtLimit();
+}
+
+Compiled from "_ForeignKeyLink.java"
+public abstract class wt.fc._ForeignKeyLink extends wt.fc.ObjectToObjectLink implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._ForeignKeyLink();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "ForeignKeyLink.java"
+public abstract class wt.fc.ForeignKeyLink extends wt.fc._ForeignKeyLink {
+  public wt.fc.ForeignKeyLink();
+}
+
+Compiled from "IconDelegate.java"
+public class wt.fc.IconDelegate implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String DISPLAY_SHARED_FROM_GLYPH;
+  public static final java.lang.String NO_SHARED_FROM_GLYPH;
+  public static final java.lang.String COMPUTE_SHARED_FROM_GLYPH;
+  public static final java.lang.String DISPLAY_SHARED_TO_GLYPH;
+  public static final java.lang.String NO_SHARED_TO_GLYPH;
+  public static final java.lang.String COMPUTE_SHARED_TO_GLYPH;
+  public static final java.lang.String SHARED_TO;
+  public static final java.lang.String SHARED_FROM;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.IconDelegateFactory getFactory();
+  public void setFactory(wt.fc.IconDelegateFactory) throws wt.util.WTPropertyVetoException;
+  public wt.fc.WTObject getObject();
+  public void setObject(wt.fc.WTObject) throws wt.util.WTPropertyVetoException;
+  public java.lang.Class getTargetClass();
+  public void setTargetClass(java.lang.Class) throws wt.util.WTPropertyVetoException;
+  public wt.fc.IconDelegate();
+  public wt.util.IconSelector getStandardIconSelector() throws wt.util.WTException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public wt.util.IconSelector getOpenIconSelector() throws wt.util.WTException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public wt.fc.IconDelegate resolveSelector(wt.util.IconSelector) throws wt.util.WTException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public com.ptc.core.meta.type.common.TypeInstance getTypeInstanceObject();
+  public void setTypeInstanceObject(com.ptc.core.meta.type.common.TypeInstance);
+  public java.lang.String getTypeInstanceIconLocation();
+  public java.lang.String getToolTip() throws wt.util.WTException;
+  public java.lang.String getToolTip(java.util.Locale) throws wt.util.WTException;
+  public final java.util.Set<com.ptc.core.meta.common.AttributeTypeIdentifier> getAttributes();
+  public void setShareGlyphDisplay(java.lang.String, java.lang.String, wt.inf.container.WTContainer);
+  public java.lang.String getSharedFromDisplay();
+  public java.lang.String getSharedToDisplay();
+  public wt.inf.container.WTContainer getContextContainer();
+  public wt.fc.WTObject getObject(boolean);
+  public java.lang.String getTooltip(com.ptc.core.meta.type.common.TypeInstance);
+  public boolean isInflateRequired();
+}
+
+Compiled from "IconDelegateFactory.java"
+public class wt.fc.IconDelegateFactory implements wt.services.applicationcontext.ApplicationContextChild,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.IconDelegate getIconDelegate(wt.fc.WTObject) throws wt.util.WTException, java.beans.PropertyVetoException;
+  public wt.fc.IconDelegate getIconDelegate(wt.fc.WTObject, java.lang.String) throws wt.util.WTException, java.beans.PropertyVetoException;
+  public wt.fc.IconDelegate getIconDelegate(java.lang.Class) throws wt.util.WTException, java.beans.PropertyVetoException;
+  public wt.fc.IconDelegateFactory() throws wt.services.applicationcontext.implementation.UnableToLoadServiceProperties;
+  public wt.fc.IconDelegate getIconDelegate(com.ptc.core.meta.type.common.TypeInstance) throws wt.util.WTException, java.beans.PropertyVetoException;
+  public wt.fc.IconDelegate getIconDelegate(com.ptc.core.meta.type.common.TypeInstance, java.lang.String) throws wt.util.WTException, java.beans.PropertyVetoException;
+  public static java.lang.String getOpenIconResource(wt.fc.IconDelegate) throws wt.util.WTException, java.beans.PropertyVetoException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public static java.lang.String getIconResource(wt.fc.IconDelegate) throws wt.util.WTException, java.beans.PropertyVetoException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public static java.lang.String getIconTooltip(wt.fc.IconDelegate) throws wt.util.WTException;
+  public static java.lang.String getIconTooltip(wt.fc.IconDelegate, java.util.Locale) throws wt.util.WTException;
+  public static wt.fc.IconDelegate getIconDelegate(java.lang.Object) throws wt.util.WTException, java.beans.PropertyVetoException;
+  public static java.lang.String getIconResource(wt.fc.IconDelegate, java.lang.Boolean) throws wt.util.WTException, java.beans.PropertyVetoException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public static java.lang.String getOpenIconResource(wt.fc.IconDelegate, java.lang.Boolean) throws wt.util.WTException, java.beans.PropertyVetoException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public wt.services.applicationcontext.ApplicationContext getApplicationContext();
+  public void setApplicationContext(wt.services.applicationcontext.ApplicationContext) throws wt.util.WTPropertyVetoException;
+  public wt.services.applicationcontext.ApplicationContextServices getApplContextServices();
+  public static final wt.fc.IconDelegateFactory getInstance();
+  public wt.fc.IconDelegate getIconDelegate(java.lang.Class, java.lang.String) throws wt.util.WTException, java.beans.PropertyVetoException;
+  public wt.fc.IconDelegate getIconDelegate(com.ptc.core.meta.common.TypeIdentifier) throws wt.util.WTException, java.beans.PropertyVetoException;
+  public static final java.lang.String getIconResource(com.ptc.core.meta.type.common.TypeInstance);
+  public static final java.lang.String getIconTooltip(com.ptc.core.meta.type.common.TypeInstance);
+}
+
+Compiled from "_IdentificationObject.java"
+public abstract class wt.fc._IdentificationObject implements wt.fc.NetFactor,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._IdentificationObject();
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "IdentificationObject.java"
+public abstract class wt.fc.IdentificationObject extends wt.fc._IdentificationObject {
+  public wt.fc.IdentificationObject();
+  public java.lang.String toString();
+  public void checkIdentity(wt.fc.Identified) throws wt.util.WTException;
+  public abstract java.lang.String getIdentity();
+}
+
+Compiled from "_IdentificationObjectNamespace.java"
+public interface wt.fc._IdentificationObjectNamespace {
+}
+
+Compiled from "IdentificationObjectNamespace.java"
+public interface wt.fc.IdentificationObjectNamespace extends wt.fc._IdentificationObjectNamespace {
+}
+
+Compiled from "IdentificationObjectNamespaceDelegate.java"
+public interface wt.fc.IdentificationObjectNamespaceDelegate {
+  public abstract void initialize(wt.fc.IdentificationObject, wt.fc.Identified) throws wt.util.WTException;
+  public abstract void changeIdentity(wt.fc.IdentificationObject, wt.fc.Identified) throws wt.util.WTException;
+  public abstract void setAdditionalKeyAttributes(wt.fc.IdentificationObject, wt.fc.SemanticKey) throws wt.util.WTException;
+}
+
+Compiled from "_Identified.java"
+public interface wt.fc._Identified extends wt.fc.Persistable {
+}
+
+Compiled from "Identified.java"
+public interface wt.fc.Identified extends wt.fc._Identified {
+  public abstract wt.fc.IdentificationObject getIdentificationObject() throws wt.util.WTException;
+}
+
+Compiled from "_IdentityChangeHistory.java"
+public abstract class wt.fc._IdentityChangeHistory implements wt.fc.Persistable,java.io.Externalizable {
+  public static final java.lang.String OBJECT;
+  public static final java.lang.String ATTRIBUTE_NAME;
+  public static final java.lang.String OLD_VALUE;
+  public static final java.lang.String NEW_VALUE;
+  public static final java.lang.String PRINCIPAL;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._IdentityChangeHistory();
+  public wt.fc.PersistInfo getPersistInfo();
+  public void setPersistInfo(wt.fc.PersistInfo);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "IdentityChangeHistory.java"
+public class wt.fc.IdentityChangeHistory extends wt.fc._IdentityChangeHistory {
+  public wt.fc.IdentityChangeHistory();
+  public java.lang.String toString();
+  public static wt.fc.IdentityChangeHistory newIdentityChangeHistory(wt.fc.ObjectReference, java.lang.String, java.lang.String, java.lang.String, wt.org.WTPrincipalReference) throws wt.util.WTException;
+  public wt.fc.ObjectReference getObject();
+  public java.lang.String getAttributeName();
+  public java.lang.String getOldValue();
+  public java.lang.String getNewValue();
+  public wt.org.WTPrincipalReference getPrincipal();
+  public java.lang.String getIdentity();
+  public java.lang.String getType();
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "IdentityCollationKeyFactory.java"
+public class wt.fc.IdentityCollationKeyFactory extends wt.util.CollationKeyFactory {
+  public wt.fc.IdentityCollationKeyFactory();
+  public wt.fc.IdentityCollationKeyFactory(java.util.Locale);
+  public java.lang.String getCollationString(java.lang.Object);
+}
+
+Compiled from "IdentityHelper.java"
+public class wt.fc.IdentityHelper implements java.io.Serializable {
+  public static final java.lang.Object SECRET_HANDSHAKE;
+  public static final wt.fc.IdentityService service;
+  public wt.fc.IdentityHelper();
+  public static void setIdentity(wt.fc.Identified, wt.fc.IdentificationObject) throws wt.util.WTException;
+  public static final boolean isChangeable(java.lang.Object);
+  public static final wt.fc.collections.WTKeyedMap getSemanticKeys(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public static final wt.fc.SemanticKey getSemanticKey(wt.fc.UniquelyIdentified) throws wt.util.WTException;
+}
+
+Compiled from "IdentityService.java"
+public interface wt.fc.IdentityService {
+  public abstract wt.fc.Identified changeIdentity(wt.fc.Identified, wt.fc.IdentificationObject) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection changeIdentities(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getHistory(java.lang.String[], java.sql.Timestamp, java.sql.Timestamp) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getHistory(java.lang.String[], wt.fc.ObjectReference) throws wt.util.WTException;
+  public abstract java.lang.String[] getIdentificationAttributesName(wt.fc.Identified, boolean) throws wt.util.WTException;
+  public abstract java.util.Map<wt.fc.IdentityChangeHistory, wt.access.AccessPermission> findChanges(wt.fc.collections.WTKeyedMap, wt.fc.collections.WTList) throws wt.util.WTException;
+  public abstract java.util.Map<wt.access.AccessPermission, wt.fc.collections.WTCollection> getPermissionMap(java.util.Map<wt.fc.IdentityChangeHistory, wt.access.AccessPermission>) throws wt.util.WTException;
+}
+
+Compiled from "IdentityServiceEvent.java"
+public class wt.fc.IdentityServiceEvent extends wt.events.KeyedEvent implements java.io.Serializable {
+  public static final java.lang.String PRE_CHANGE_IDENTITY;
+  public static final java.lang.String POST_CHANGE_IDENTITY;
+  public wt.fc.IdentityService getService();
+  public void setService(wt.fc.IdentityService) throws wt.util.WTPropertyVetoException;
+  public wt.fc.IdentificationObject getIdentity();
+  public void setIdentity(wt.fc.IdentificationObject) throws wt.util.WTPropertyVetoException;
+  public wt.fc.IdentityServiceEvent(wt.fc.IdentityService, java.lang.String, wt.fc.Identified, wt.fc.IdentificationObject);
+  public wt.fc.IdentityServiceEvent(java.lang.String, wt.fc.collections.WTKeyedMap);
+  public static java.lang.String generateEventKey(java.lang.String);
+  public wt.events.KeyedEvent[] toSingleObjectEvents() throws wt.util.WTException;
+  public wt.events.KeyedEvent toMultiObjectEvent();
+  public wt.fc.IdentityServiceEvent(java.lang.String, wt.fc.collections.WTKeyedMap, java.util.Map<wt.access.AccessPermission, wt.fc.collections.WTCollection>);
+  public java.util.Map<wt.access.AccessPermission, wt.fc.collections.WTCollection> getPermissionToIdentifiedMap();
+}
+
+Compiled from "_IdOidObject.java"
+public abstract class wt.fc._IdOidObject extends wt.fc.AbstractDatastoreStruct {
+  public static final java.lang.String ID;
+  public static final java.lang.String OID;
+  public wt.fc._IdOidObject();
+  public long getId();
+  public void setId(long) throws wt.util.WTPropertyVetoException;
+  public wt.fc.OidObject getOid();
+  public void setOid(wt.fc.OidObject) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "IdOidObject.java"
+public class wt.fc.IdOidObject extends wt.fc._IdOidObject {
+  public wt.fc.IdOidObject();
+  public static wt.fc.IdOidObject newIdOidObject() throws wt.util.WTException;
+  public static wt.fc.IdOidObject newIdOidObject(long, wt.fc.ObjectIdentifier) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "_IdOidObjectList.java"
+public abstract class wt.fc._IdOidObjectList extends wt.fc.AbstractDatastoreArray implements wt.fc.DatastoreArray {
+  public wt.fc._IdOidObjectList();
+}
+
+Compiled from "IdOidObjectList.java"
+public class wt.fc.IdOidObjectList extends wt.fc._IdOidObjectList {
+  public wt.fc.IdOidObjectList();
+}
+
+Compiled from "_IDSequence.java"
+public abstract class wt.fc._IDSequence implements wt.fc.DatastoreSequence {
+  public wt.fc._IDSequence();
+}
+
+Compiled from "IDSequence.java"
+public class wt.fc.IDSequence extends wt.fc._IDSequence {
+  public wt.fc.IDSequence();
+}
+
+Compiled from "_IdUpdateCountObject.java"
+public abstract class wt.fc._IdUpdateCountObject implements wt.fc.DatastoreStruct {
+  public static final java.lang.String ID;
+  public static final java.lang.String UPDATE_COUNT;
+  public wt.fc._IdUpdateCountObject();
+  public long getId();
+  public void setId(long) throws wt.util.WTPropertyVetoException;
+  public long getUpdateCount();
+  public void setUpdateCount(long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "IdUpdateCountObject.java"
+public class wt.fc.IdUpdateCountObject extends wt.fc._IdUpdateCountObject {
+  public wt.fc.IdUpdateCountObject();
+  public static wt.fc.IdUpdateCountObject newIdUpdateCountObject() throws wt.util.WTException;
+}
+
+Compiled from "_IdUpdateCountObjectList.java"
+public abstract class wt.fc._IdUpdateCountObjectList implements wt.fc.DatastoreArray {
+  public wt.fc._IdUpdateCountObjectList();
+}
+
+Compiled from "IdUpdateCountObjectList.java"
+public class wt.fc.IdUpdateCountObjectList extends wt.fc._IdUpdateCountObjectList {
+  public wt.fc.IdUpdateCountObjectList();
+}
+
+Compiled from "Inflator.java"
+public interface wt.fc.Inflator {
+  public abstract boolean isCacheEnabled();
+  public abstract void setCacheEnabled(boolean);
+  public abstract void clear();
+  public abstract wt.fc.Persistable get(wt.fc.CachedObjectReference) throws wt.util.WTRuntimeException;
+  public abstract wt.fc.Persistable refresh(wt.fc.CachedObjectReference) throws wt.util.WTException;
+  public abstract wt.fc.Persistable get(wt.fc.ObjectIdentifier) throws wt.util.WTRuntimeException;
+  public abstract wt.fc.Persistable refresh(wt.fc.ObjectIdentifier) throws wt.util.WTException;
+  public abstract wt.vc.Iterated get(wt.vc.VersionForeignKey) throws wt.util.WTRuntimeException;
+  public abstract wt.vc.Iterated refresh(wt.vc.VersionForeignKey) throws wt.util.WTException;
+}
+
+Compiled from "InvalidAttributeException.java"
+public class wt.fc.InvalidAttributeException extends wt.util.WTException {
+  public wt.fc.InvalidAttributeException();
+  public wt.fc.InvalidAttributeException(java.lang.String);
+  public wt.fc.InvalidAttributeException(java.lang.String, java.lang.String, java.lang.Object[]);
+  public wt.fc.InvalidAttributeException(java.lang.Exception);
+  public wt.fc.InvalidAttributeException(java.lang.Exception, java.lang.String);
+  public wt.fc.InvalidAttributeException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "InvalidNavigateSourceException.java"
+public class wt.fc.InvalidNavigateSourceException extends wt.util.WTException {
+  public wt.fc.InvalidNavigateSourceException();
+  public wt.fc.InvalidNavigateSourceException(java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "InvalidRoleException.java"
+public class wt.fc.InvalidRoleException extends wt.util.WTException {
+  public wt.fc.InvalidRoleException();
+  public wt.fc.InvalidRoleException(java.lang.String);
+  public wt.fc.InvalidRoleException(java.lang.Exception);
+  public wt.fc.InvalidRoleException(java.lang.Exception, java.lang.String);
+  public wt.fc.InvalidRoleException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "_Item.java"
+public abstract class wt.fc._Item extends wt.fc.WTObject implements wt.access.PolicyAccessControlled,wt.access.SecurityLabeled,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._Item();
+  public boolean isInheritedDomain();
+  public void setInheritedDomain(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.admin.AdminDomainRef getDomainRef();
+  public void setDomainRef(wt.admin.AdminDomainRef);
+  public wt.fc.adminlock.AdministrativeLock getAdministrativeLock();
+  public void setAdministrativeLock(wt.fc.adminlock.AdministrativeLock) throws wt.util.WTPropertyVetoException;
+  public wt.access.SecurityLabels getSecurityLabels();
+  public void setSecurityLabels(wt.access.SecurityLabels);
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "Item.java"
+public abstract class wt.fc.Item extends wt.fc._Item {
+  public wt.fc.Item();
+}
+
+Compiled from "IteratedObjectVector.java"
+public final class wt.fc.IteratedObjectVector extends wt.fc.ObjectVector implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final int DEFLATE_SIZE;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public boolean isDeflateOnExternalization();
+  public void setDeflateOnExternalization(boolean);
+  public wt.fc.IteratedObjectVector();
+  public wt.fc.IteratedObjectVector(boolean);
+}
+
+Compiled from "_Link.java"
+public interface wt.fc._Link extends wt.fc.Persistable {
+}
+
+Compiled from "Link.java"
+public interface wt.fc.Link extends wt.fc._Link {
+  public static final java.lang.String ALL_ROLES;
+  public static final java.lang.String BOTH_ROLES;
+  public static final java.lang.String ROLE_AOBJECT_ROLE;
+  public static final java.lang.String ROLE_BOBJECT_ROLE;
+  public static final java.lang.String ROLE_AOBJECT_REF;
+  public static final java.lang.String ROLE_BOBJECT_REF;
+  public abstract wt.introspection.LinkInfo getLinkInfo() throws wt.introspection.WTIntrospectionException;
+  public abstract wt.fc.Persistable getObject(java.lang.String) throws wt.util.WTException, wt.fc.InvalidRoleException;
+  public abstract wt.fc.Persistable getOtherObject(wt.fc.Persistable) throws wt.fc.ObjectNotForLinkException;
+  public abstract java.lang.String getRole(wt.fc.Persistable) throws wt.util.WTException, wt.fc.ObjectNotForLinkException;
+  public abstract wt.fc.Persistable getRoleAObject();
+  public abstract void setRoleAObject(wt.fc.Persistable);
+  public abstract wt.fc.QueryKey getRoleAObjectId();
+  public abstract wt.fc.WTReference getRoleAObjectRef();
+  public abstract void setRoleAObjectRef(wt.fc.WTReference);
+  public abstract wt.fc.Persistable getRoleBObject();
+  public abstract void setRoleBObject(wt.fc.Persistable);
+  public abstract wt.fc.QueryKey getRoleBObjectId();
+  public abstract wt.fc.WTReference getRoleBObjectRef();
+  public abstract void setRoleBObjectRef(wt.fc.WTReference);
+  public abstract java.lang.Object[] getAllObjects();
+  public abstract java.lang.Object getRoleObject(java.lang.String) throws wt.util.WTException;
+  public abstract void setRoleObject(java.lang.Object, java.lang.String) throws wt.util.WTException;
+  public abstract java.lang.String getRoleIdName(java.lang.String) throws wt.util.WTException;
+  public abstract wt.query.QuerySpec appendJoinCriteria(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec, int, int) throws wt.util.WTException;
+  public abstract java.lang.Object[] getJoinValues(wt.fc.Persistable, java.lang.String) throws wt.util.WTException;
+  public abstract wt.query.QuerySpec appendRoleCriteria(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec, int) throws wt.util.WTException;
+}
+
+Compiled from "LinkRoleIndicator.java"
+public interface wt.fc.LinkRoleIndicator {
+  public abstract boolean isOtherSideRoleA(wt.fc.BinaryLink);
+}
+
+Compiled from "LinkVector.java"
+public class wt.fc.LinkVector extends wt.fc.ObjectVector implements java.io.Externalizable {
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.LinkVector();
+  public wt.fc.LinkVector(java.lang.Object, boolean, wt.fc.LinkRoleIndicator);
+  public wt.fc.LinkVector(java.lang.Object, boolean, boolean);
+  public wt.fc.LinkVector(java.lang.Object, boolean, wt.introspection.LinkInfo, java.lang.String) throws wt.util.WTException;
+  public void addElement(java.lang.Object);
+  public static java.util.Map buildReferenceMap(wt.fc.collections.WTCollection);
+}
+
+Compiled from "LobLocator.java"
+public final class wt.fc.LobLocator implements java.io.Serializable {
+  public wt.fc.LobLocator();
+  public wt.fc.ObjectIdentifier getObjectIdentifier();
+  public void setObjectIdentifier(wt.fc.ObjectIdentifier);
+  public java.lang.String getPrimaryKeyName();
+  public void setPrimaryKeyName(java.lang.String);
+  public java.lang.String getAttributeName();
+  public void setAttributeName(java.lang.String);
+  public java.lang.String getTableName();
+  public void setTableName(java.lang.String);
+  public java.lang.String getColumnName();
+  public void setColumnName(java.lang.String);
+  public void setLocatorNames(java.lang.String, java.lang.String, java.lang.String);
+  public void dumpLocator();
+}
+
+Compiled from "ModificationNotAllowedException.java"
+public class wt.fc.ModificationNotAllowedException extends wt.util.WTException {
+  public wt.fc.ModificationNotAllowedException(java.lang.Exception, wt.fc.Persistable);
+  public wt.fc.Persistable getNonModifiableObject() throws wt.util.WTException;
+  public wt.fc.ModificationNotAllowedException(java.lang.Exception, wt.fc.collections.WTCollection);
+  public wt.fc.collections.WTCollection getNonModifiableObjects() throws wt.util.WTException;
+}
+
+Compiled from "MutableHolder.java"
+public interface wt.fc.MutableHolder<T> {
+  public abstract T get();
+  public abstract void set(T);
+}
+
+Compiled from "Named.java"
+public interface wt.fc.Named {
+  public static final java.lang.String NAME;
+  public abstract java.lang.String getName();
+}
+
+Compiled from "_NetFactor.java"
+public interface wt.fc._NetFactor {
+}
+
+Compiled from "NetFactor.java"
+public interface wt.fc.NetFactor extends wt.fc._NetFactor {
+  public abstract java.lang.String getConceptualClassname();
+  public abstract wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+}
+
+Compiled from "_ObjectIdentifier.java"
+public abstract class wt.fc._ObjectIdentifier implements wt.fc.QueryKey,wt.util.Evolvable {
+  public static final java.lang.String ID;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._ObjectIdentifier();
+  public long getId();
+  public void setId(long);
+  public java.lang.String getClassname();
+  public void setClassname(java.lang.String);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "ObjectIdentifier.java"
+public final class wt.fc.ObjectIdentifier extends wt.fc._ObjectIdentifier {
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public java.lang.String toString();
+  public static wt.fc.ObjectIdentifier newObjectIdentifier() throws wt.util.WTException;
+  public static wt.fc.ObjectIdentifier newObjectIdentifier(java.lang.Class, long) throws wt.util.WTException;
+  public static wt.fc.ObjectIdentifier newObjectIdentifier(java.lang.String, long) throws wt.util.WTException;
+  public static wt.fc.ObjectIdentifier newObjectIdentifier(java.lang.String) throws wt.util.WTException;
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String getStringValue();
+  public java.lang.String idAsString();
+  public boolean isAssigned();
+  public boolean isNotAssigned();
+  public wt.query.QuerySpec appendKeyCriteria(wt.query.QuerySpec) throws wt.util.WTException;
+  public void setId(long);
+  public void setClassname(java.lang.String);
+  public void makeImmutable();
+  public boolean isImmutable();
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public wt.fc.ObjectIdentifier();
+  public wt.fc.ObjectIdentifier(java.lang.Class, long);
+  public wt.fc.ObjectIdentifier(java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "_ObjectMappable.java"
+public interface wt.fc._ObjectMappable extends wt.fc.NetFactor,java.io.Serializable {
+}
+
+Compiled from "ObjectMappable.java"
+public interface wt.fc.ObjectMappable extends wt.fc._ObjectMappable {
+  public abstract void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public abstract void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "ObjectNoLongerExistsException.java"
+public class wt.fc.ObjectNoLongerExistsException extends wt.util.WTException {
+  public wt.fc.ObjectNoLongerExistsException();
+  public wt.fc.ObjectNoLongerExistsException(java.lang.String);
+  public wt.fc.ObjectNoLongerExistsException(java.lang.Exception);
+  public wt.fc.ObjectNoLongerExistsException(java.lang.Exception, java.lang.String);
+  public wt.fc.ObjectNoLongerExistsException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "ObjectNotForLinkException.java"
+public class wt.fc.ObjectNotForLinkException extends wt.util.WTException {
+  public wt.fc.ObjectNotForLinkException();
+  public wt.fc.ObjectNotForLinkException(java.lang.String);
+  public wt.fc.ObjectNotForLinkException(java.lang.Exception);
+  public wt.fc.ObjectNotForLinkException(java.lang.Exception, java.lang.String);
+  public wt.fc.ObjectNotForLinkException(java.lang.Exception, java.lang.String, java.lang.String, java.lang.Object[]);
+}
+
+Compiled from "_ObjectReference.java"
+public abstract class wt.fc._ObjectReference implements wt.fc.WTReference,wt.util.Evolvable {
+  public static final java.lang.String KEY;
+  public static final java.lang.String OBJECT;
+  public static final java.lang.String OBJECT_ID;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._ObjectReference();
+  public wt.fc.QueryKey getKey();
+  public void setKey(wt.fc.QueryKey);
+  public abstract wt.fc.Persistable getObject() throws wt.util.WTRuntimeException;
+  public wt.fc.ObjectIdentifier getObjectId();
+  public void setObjectId(wt.fc.ObjectIdentifier);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "ObjectReference.java"
+public class wt.fc.ObjectReference extends wt.fc._ObjectReference {
+  public wt.fc.ObjectReference();
+  public static boolean getDeflateOnWrite();
+  public static void setDeflateOnWrite(boolean);
+  public java.lang.String toString();
+  public wt.fc.ObjectIdentifier getObjectId();
+  public void setObjectId(wt.fc.ObjectIdentifier);
+  public static wt.fc.ObjectReference newObjectReference() throws wt.util.WTException;
+  public static wt.fc.ObjectReference newObjectReference(wt.fc.Persistable) throws wt.util.WTException;
+  public static wt.fc.ObjectReference newObjectReference(wt.fc.ObjectIdentifier) throws wt.util.WTException;
+  public static wt.fc.ObjectReference newObjectReference(wt.fc.ObjectReference) throws wt.util.WTException;
+  public void deflate() throws wt.util.WTException;
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void refresh() throws wt.util.WTException;
+  public boolean references(wt.fc.Persistable);
+  public void setObject(wt.fc.Persistable);
+  public static java.lang.Class getReferencedClass(wt.fc.QueryKey, wt.fc.Persistable);
+  public java.lang.Class getReferencedClass();
+  public wt.fc.Persistable getObject() throws wt.util.WTRuntimeException;
+  public wt.fc.QueryKey getKey();
+  public void setKey(wt.fc.QueryKey);
+  public boolean hasPersistence();
+  public boolean isObjectInflated();
+  public void makeObjectReferenceImmutable();
+  public wt.fc.Persistable getCurrentEffectiveObject();
+  public boolean isTargetMethodLocal();
+  public long getLcp();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "ObjectReferenceDelegate.java"
+public class wt.fc.ObjectReferenceDelegate implements wt.fc.ReferenceDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.ObjectReferenceDelegate();
+  public wt.fc.WTReference getReference(wt.fc.Persistable) throws wt.util.WTException;
+}
+
+Compiled from "ObjectReferenceObjectOutput.java"
+public class wt.fc.ObjectReferenceObjectOutput implements java.io.ObjectOutput {
+  public wt.fc.ObjectReferenceObjectOutput();
+  public void close() throws java.io.IOException;
+  public void flush() throws java.io.IOException;
+  public void write(byte[]) throws java.io.IOException;
+  public void write(byte[], int, int) throws java.io.IOException;
+  public void write(int) throws java.io.IOException;
+  public void writeObject(java.lang.Object) throws java.io.IOException;
+  public void writeBoolean(boolean) throws java.io.IOException;
+  public void writeByte(int) throws java.io.IOException;
+  public void writeBytes(java.lang.String) throws java.io.IOException;
+  public void writeChar(int) throws java.io.IOException;
+  public void writeChars(java.lang.String) throws java.io.IOException;
+  public void writeDouble(double) throws java.io.IOException;
+  public void writeFloat(float) throws java.io.IOException;
+  public void writeInt(int) throws java.io.IOException;
+  public void writeLong(long) throws java.io.IOException;
+  public void writeShort(int) throws java.io.IOException;
+  public void writeUTF(java.lang.String) throws java.io.IOException;
+}
+
+Compiled from "ObjectReferenceQueryStringDelegate.java"
+public class wt.fc.ObjectReferenceQueryStringDelegate implements wt.fc.QueryStringDelegate,java.io.Externalizable {
+  public static final java.lang.String QUERY_STRING_REFERENCE_TYPE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc.ObjectReferenceQueryStringDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.WTReference getReference(java.lang.String) throws wt.util.WTException;
+  public java.lang.String getReferenceString(wt.fc.WTReference) throws wt.util.WTException;
+}
+
+Compiled from "ObjectReferenceSearch.java"
+public abstract class wt.fc.ObjectReferenceSearch extends wt.query.AttributeSearchSpecification implements java.io.Serializable {
+  public wt.fc.ObjectReferenceSearch(java.lang.String, java.lang.String);
+  public wt.fc.ObjectReferenceSearch(java.lang.String);
+  public void setValue(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public void setValue(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.query.SearchCondition getSearchCondition(java.lang.Class) throws wt.util.WTException, wt.query.QueryException;
+  public java.lang.String toString();
+}
+
+Compiled from "ObjectReferenceSearchValue.java"
+public class wt.fc.ObjectReferenceSearchValue implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc.ObjectReferenceSearchValue();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.ObjectReference getValue();
+  public void setValue(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getStringValue();
+  public void setStringValue(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+}
+
+Compiled from "ObjectSetVector.java"
+public class wt.fc.ObjectSetVector extends wt.fc.BasicObjectVector implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void addElement(java.lang.Object);
+  public void removeElement(java.lang.Object);
+  public void makeNonPersistent();
+  public wt.fc.ObjectSetVector();
+  public wt.fc.ObjectSetVector(java.util.Vector);
+}
+
+Compiled from "ObjectTable.java"
+public class wt.fc.ObjectTable {
+  public wt.fc.ObjectTable();
+  public wt.fc.Persistable get(wt.fc.ObjectIdentifier);
+  public void put(wt.fc.Persistable);
+  public wt.fc.ObjectReference getRef(wt.fc.ObjectReference);
+  public wt.pds.OidArray getOidArray();
+  public void clear();
+}
+
+Compiled from "_ObjectToObjectLink.java"
+public abstract class wt.fc._ObjectToObjectLink extends wt.fc.WTObject implements wt.fc.BinaryLink,java.io.Externalizable {
+  public static final java.lang.String ROLE_AOBJECT_REF;
+  public static final java.lang.String ROLE_BOBJECT_REF;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._ObjectToObjectLink();
+  public wt.fc.WTReference getRoleAObjectRef();
+  public void setRoleAObjectRef(wt.fc.WTReference);
+  public wt.fc.WTReference getRoleBObjectRef();
+  public void setRoleBObjectRef(wt.fc.WTReference);
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "ObjectToObjectLink.java"
+public abstract class wt.fc.ObjectToObjectLink extends wt.fc._ObjectToObjectLink {
+  public wt.fc.ObjectToObjectLink();
+  public wt.introspection.LinkInfo getLinkInfo() throws wt.introspection.WTIntrospectionException;
+  public wt.fc.Persistable getObject(java.lang.String) throws wt.util.WTException, wt.fc.InvalidRoleException;
+  public wt.fc.Persistable getOtherObject(wt.fc.Persistable) throws wt.fc.ObjectNotForLinkException;
+  public java.lang.String getRole(wt.fc.Persistable) throws wt.util.WTException, wt.fc.ObjectNotForLinkException;
+  public wt.fc.Persistable getRoleAObject();
+  public void setRoleAObject(wt.fc.Persistable);
+  public wt.fc.QueryKey getRoleAObjectId();
+  public wt.fc.Persistable getRoleBObject();
+  public void setRoleBObject(wt.fc.Persistable);
+  public wt.fc.QueryKey getRoleBObjectId();
+  public java.lang.Object[] getAllObjects();
+  public java.lang.Object getRoleObject(java.lang.String) throws wt.util.WTException;
+  public void setRoleObject(java.lang.Object, java.lang.String) throws wt.util.WTException;
+  public java.lang.String getRoleIdName(java.lang.String) throws wt.util.WTException;
+  public wt.query.QuerySpec appendJoinCriteria(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec, int, int) throws wt.util.WTException;
+  public java.lang.Object[] getJoinValues(wt.fc.Persistable, java.lang.String) throws wt.util.WTException;
+  public wt.fc.WTObject duplicate() throws wt.util.WTException;
+  public wt.query.QuerySpec appendRoleCriteria(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec, int) throws wt.util.WTException;
+  public void setRoleAObjectRef(wt.fc.WTReference);
+  public void setRoleBObjectRef(wt.fc.WTReference);
+  public java.lang.String getRemoteRoleAObjectId();
+  public java.lang.String getRemoteRoleBObjectId();
+  public boolean isRoleANonpersistentProxy();
+  public boolean isRoleBNonpersistentProxy();
+}
+
+Compiled from "ObjectVector.java"
+public class wt.fc.ObjectVector extends wt.fc.BasicObjectVector implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void addElement(java.lang.Object);
+  public void removeElement(java.lang.Object);
+  public void makeNonPersistent();
+  public wt.fc.ObjectVector();
+  public wt.fc.ObjectVector(java.util.Vector);
+}
+
+Compiled from "ObjectVectorEnumerator.java"
+public final class wt.fc.ObjectVectorEnumerator implements java.util.Enumeration,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.ObjectVectorEnumerator();
+  public boolean hasMoreElements();
+  public java.lang.Object nextElement();
+}
+
+Compiled from "ObjectVectorIfc.java"
+public interface wt.fc.ObjectVectorIfc extends wt.fc.ResultProcessor {
+  public abstract void removeElement(java.lang.Object);
+  public abstract void removeAllElements();
+  public abstract java.lang.Object firstElement();
+  public abstract java.lang.Object lastElement();
+  public abstract boolean isEmpty();
+  public abstract boolean contains(java.lang.Object);
+  public abstract void append(wt.fc.ObjectVectorIfc);
+  public abstract java.util.Enumeration elements();
+  public abstract void makeNonPersistent();
+  public abstract java.util.Vector getVector();
+}
+
+Compiled from "_OidObject.java"
+public abstract class wt.fc._OidObject extends wt.fc.AbstractDatastoreStruct {
+  public static final java.lang.String CLASS_NAME;
+  public static final java.lang.String ID;
+  public wt.fc._OidObject();
+  public java.lang.String getClassName();
+  public void setClassName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public long getId();
+  public void setId(long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "OidObject.java"
+public class wt.fc.OidObject extends wt.fc._OidObject {
+  public wt.fc.OidObject();
+  public static wt.fc.OidObject newOidObject() throws wt.util.WTException;
+  public static wt.fc.OidObject newOidObject(java.lang.String, long) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "_OidObjectList.java"
+public abstract class wt.fc._OidObjectList implements wt.fc.DatastoreArray {
+  public wt.fc._OidObjectList();
+}
+
+Compiled from "OidObjectList.java"
+public class wt.fc.OidObjectList extends wt.fc._OidObjectList {
+  public wt.fc.OidObjectList();
+}
+
+Compiled from "_PageResults.java"
+public abstract class wt.fc._PageResults extends wt.fc.AbstractDatastoreStruct implements java.io.Serializable {
+  public static final java.lang.String SESSION_ID;
+  public static final java.lang.String GROUP_ORDER;
+  public static final java.lang.String ROW_ORDER;
+  public static final java.lang.String CLASS_NAME1;
+  public static final java.lang.String OID1;
+  public static final java.lang.String CLASS_NAME2;
+  public static final java.lang.String OID2;
+  public static final java.lang.String CLASS_NAME3;
+  public static final java.lang.String OID3;
+  public static final java.lang.String CLASS_NAME4;
+  public static final java.lang.String OID4;
+  public static final java.lang.String CLASS_NAME5;
+  public static final java.lang.String OID5;
+  public static final java.lang.String CLASS_NAME6;
+  public static final java.lang.String OID6;
+  public static final java.lang.String CLASS_NAME7;
+  public static final java.lang.String OID7;
+  public static final java.lang.String CLASS_NAME8;
+  public static final java.lang.String OID8;
+  public static final java.lang.String CLASS_NAME9;
+  public static final java.lang.String OID9;
+  public static final java.lang.String CLASS_NAME10;
+  public static final java.lang.String OID10;
+  public wt.fc._PageResults();
+  public java.lang.String getSessionId();
+  public void setSessionId(java.lang.String);
+  public long getGroupOrder();
+  public void setGroupOrder(long);
+  public long getRowOrder();
+  public void setRowOrder(long);
+  public java.lang.String getClassName1();
+  public void setClassName1(java.lang.String);
+  public long getOid1();
+  public void setOid1(long);
+  public java.lang.String getClassName2();
+  public void setClassName2(java.lang.String);
+  public long getOid2();
+  public void setOid2(long);
+  public java.lang.String getClassName3();
+  public void setClassName3(java.lang.String);
+  public long getOid3();
+  public void setOid3(long);
+  public java.lang.String getClassName4();
+  public void setClassName4(java.lang.String);
+  public long getOid4();
+  public void setOid4(long);
+  public java.lang.String getClassName5();
+  public void setClassName5(java.lang.String);
+  public long getOid5();
+  public void setOid5(long);
+  public java.lang.String getClassName6();
+  public void setClassName6(java.lang.String);
+  public long getOid6();
+  public void setOid6(long);
+  public java.lang.String getClassName7();
+  public void setClassName7(java.lang.String);
+  public long getOid7();
+  public void setOid7(long);
+  public java.lang.String getClassName8();
+  public void setClassName8(java.lang.String);
+  public long getOid8();
+  public void setOid8(long);
+  public java.lang.String getClassName9();
+  public void setClassName9(java.lang.String);
+  public long getOid9();
+  public void setOid9(long);
+  public java.lang.String getClassName10();
+  public void setClassName10(java.lang.String);
+  public long getOid10();
+  public void setOid10(long);
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PageResults.java"
+public class wt.fc.PageResults extends wt.fc._PageResults {
+  public static final java.lang.String TABLE_NAME;
+  public static final java.lang.String[] OID_NAMES;
+  public static final java.lang.String[] CLASSNAMES;
+  public static final int MAX_OID_COUNT;
+  public wt.fc.PageResults();
+  public void setOids(long[]);
+  public void setClassNames(java.lang.String[]);
+  public static wt.fc.PageResults newPageResults() throws wt.util.WTException;
+}
+
+Compiled from "_PageResultsList.java"
+public abstract class wt.fc._PageResultsList extends wt.fc.AbstractDatastoreArray implements wt.fc.DatastoreArray {
+  public wt.fc._PageResultsList();
+}
+
+Compiled from "PageResultsList.java"
+public class wt.fc.PageResultsList extends wt.fc._PageResultsList {
+  public wt.fc.PageResultsList();
+}
+
+Compiled from "_PageResultTable.java"
+public abstract class wt.fc._PageResultTable implements wt.fc.DatastoreTable {
+  public static final java.lang.String SESSION_ID;
+  public static final java.lang.String ROW_ORDER;
+  public static final java.lang.String GROUP_ORDER;
+  public static final java.lang.String CLASS_NAME1;
+  public static final java.lang.String OID1;
+  public static final java.lang.String CLASS_NAME2;
+  public static final java.lang.String OID2;
+  public static final java.lang.String CLASS_NAME3;
+  public static final java.lang.String OID3;
+  public static final java.lang.String CLASS_NAME4;
+  public static final java.lang.String OID4;
+  public static final java.lang.String CLASS_NAME5;
+  public static final java.lang.String OID5;
+  public static final java.lang.String CLASS_NAME6;
+  public static final java.lang.String OID6;
+  public static final java.lang.String CLASS_NAME7;
+  public static final java.lang.String OID7;
+  public static final java.lang.String CLASS_NAME8;
+  public static final java.lang.String OID8;
+  public static final java.lang.String CLASS_NAME9;
+  public static final java.lang.String OID9;
+  public static final java.lang.String CLASS_NAME10;
+  public static final java.lang.String OID10;
+  public wt.fc._PageResultTable();
+  public java.lang.Long getSessionId();
+  public void setSessionId(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getRowOrder();
+  public void setRowOrder(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getGroupOrder();
+  public void setGroupOrder(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName1();
+  public void setClassName1(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid1();
+  public void setOid1(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName2();
+  public void setClassName2(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid2();
+  public void setOid2(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName3();
+  public void setClassName3(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid3();
+  public void setOid3(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName4();
+  public void setClassName4(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid4();
+  public void setOid4(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName5();
+  public void setClassName5(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid5();
+  public void setOid5(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName6();
+  public void setClassName6(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid6();
+  public void setOid6(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName7();
+  public void setClassName7(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid7();
+  public void setOid7(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName8();
+  public void setClassName8(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid8();
+  public void setOid8(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName9();
+  public void setClassName9(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid9();
+  public void setOid9(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassName10();
+  public void setClassName10(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.Long getOid10();
+  public void setOid10(java.lang.Long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PageResultTable.java"
+public class wt.fc.PageResultTable extends wt.fc._PageResultTable {
+  public wt.fc.PageResultTable();
+  public static wt.fc.PageResultTable newPageResultTable() throws wt.util.WTException;
+}
+
+Compiled from "PagingCleanup.java"
+public class wt.fc.PagingCleanup {
+  public wt.fc.PagingCleanup();
+  public static wt.queue.StatusInfo pagingCleanupMethod(java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "PagingQueryResult.java"
+public class wt.fc.PagingQueryResult extends wt.fc.QueryResult implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.PagingSession getPagingSession();
+  public wt.query.PagingSessionSpec getPagingSpec();
+  public int getTotalSize();
+  public long getSessionId();
+  public int getGroupSize();
+  public void setGroupSize(int) throws wt.util.WTPropertyVetoException;
+  public java.lang.Object getFetchInfo();
+  public wt.fc.PagingQueryResult();
+  public wt.fc.PagingQueryResult(wt.fc.PagingSession, wt.query.PagingSessionSpec);
+  public wt.fc.PagingQueryResult(wt.fc.PagingSession, wt.query.PagingSessionSpec, java.lang.Object);
+}
+
+Compiled from "PagingQueueDriver.java"
+public class wt.fc.PagingQueueDriver implements java.io.Serializable {
+  public wt.fc.PagingQueueDriver();
+  public static void initialize(wt.queue.WtQueue) throws wt.util.WTException;
+}
+
+Compiled from "PagingResultProcessor.java"
+public interface wt.fc.PagingResultProcessor extends wt.fc.ResultProcessor {
+  public abstract wt.fc.PagingQueryResult getPagingQueryResult();
+  public abstract void setPagingQueryResult(wt.fc.PagingQueryResult);
+}
+
+Compiled from "_PagingSession.java"
+public abstract class wt.fc._PagingSession extends wt.fc.WTObject implements java.io.Externalizable {
+  public static final java.lang.String TOTAL_COUNT;
+  public static final java.lang.String CREATOR;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._PagingSession();
+  public int getTotalCount();
+  public void setTotalCount(int);
+  public wt.org.WTPrincipalReference getCreator();
+  public void setCreator(wt.org.WTPrincipalReference);
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PagingSession.java"
+public class wt.fc.PagingSession extends wt.fc._PagingSession {
+  public wt.fc.PagingSession();
+  public long getSessionId();
+  public static wt.fc.PagingSession newPagingSession() throws wt.util.WTException;
+}
+
+Compiled from "PagingSessionHelper.java"
+public class wt.fc.PagingSessionHelper implements wt.method.RemoteAccess {
+  public wt.fc.PagingSessionHelper();
+  public static wt.fc.PagingQueryResult openPagingSession(int, int, wt.pds.StatementSpec) throws wt.util.WTException;
+  public static wt.fc.PagingQueryResult openPagingSession(int, int, wt.fc.Persistable, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public static wt.fc.PagingQueryResult openPagingSession(int, int, wt.fc.Persistable, java.lang.String, wt.query.QuerySpec, boolean) throws wt.util.WTException;
+  public static wt.fc.PagingQueryResult fetchPagingSession(int, int, long) throws wt.util.WTException;
+  public static void closePagingSession(wt.fc.PagingSession) throws wt.util.WTException;
+  public static void closePagingSession(long) throws wt.util.WTException;
+  public static wt.fc.PagingQueryResult openPagingSession(int, int, wt.pds.StatementSpec, int) throws wt.util.WTException;
+  public static int getTotalCount(long) throws wt.util.WTException;
+  public static wt.fc.PagingQueryResult openPagingSession(int, int, wt.pds.StatementSpec, int, boolean) throws wt.util.WTException;
+  public static wt.fc.PagingQueryResult openPagingSession(int, int, wt.pds.StatementSpec, boolean) throws wt.util.WTException;
+  public static int getOffset(long, wt.fc.ObjectIdentifier[], int, boolean) throws wt.util.WTException;
+  public static void extendTimeout(long) throws wt.util.WTException;
+  public static boolean waitForPagingSessionValid(long, int, int) throws wt.util.WTException;
+}
+
+Compiled from "_Persistable.java"
+public interface wt.fc._Persistable extends wt.fc.ObjectMappable {
+  public static final java.lang.String PERSIST_INFO;
+  public abstract wt.fc.PersistInfo getPersistInfo();
+  public abstract void setPersistInfo(wt.fc.PersistInfo);
+}
+
+Compiled from "Persistable.java"
+public interface wt.fc.Persistable extends wt.fc._Persistable {
+  public static final java.lang.String IDENTITY;
+  public static final java.lang.String TYPE;
+  public abstract java.lang.String getIdentity();
+  public abstract java.lang.String getType();
+  public abstract void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "PersistenceHelper.java"
+public class wt.fc.PersistenceHelper implements java.io.Serializable {
+  public static final wt.fc.PersistenceManager manager;
+  public static final java.lang.String DB_ENCODING;
+  public static final int DB_MAX_BYTES_PER_CHAR;
+  public static final int DB_MAX_SQL_STRING_SIZE;
+  public static final int NAVIGATE_RESULT_ROLE_INDEX;
+  public static final int NAVIGATE_RESULT_LINK_INDEX;
+  public wt.fc.PersistenceHelper();
+  public static java.sql.Timestamp getCreateStamp(wt.fc.Persistable);
+  public static java.sql.Timestamp getModifyStamp(wt.fc.Persistable);
+  public static wt.fc.ObjectIdentifier getObjectIdentifier(wt.fc.Persistable);
+  public static boolean isDeleted(wt.fc.Persistable);
+  public static boolean isEquivalent(wt.fc.Persistable, wt.fc.Persistable);
+  public static boolean isPersistent(wt.fc.Persistable);
+  public static boolean isPersistent(java.lang.Object);
+  public static void makeNonPersistent(wt.fc.Persistable);
+  public static wt.query.SearchCondition getUnassignedOidSearchCondition(java.lang.Class) throws wt.query.QueryException;
+  public static wt.fc.QueryResult getUnassignedObjects() throws wt.query.QueryException, wt.util.WTException;
+  public static wt.query.NavigateSpec buildForeignKeyNavigateSpec(java.lang.Object, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public static wt.query.NavigateSpec buildNavigateSpec(java.lang.Object, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public static wt.fc.QueryResult navigate(java.lang.Object, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public static boolean isVerified(wt.fc.Persistable);
+  public static void setVerified(wt.fc.Persistable, boolean) throws wt.util.WTException, wt.util.WTPropertyVetoException;
+  public static wt.fc.collections.WTList navigateToOtherSideObjectList(java.lang.Object, java.lang.String, java.lang.Class) throws wt.util.WTException;
+  public static boolean checkStoredLength(java.lang.String, int);
+  public static boolean checkStoredLength(java.lang.String, int, boolean);
+  public static java.lang.String truncateStoredLength(java.lang.String, int);
+  public static int getStoredLength(java.lang.Object, java.lang.String);
+  public static java.lang.String truncateStoredLength(java.lang.Object, java.lang.String, int);
+  public static boolean equals(wt.fc.Persistable, java.lang.Object);
+  public static int hashCode(wt.fc.Persistable);
+  public static java.lang.String getMappedClassname(java.lang.String);
+  public static java.lang.Class getClass(java.lang.String);
+}
+
+Compiled from "PersistenceManager.java"
+public interface wt.fc.PersistenceManager {
+  public abstract wt.fc.Persistable delete(wt.fc.Persistable) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult find(wt.query.QuerySpec) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult find(java.lang.Class, wt.fc.Persistable, java.lang.String, wt.fc.Persistable) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult find(java.lang.Class, wt.fc.ObjectIdentifier, java.lang.String, wt.fc.ObjectIdentifier) throws wt.util.WTException, wt.fc.InvalidRoleException;
+  public abstract java.io.InputStream getLob(wt.fc.LobLocator) throws wt.util.WTException;
+  public abstract wt.fc.Persistable modify(wt.fc.Persistable) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult navigate(wt.fc.Persistable, java.lang.String, java.lang.Class) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult navigate(wt.fc.Persistable, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult navigate(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult navigate(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec, boolean) throws wt.util.WTException;
+  public abstract wt.fc.Persistable refresh(wt.fc.Persistable, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract wt.fc.Persistable refresh(wt.fc.Persistable) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract wt.fc.Persistable refresh(wt.fc.ObjectIdentifier) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract wt.fc.Persistable save(wt.fc.Persistable) throws wt.util.WTException;
+  public abstract wt.fc.Persistable store(wt.fc.Persistable) throws wt.util.WTException;
+  public abstract wt.fc.Persistable modify(wt.fc.Persistable, java.lang.String, wt.fc.ObjectMappable) throws wt.util.WTException;
+  public abstract wt.fc.Persistable prepareForModification(wt.fc.Persistable) throws wt.fc.ModificationNotAllowedException, wt.fc.ObjectNoLongerExistsException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public abstract java.lang.String getNextSequence(java.lang.String) throws wt.util.WTException;
+  public abstract wt.fc.Persistable prepareForView(wt.fc.Persistable) throws wt.fc.ObjectNoLongerExistsException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public abstract void inflate(wt.fc.QueryResult, java.util.Vector) throws wt.util.WTException;
+  public abstract wt.fc.Persistable prepareForModification(wt.fc.WTReference) throws wt.fc.ModificationNotAllowedException, wt.fc.ObjectNoLongerExistsException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public abstract wt.fc.Persistable prepareForView(wt.fc.WTReference) throws wt.fc.ObjectNoLongerExistsException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public abstract wt.fc.QueryResult find(wt.pds.StatementSpec) throws wt.util.WTException;
+  public abstract wt.fc.Persistable refresh(wt.fc.Persistable, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract wt.fc.ResultProcessor find(wt.pds.StatementSpec, wt.fc.ResultProcessor) throws wt.util.WTException;
+  public abstract wt.fc.Persistable refresh(wt.fc.Persistable, boolean, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract wt.fc.Persistable lockAndRefresh(wt.fc.Persistable) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection store(wt.fc.collections.WTCollection, wt.fc.WTCollectionExceptionHandler) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection modify(wt.fc.collections.WTCollection, wt.fc.WTCollectionExceptionHandler) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTSet delete(wt.fc.collections.WTSet) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection prepareForModification(wt.fc.collections.WTCollection) throws wt.fc.ModificationNotAllowedException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection save(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract java.lang.String getNextSequence(java.lang.Class) throws wt.util.WTException;
+  public abstract java.lang.String getNextSequence(java.lang.Class, java.lang.String) throws wt.util.WTException;
+  public abstract java.lang.Long getSequenceIncrement(java.lang.Class, java.lang.String) throws wt.util.WTException;
+  public abstract java.lang.Long getSequenceIncrement(java.lang.Class) throws wt.util.WTException;
+  public abstract java.lang.String getCurrentSequence(java.lang.Class, java.lang.String) throws wt.util.WTException;
+  public abstract java.lang.String getCurrentSequence(java.lang.Class) throws wt.util.WTException;
+  public abstract wt.fc.Persistable refresh(wt.fc.ObjectIdentifier, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract wt.fc.collections.WTCollection store(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTCollection modify(wt.fc.collections.WTCollection) throws wt.util.WTException;
+}
+
+Compiled from "PersistenceManagerEvent.java"
+public class wt.fc.PersistenceManagerEvent extends wt.events.KeyedEvent {
+  public static final java.lang.String PRE_STORE;
+  public static final java.lang.String POST_STORE;
+  public static final java.lang.String PRE_MODIFY;
+  public static final java.lang.String POST_MODIFY;
+  public static final java.lang.String PREPARE_FOR_MODIFICATION;
+  public static final java.lang.String PREPARE_FOR_VIEW;
+  public static final java.lang.String UPDATE;
+  public static final java.lang.String PRE_REMOVE;
+  public static final java.lang.String REMOVE;
+  public static final java.lang.String PRE_DELETE;
+  public static final java.lang.String POST_DELETE;
+  public static final java.lang.String CLEANUP_LINK;
+  public static final java.lang.String COPY_LINK;
+  public static final java.lang.String INFLATE_RESULT;
+  public static final java.lang.String INSERT;
+  public static final java.lang.String PRE_MULTI_DELETE;
+  public static final java.lang.String POST_MULTI_DELETE;
+  public static final java.lang.String PRE_INSERT;
+  public java.util.Vector getDisplayAttributes();
+  public wt.fc.Link getAssociatedLink();
+  public java.lang.Object getResultContainer();
+  public wt.fc.PersistenceManagerEvent(java.lang.String, java.lang.Object);
+  public wt.fc.PersistenceManagerEvent(java.lang.String, java.lang.Object, java.lang.Object);
+  public wt.fc.PersistenceManagerEvent(java.lang.String, wt.fc.Persistable, wt.fc.Link);
+  public static java.lang.String generateEventKey(java.lang.String);
+  public wt.fc.Persistable getTarget();
+  public wt.fc.QueryResult getQueryResult();
+  public wt.fc.PersistenceManagerEvent(java.lang.String, java.lang.Object[]);
+  public java.lang.Object[] getOperableObjectArray();
+  public wt.events.KeyedEvent[] toSingleObjectEvents() throws wt.util.WTException;
+  public wt.events.KeyedEvent toMultiObjectEvent();
+}
+
+Compiled from "PersistenceManagerSvr.java"
+public interface wt.fc.PersistenceManagerSvr {
+  public abstract wt.fc.QueryResult expand(wt.fc.Persistable, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult expand(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec, boolean) throws wt.util.WTException;
+  public abstract void insert(wt.fc.Persistable) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult query(wt.query.QuerySpec) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult query(java.lang.Class, wt.fc.Persistable, java.lang.String, wt.fc.Persistable) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult query(java.lang.Class, wt.fc.ObjectIdentifier, java.lang.String, wt.fc.ObjectIdentifier) throws wt.util.WTException, wt.fc.InvalidRoleException;
+  public abstract void remove(wt.fc.Persistable) throws wt.util.WTException;
+  public abstract wt.fc.Persistable restore(wt.fc.Persistable) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract wt.fc.Persistable restore(wt.fc.ObjectIdentifier) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract wt.fc.Persistable restore(wt.fc.ObjectIdentifier, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract void update(wt.fc.Persistable) throws wt.util.WTException;
+  public abstract void update(wt.fc.Persistable, boolean) throws wt.util.WTException;
+  public abstract void update(wt.fc.Persistable, java.lang.String, wt.fc.ObjectMappable) throws wt.util.WTException;
+  public abstract void updateLob(wt.fc.Persistable, wt.fc.LobLocator, java.io.InputStream, long, boolean) throws wt.util.WTException;
+  public abstract long updateLob(wt.fc.Persistable, wt.fc.LobLocator, java.io.InputStream, boolean) throws wt.util.WTException;
+  public abstract void lock(wt.fc.Persistable) throws wt.util.WTException;
+  public abstract void lock(wt.fc.Persistable, boolean) throws wt.util.WTException;
+  public abstract void lock(wt.fc.Persistable, int, int) throws wt.util.WTException;
+  public abstract wt.fc.BinaryLink copyLink(wt.fc.BinaryLink, wt.fc.Persistable, java.lang.String, wt.fc.Persistable) throws wt.util.WTException, wt.fc.InvalidRoleException;
+  public abstract wt.fc.QueryResult query(wt.pds.StatementSpec) throws wt.util.WTException;
+  public abstract wt.fc.Persistable restore(wt.fc.Persistable, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract void insert(wt.fc.Persistable, java.sql.Timestamp, java.sql.Timestamp) throws wt.util.WTException;
+  public abstract wt.fc.Persistable store(wt.fc.Persistable, java.sql.Timestamp, java.sql.Timestamp) throws wt.util.WTException;
+  public abstract void query(wt.pds.StatementSpec, wt.fc.ResultProcessor) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult query(wt.pds.StatementSpec, wt.pds.AccessControllerProcessor) throws wt.util.WTException;
+  public abstract void lock(java.lang.Object) throws wt.util.WTException;
+  public abstract void lock(java.lang.Object, boolean) throws wt.util.WTException;
+  public abstract wt.fc.Persistable restore(wt.fc.Persistable, boolean, boolean, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract int execute(wt.fc.batch.BatchSpec) throws wt.util.WTException;
+  public abstract void insert(wt.fc.collections.WTCollection, wt.fc.WTCollectionExceptionHandler) throws wt.util.WTException;
+  public abstract void update(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract void remove(wt.fc.collections.WTSet) throws wt.util.WTException;
+  public abstract wt.fc.collections.WTValuedHashMap copyLink(wt.fc.collections.WTValuedHashMap) throws wt.util.WTException;
+  public abstract void update(wt.fc.collections.WTCollection, boolean, wt.fc.WTCollectionExceptionHandler) throws wt.util.WTException;
+  public abstract wt.fc.Persistable restore(wt.fc.ObjectIdentifier, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public abstract void query(wt.pds.StatementSpec, wt.pds.AccessControllerProcessor, wt.fc.ResultProcessor) throws wt.util.WTException;
+  public abstract void insert(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public abstract void update(wt.fc.collections.WTCollection, boolean) throws wt.util.WTException;
+}
+
+Compiled from "PersistenceServerHelper.java"
+public class wt.fc.PersistenceServerHelper {
+  public static final java.lang.String REFERENTIAL_INTEGRITY_DIRECTIVE_KEY;
+  public static final wt.fc.PersistenceManagerSvr manager;
+  public static final java.lang.String FC_LOGGER_NAME;
+  public static final java.lang.String REFERENTIAL_INTEGRITY_LOGGER_NAME;
+  public static final java.lang.String VERIFICATION_LOGGER_NAME;
+  public static final java.lang.Object NULL_OBJECT_KEY;
+  public wt.fc.PersistenceServerHelper();
+  public static wt.fc.Persistable getAccessControlledObject(wt.fc.WTReference, boolean, boolean) throws wt.util.WTException;
+  public static wt.fc.BinaryLink newCopyLink(wt.fc.BinaryLink, wt.fc.Persistable, java.lang.String, wt.fc.Persistable) throws wt.util.WTException;
+  public static wt.fc.collections.WTValuedHashMap buildCopyLinkMap(wt.fc.collections.WTList, wt.fc.collections.WTList, java.util.List, wt.fc.collections.WTList) throws wt.util.WTException;
+  public static wt.fc.QueryResult expand(java.lang.Object, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public static java.util.Map expand(wt.fc.collections.WTCollection, java.lang.String, java.lang.Class) throws wt.util.WTException;
+  public static java.util.Map expand(wt.fc.collections.WTCollection, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public static wt.fc.manifest.Manifest getGlobalTransactionManifest(java.lang.Object) throws wt.util.WTException;
+  public static void insert(wt.fc.collections.WTCollection, java.util.Map, java.util.Map) throws wt.util.WTException;
+  public static void store(wt.fc.collections.WTCollection, java.util.Map, java.util.Map) throws wt.util.WTException;
+  public static void copyLinks(java.util.Map, java.lang.String, wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public static wt.fc.collections.WTValuedMap appendCopyLinkMap(wt.fc.collections.WTValuedMap, java.util.Map, java.lang.String, wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public static void update(wt.fc.Persistable) throws wt.util.WTException;
+  public static void update(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public static void update(wt.fc.collections.WTCollection, java.util.Map<wt.fc.Persistable, java.sql.Timestamp>) throws wt.util.WTException;
+  public static void modify(wt.fc.collections.WTCollection, java.util.Map<wt.fc.Persistable, java.sql.Timestamp>) throws wt.util.WTException;
+  public static boolean isPersistedInTransaction(wt.fc.ObjectIdentifier) throws wt.util.WTException;
+  public static boolean isPersistedInTransaction(wt.fc.ObjectIdentifier, boolean) throws wt.util.WTException;
+  public static java.util.Map verifyAttributes(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public static java.util.Map verifyAttributes(wt.fc.Persistable) throws wt.util.WTException;
+  public static java.util.Map verifyAttributes(wt.fc.Persistable, wt.fc.Persistable) throws wt.util.WTException;
+  public static wt.fc.collections.WTList expandToOtherSideObjectList(java.lang.Object, java.lang.String, java.lang.Class) throws wt.util.WTException;
+  public static wt.query.QuerySpec buildLinkRoleQuerySpec(java.lang.Object, java.lang.String, java.lang.Class) throws wt.util.WTException;
+}
+
+Compiled from "_PersistentReference.java"
+public abstract class wt.fc._PersistentReference implements wt.fc.WTReference,java.io.Externalizable {
+  public static final java.lang.String KEY;
+  public static final java.lang.String OBJECT;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._PersistentReference();
+  public wt.fc.QueryKey getKey();
+  public void setKey(wt.fc.QueryKey);
+  public wt.fc.Persistable getObject() throws wt.util.WTRuntimeException;
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PersistentReference.java"
+public final class wt.fc.PersistentReference extends wt.fc._PersistentReference {
+  public wt.fc.PersistentReference();
+  public java.lang.String toString();
+  public wt.fc.Persistable getObject() throws wt.util.WTRuntimeException;
+  public static wt.fc.PersistentReference newPersistentReference(wt.fc.WTReference) throws wt.util.WTException;
+  public static wt.fc.PersistentReference newPersistentReference(wt.fc.Persistable) throws wt.util.WTException;
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void refresh() throws wt.util.WTException;
+  public boolean references(wt.fc.Persistable);
+  public java.lang.Class getReferencedClass();
+  public void setKey(wt.fc.QueryKey);
+}
+
+Compiled from "PersistentReferenceQueryStringDelegate.java"
+public class wt.fc.PersistentReferenceQueryStringDelegate implements wt.fc.QueryStringDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc.PersistentReferenceQueryStringDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.WTReference getReference(java.lang.String) throws wt.util.WTException;
+  public java.lang.String getReferenceString(wt.fc.WTReference) throws wt.util.WTException;
+}
+
+Compiled from "_PersistInfo.java"
+public abstract class wt.fc._PersistInfo implements wt.fc.ObjectMappable,java.io.Externalizable {
+  public static final java.lang.String CREATE_STAMP;
+  public static final java.lang.String MODIFY_STAMP;
+  public static final java.lang.String UPDATE_STAMP;
+  public static final java.lang.String UPDATE_COUNT;
+  public static final java.lang.String MARK_FOR_DELETE;
+  public static final java.lang.String IS_DELETED;
+  public static final java.lang.String IS_PERSISTED;
+  public static final java.lang.String VERIFIED;
+  public static final java.lang.String OBJECT_IDENTIFIER;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._PersistInfo();
+  public java.sql.Timestamp getCreateStamp();
+  public void setCreateStamp(java.sql.Timestamp);
+  public java.sql.Timestamp getModifyStamp();
+  public void setModifyStamp(java.sql.Timestamp);
+  public java.sql.Timestamp getUpdateStamp();
+  public void setUpdateStamp(java.sql.Timestamp);
+  public int getUpdateCount();
+  public void setUpdateCount(int);
+  public long getMarkForDelete();
+  public void setMarkForDelete(long);
+  public boolean isVerified();
+  public void setVerified(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.fc.ObjectIdentifier getObjectIdentifier();
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "PersistInfo.java"
+public final class wt.fc.PersistInfo extends wt.fc._PersistInfo {
+  public static boolean persistRmiWrite;
+  public static boolean persistRmiRead;
+  public static boolean persistIfcWrite;
+  public static boolean persistIfcRead;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static wt.fc.PersistInfo newPersistInfo() throws wt.util.WTException;
+  public static wt.fc.PersistInfo newPersistInfo(wt.fc.ObjectIdentifier) throws wt.util.WTException;
+  public void refresh(wt.pds.PersistentRetrieveIfc, java.lang.String) throws java.sql.SQLException;
+  public void makeDeleted();
+  public boolean isDeleted();
+  public void makePersisted();
+  public void makeNonPersistent();
+  public boolean isPersisted();
+  public wt.fc.PersistInfo();
+  public wt.fc.PersistInfo(wt.fc.ObjectIdentifier);
+  public long getLastReadCheckedPrincipal();
+  public void setLastReadCheckedPrincipal(long);
+}
+
+Compiled from "_QueryKey.java"
+public interface wt.fc._QueryKey extends wt.fc.ObjectMappable {
+  public static final java.lang.String CLASSNAME;
+  public abstract java.lang.String getClassname();
+  public abstract void setClassname(java.lang.String);
+}
+
+Compiled from "QueryKey.java"
+public interface wt.fc.QueryKey extends wt.fc._QueryKey {
+  public abstract boolean equals(java.lang.Object);
+  public abstract int hashCode();
+  public abstract wt.query.QuerySpec appendKeyCriteria(wt.query.QuerySpec) throws wt.util.WTException;
+}
+
+Compiled from "QueryResult.java"
+public class wt.fc.QueryResult implements java.util.Enumeration,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.QueryResult();
+  public wt.fc.QueryResult(wt.fc.ObjectVectorIfc);
+  public int size();
+  public java.util.Enumeration reset();
+  public java.util.Enumeration getEnumeration();
+  public boolean hasMoreElements();
+  public java.lang.Object nextElement();
+  public wt.fc.ObjectVectorIfc getObjectVectorIfc();
+  public wt.fc.ObjectVector getObjectVector();
+  public void appendObjectVector(wt.fc.ObjectVector);
+  public void append(wt.fc.ObjectVectorIfc);
+}
+
+Compiled from "QueryStringDelegate.java"
+public interface wt.fc.QueryStringDelegate {
+  public abstract wt.fc.WTReference getReference(java.lang.String) throws wt.util.WTException;
+  public abstract java.lang.String getReferenceString(wt.fc.WTReference) throws wt.util.WTException;
+}
+
+Compiled from "QueryStringDelegateFactory.java"
+public class wt.fc.QueryStringDelegateFactory implements wt.services.applicationcontext.ApplicationContextChild,java.io.Externalizable {
+  public static final java.lang.String SEPARATOR;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.QueryStringDelegate getDelegate(wt.fc.WTReference);
+  public wt.fc.QueryStringDelegateFactory() throws wt.services.applicationcontext.implementation.UnableToLoadServiceProperties;
+  public wt.fc.QueryStringDelegate getDelegate(java.lang.String);
+  public java.lang.String getReferenceStringType(java.lang.String);
+  public wt.services.applicationcontext.ApplicationContext getApplicationContext();
+  public void setApplicationContext(wt.services.applicationcontext.ApplicationContext) throws wt.util.WTPropertyVetoException;
+  public wt.services.applicationcontext.ApplicationContextServices getApplContextServices();
+}
+
+Compiled from "_RawObject.java"
+public abstract class wt.fc._RawObject implements wt.fc.DatastoreStruct {
+  public static final java.lang.String BLOB_DATA;
+  public static final java.lang.String BLOB_LENGTH;
+  public wt.fc._RawObject();
+  public java.lang.Object getBlobData();
+  public void setBlobData(java.lang.Object);
+  public long getBlobLength();
+  public void setBlobLength(long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "RawObject.java"
+public class wt.fc.RawObject extends wt.fc._RawObject {
+  public wt.fc.RawObject();
+  public static wt.fc.RawObject newRawObject() throws wt.util.WTException;
+}
+
+Compiled from "_RawObjectList.java"
+public abstract class wt.fc._RawObjectList implements wt.fc.DatastoreArray {
+  public wt.fc._RawObjectList();
+}
+
+Compiled from "RawObjectList.java"
+public class wt.fc.RawObjectList extends wt.fc._RawObjectList {
+  public wt.fc.RawObjectList();
+}
+
+Compiled from "ReferenceDelegate.java"
+public interface wt.fc.ReferenceDelegate {
+  public abstract wt.fc.WTReference getReference(wt.fc.Persistable) throws wt.util.WTException;
+}
+
+Compiled from "ReferenceDelegateFactory.java"
+public class wt.fc.ReferenceDelegateFactory implements wt.services.applicationcontext.ApplicationContextChild,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.ReferenceDelegate getDelegate(wt.fc.Persistable);
+  public wt.fc.ReferenceDelegateFactory() throws wt.services.applicationcontext.implementation.UnableToLoadServiceProperties;
+  public wt.services.applicationcontext.ApplicationContext getApplicationContext();
+  public void setApplicationContext(wt.services.applicationcontext.ApplicationContext) throws wt.util.WTPropertyVetoException;
+  public wt.services.applicationcontext.ApplicationContextServices getApplContextServices();
+}
+
+Compiled from "ReferenceFactory.java"
+public class wt.fc.ReferenceFactory implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.WTReference getReference(wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.WTReference getReference(java.lang.String) throws wt.util.WTException;
+  public wt.fc.ReferenceFactory();
+  public java.lang.String getQueryString(wt.fc.WTReference) throws wt.util.WTException;
+  public java.lang.String getQueryString(wt.fc.Persistable) throws wt.util.WTException;
+  public java.lang.String getReferenceString(wt.fc.WTReference) throws wt.util.WTException;
+  public java.lang.String getReferenceString(wt.fc.Persistable) throws wt.util.WTException;
+}
+
+Compiled from "ReferenceResolver.java"
+public final class wt.fc.ReferenceResolver {
+  public static final java.util.Map DEFAULT_OVERRIDES;
+  public wt.fc.ReferenceResolver(java.lang.Class);
+  public wt.fc.ReferenceResolver(java.lang.Class, java.util.Map);
+  public wt.fc.WTReference getReference(wt.fc.Persistable);
+  public wt.fc.WTReference getReference(wt.fc.QueryKey);
+  public java.lang.Class getReferenceClass(java.lang.Class);
+}
+
+Compiled from "ReferenceUtils.java"
+public final class wt.fc.ReferenceUtils {
+  public wt.fc.ReferenceUtils();
+  public static wt.fc.Inflator getInflator();
+}
+
+Compiled from "ReferentialIntegrityException.java"
+public class wt.fc.ReferentialIntegrityException extends wt.pom.PersistenceException {
+  public wt.fc.ReferentialIntegrityException(wt.fc.collections.WTKeyedMap);
+  public wt.fc.collections.WTKeyedMap getLinkMap();
+}
+
+Compiled from "ReferentialIntegrityExceptionHandler.java"
+public interface wt.fc.ReferentialIntegrityExceptionHandler {
+  public static final java.lang.String DEFAULT_SELECTOR;
+  public abstract int buildMessage(wt.fc.collections.WTValuedMap, java.lang.Object[], int) throws wt.util.WTException;
+}
+
+Compiled from "ResultProcessorAdapter.java"
+public abstract class wt.fc.ResultProcessorAdapter implements wt.fc.PagingResultProcessor {
+  public wt.fc.ResultProcessorAdapter();
+  public int size();
+  public wt.fc.PagingQueryResult getPagingQueryResult();
+  public void setPagingQueryResult(wt.fc.PagingQueryResult);
+}
+
+Compiled from "ResultProcessor.java"
+public interface wt.fc.ResultProcessor {
+  public abstract void addElement(java.lang.Object) throws wt.util.WTException;
+  public abstract int size();
+}
+
+Compiled from "ResultProcessorLimitException.java"
+public class wt.fc.ResultProcessorLimitException extends wt.pds.PartialResultException {
+  public wt.fc.ResultProcessorLimitException();
+  public wt.fc.ResultProcessorLimitException(int);
+}
+
+Compiled from "RoleABinaryLinkVerifier.java"
+public class wt.fc.RoleABinaryLinkVerifier extends wt.fc.AbstractBinaryLinkVerifier {
+  public wt.fc.RoleABinaryLinkVerifier();
+}
+
+Compiled from "RoleAOwnerReferentialIntegrityExceptionHandler.java"
+public class wt.fc.RoleAOwnerReferentialIntegrityExceptionHandler extends wt.fc.StandardReferentialIntegrityExceptionHandler {
+  public wt.fc.RoleAOwnerReferentialIntegrityExceptionHandler();
+}
+
+Compiled from "RoleBBinaryLinkVerifier.java"
+public class wt.fc.RoleBBinaryLinkVerifier extends wt.fc.AbstractBinaryLinkVerifier {
+  public wt.fc.RoleBBinaryLinkVerifier();
+}
+
+Compiled from "_RowObject.java"
+public abstract class wt.fc._RowObject extends wt.fc.AbstractDatastoreStruct {
+  public static final java.lang.String TABLE_NAME;
+  public static final java.lang.String ID;
+  public wt.fc._RowObject();
+  public java.lang.String getTableName();
+  public void setTableName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public long getId();
+  public void setId(long) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "RowObject.java"
+public class wt.fc.RowObject extends wt.fc._RowObject {
+  public wt.fc.RowObject();
+  public static wt.fc.RowObject newRowObject(java.lang.String, long) throws wt.util.WTPropertyVetoException;
+  public static wt.fc.RowObject newRowObject() throws wt.util.WTException;
+}
+
+Compiled from "_RowObjectList.java"
+public abstract class wt.fc._RowObjectList extends wt.fc.AbstractDatastoreArray implements wt.fc.DatastoreArray {
+  public wt.fc._RowObjectList();
+}
+
+Compiled from "RowObjectList.java"
+public class wt.fc.RowObjectList extends wt.fc._RowObjectList {
+  public wt.fc.RowObjectList();
+}
+
+Compiled from "_SemanticKey.java"
+public abstract class wt.fc._SemanticKey extends wt.fc.WTObject implements java.io.Externalizable {
+  public static final java.lang.String KEY;
+  public static final java.lang.String UNIQUELY_IDENTIFIED;
+  public static final java.lang.String UNIQUELY_IDENTIFIED_REFERENCE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._SemanticKey();
+  public wt.fc.UniquelyIdentified getUniquelyIdentified();
+  public wt.fc.ObjectReference getUniquelyIdentifiedReference();
+  public void setUniquelyIdentified(wt.fc.UniquelyIdentified) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setUniquelyIdentifiedReference(wt.fc.ObjectReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "SemanticKey.java"
+public class wt.fc.SemanticKey extends wt.fc._SemanticKey {
+  public wt.fc.SemanticKey();
+  public static wt.fc.SemanticKey newSemanticKey(java.lang.String) throws wt.util.WTException;
+  public java.lang.String toString();
+}
+
+Compiled from "SequencePool.java"
+public class wt.fc.SequencePool {
+  public wt.fc.SequencePool(java.lang.Class) throws wt.util.WTException;
+  public synchronized long next() throws wt.util.WTException;
+  public synchronized long[] next(int) throws wt.util.WTException;
+}
+
+Compiled from "SimpleLinkRoleIndicator.java"
+class wt.fc.SimpleLinkRoleIndicator implements wt.fc.LinkRoleIndicator,java.io.Serializable {
+  public wt.fc.SimpleLinkRoleIndicator(boolean);
+  public boolean isOtherSideRoleA(wt.fc.BinaryLink);
+}
+
+Compiled from "SourceLinkMapResultProcessor.java"
+public class wt.fc.SourceLinkMapResultProcessor implements wt.fc.ResultProcessor,java.io.Serializable {
+  public java.util.Map getTargetMap();
+  public void setTargetMap(java.util.Map) throws wt.util.WTPropertyVetoException;
+  public wt.fc.collections.WTCollection getSource();
+  public void setSource(wt.fc.collections.WTCollection) throws wt.util.WTPropertyVetoException;
+  public boolean isSourceRoleA();
+  public void setSourceRoleA(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.fc.SourceLinkMapResultProcessor();
+  public wt.fc.SourceLinkMapResultProcessor(wt.fc.collections.WTCollection, java.lang.String, java.lang.Class) throws wt.util.WTException;
+  public void addElement(java.lang.Object) throws wt.util.WTException;
+  public int size();
+}
+
+Compiled from "StandardIdentityService.java"
+public class wt.fc.StandardIdentityService extends wt.services.StandardManager implements wt.fc.IdentityService,java.io.Serializable {
+  public wt.fc.StandardIdentityService();
+  public java.lang.String getConceptualClassname();
+  public void registerEvents(wt.services.ManagerService);
+  public static wt.fc.StandardIdentityService newStandardIdentityService() throws wt.util.WTException;
+  public wt.fc.Identified changeIdentity(wt.fc.Identified, wt.fc.IdentificationObject) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection changeIdentities(wt.fc.collections.WTKeyedMap) throws wt.util.WTException;
+  public wt.fc.QueryResult getHistory(java.lang.String[], java.sql.Timestamp, java.sql.Timestamp) throws wt.util.WTException;
+  public wt.fc.QueryResult getHistory(java.lang.String[], wt.fc.ObjectReference) throws wt.util.WTException;
+  public java.lang.String[] getIdentificationAttributesName(wt.fc.Identified, boolean) throws wt.util.WTException;
+  public java.util.Map<wt.access.AccessPermission, wt.fc.collections.WTCollection> getPermissionMap(java.util.Map<wt.fc.IdentityChangeHistory, wt.access.AccessPermission>) throws wt.util.WTException;
+  public java.util.Map<wt.fc.IdentityChangeHistory, wt.access.AccessPermission> findChanges(wt.fc.collections.WTKeyedMap, wt.fc.collections.WTList) throws wt.util.WTException;
+}
+
+Compiled from "StandardPersistenceManager.java"
+public class wt.fc.StandardPersistenceManager extends wt.services.StandardManager implements wt.fc.PersistenceManager,wt.fc.PersistenceManagerSvr,java.io.Serializable {
+  public wt.fc.StandardPersistenceManager();
+  public java.lang.String getConceptualClassname();
+  public void registerEvents(wt.services.ManagerService);
+  public static wt.fc.StandardPersistenceManager newStandardPersistenceManager() throws wt.util.WTException;
+  public wt.fc.Persistable delete(wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.QueryResult find(wt.query.QuerySpec) throws wt.util.WTException;
+  public wt.fc.QueryResult find(java.lang.Class, wt.fc.Persistable, java.lang.String, wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.QueryResult find(java.lang.Class, wt.fc.ObjectIdentifier, java.lang.String, wt.fc.ObjectIdentifier) throws wt.util.WTException, wt.fc.InvalidRoleException;
+  public java.io.InputStream getLob(wt.fc.LobLocator) throws wt.util.WTException;
+  public wt.fc.Persistable modify(wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.QueryResult navigate(wt.fc.Persistable, java.lang.String, java.lang.Class) throws wt.util.WTException;
+  public wt.fc.QueryResult navigate(wt.fc.Persistable, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public wt.fc.QueryResult navigate(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec) throws wt.util.WTException;
+  public wt.fc.QueryResult navigate(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec, boolean) throws wt.util.WTException;
+  public wt.fc.Persistable refresh(wt.fc.Persistable, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public wt.fc.Persistable refresh(wt.fc.Persistable) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public wt.fc.Persistable refresh(wt.fc.ObjectIdentifier) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public wt.fc.Persistable save(wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.Persistable store(wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.Persistable modify(wt.fc.Persistable, java.lang.String, wt.fc.ObjectMappable) throws wt.util.WTException;
+  public wt.fc.Persistable prepareForModification(wt.fc.Persistable) throws wt.fc.ModificationNotAllowedException, wt.fc.ObjectNoLongerExistsException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public java.lang.String getNextSequence(java.lang.String) throws wt.util.WTException;
+  public wt.fc.Persistable prepareForView(wt.fc.Persistable) throws wt.fc.ObjectNoLongerExistsException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public void inflate(wt.fc.QueryResult, java.util.Vector) throws wt.util.WTException;
+  public wt.fc.Persistable prepareForModification(wt.fc.WTReference) throws wt.fc.ModificationNotAllowedException, wt.fc.ObjectNoLongerExistsException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public wt.fc.Persistable prepareForView(wt.fc.WTReference) throws wt.fc.ObjectNoLongerExistsException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public wt.fc.QueryResult find(wt.pds.StatementSpec) throws wt.util.WTException;
+  public wt.fc.Persistable refresh(wt.fc.Persistable, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public wt.fc.ResultProcessor find(wt.pds.StatementSpec, wt.fc.ResultProcessor) throws wt.util.WTException;
+  public wt.fc.Persistable refresh(wt.fc.Persistable, boolean, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public wt.fc.Persistable lockAndRefresh(wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection store(wt.fc.collections.WTCollection, wt.fc.WTCollectionExceptionHandler) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection modify(wt.fc.collections.WTCollection, wt.fc.WTCollectionExceptionHandler) throws wt.util.WTException;
+  public wt.fc.collections.WTSet delete(wt.fc.collections.WTSet) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection prepareForModification(wt.fc.collections.WTCollection) throws wt.fc.ModificationNotAllowedException, wt.access.NotAuthorizedException, wt.util.WTException;
+  public wt.fc.collections.WTCollection save(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public java.lang.String getNextSequence(java.lang.Class) throws wt.util.WTException;
+  public java.lang.String getNextSequence(java.lang.Class, java.lang.String) throws wt.util.WTException;
+  public java.lang.Long getSequenceIncrement(java.lang.Class) throws wt.util.WTException;
+  public java.lang.Long getSequenceIncrement(java.lang.Class, java.lang.String) throws wt.util.WTException;
+  public java.lang.String getCurrentSequence(java.lang.Class) throws wt.util.WTException;
+  public java.lang.String getCurrentSequence(java.lang.Class, java.lang.String) throws wt.util.WTException;
+  public wt.fc.Persistable refresh(wt.fc.ObjectIdentifier, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public wt.fc.collections.WTCollection store(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public wt.fc.collections.WTCollection modify(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public wt.fc.QueryResult expand(wt.fc.Persistable, java.lang.String, java.lang.Class, boolean) throws wt.util.WTException;
+  public wt.fc.QueryResult expand(wt.fc.Persistable, java.lang.String, wt.query.QuerySpec, boolean) throws wt.util.WTException;
+  public void insert(wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.QueryResult query(wt.query.QuerySpec) throws wt.util.WTException;
+  public wt.fc.QueryResult query(java.lang.Class, wt.fc.Persistable, java.lang.String, wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.QueryResult query(java.lang.Class, wt.fc.ObjectIdentifier, java.lang.String, wt.fc.ObjectIdentifier) throws wt.util.WTException, wt.fc.InvalidRoleException;
+  public void remove(wt.fc.Persistable) throws wt.util.WTException;
+  public wt.fc.Persistable restore(wt.fc.Persistable) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public wt.fc.Persistable restore(wt.fc.ObjectIdentifier) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public wt.fc.Persistable restore(wt.fc.ObjectIdentifier, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public void update(wt.fc.Persistable) throws wt.util.WTException;
+  public void update(wt.fc.Persistable, boolean) throws wt.util.WTException;
+  public void update(wt.fc.Persistable, java.lang.String, wt.fc.ObjectMappable) throws wt.util.WTException;
+  public void updateLob(wt.fc.Persistable, wt.fc.LobLocator, java.io.InputStream, long, boolean) throws wt.util.WTException;
+  public long updateLob(wt.fc.Persistable, wt.fc.LobLocator, java.io.InputStream, boolean) throws wt.util.WTException;
+  public void lock(wt.fc.Persistable) throws wt.util.WTException;
+  public void lock(wt.fc.Persistable, boolean) throws wt.util.WTException;
+  public void lock(wt.fc.Persistable, int, int) throws wt.util.WTException;
+  public wt.fc.BinaryLink copyLink(wt.fc.BinaryLink, wt.fc.Persistable, java.lang.String, wt.fc.Persistable) throws wt.util.WTException, wt.fc.InvalidRoleException;
+  public wt.fc.QueryResult query(wt.pds.StatementSpec) throws wt.util.WTException;
+  public wt.fc.Persistable restore(wt.fc.Persistable, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public void insert(wt.fc.Persistable, java.sql.Timestamp, java.sql.Timestamp) throws wt.util.WTException;
+  public wt.fc.Persistable store(wt.fc.Persistable, java.sql.Timestamp, java.sql.Timestamp) throws wt.util.WTException;
+  public void query(wt.pds.StatementSpec, wt.fc.ResultProcessor) throws wt.util.WTException;
+  public wt.fc.QueryResult query(wt.pds.StatementSpec, wt.pds.AccessControllerProcessor) throws wt.util.WTException;
+  public void lock(java.lang.Object) throws wt.util.WTException;
+  public void lock(java.lang.Object, boolean) throws wt.util.WTException;
+  public wt.fc.Persistable restore(wt.fc.Persistable, boolean, boolean, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public int execute(wt.fc.batch.BatchSpec) throws wt.util.WTException;
+  public void insert(wt.fc.collections.WTCollection, wt.fc.WTCollectionExceptionHandler) throws wt.util.WTException;
+  public void update(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public void remove(wt.fc.collections.WTSet) throws wt.util.WTException;
+  public wt.fc.collections.WTValuedHashMap copyLink(wt.fc.collections.WTValuedHashMap) throws wt.util.WTException;
+  public void update(wt.fc.collections.WTCollection, boolean, wt.fc.WTCollectionExceptionHandler) throws wt.util.WTException;
+  public wt.fc.Persistable restore(wt.fc.ObjectIdentifier, boolean, boolean) throws wt.util.WTException, wt.fc.ObjectNoLongerExistsException;
+  public void query(wt.pds.StatementSpec, wt.pds.AccessControllerProcessor, wt.fc.ResultProcessor) throws wt.util.WTException;
+  public void insert(wt.fc.collections.WTCollection) throws wt.util.WTException;
+  public void update(wt.fc.collections.WTCollection, boolean) throws wt.util.WTException;
+  public wt.fc.QueryResult expand(wt.fc.Persistable, java.lang.String, java.lang.Class, boolean, boolean) throws wt.util.WTException;
+  public static boolean requiresInflate(java.lang.String, java.util.Vector);
+  public static wt.pom.PagingSessionCache getPagingSessionCache();
+}
+
+Compiled from "StandardReferentialIntegrityExceptionHandler.java"
+public class wt.fc.StandardReferentialIntegrityExceptionHandler implements wt.fc.ReferentialIntegrityExceptionHandler {
+  public wt.fc.StandardReferentialIntegrityExceptionHandler();
+  public java.lang.Object buildMessage(wt.fc.Persistable, wt.fc.Persistable) throws wt.util.WTException;
+  public int buildMessage(wt.fc.collections.WTValuedMap, java.lang.Object[], int) throws wt.util.WTException;
+}
+
+Compiled from "StreamObjectVector.java"
+public class wt.fc.StreamObjectVector implements wt.fc.ResultProcessor,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc.StreamObjectVector();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.io.ObjectOutput getAStream();
+  public void setAStream(java.io.ObjectOutput) throws wt.util.WTPropertyVetoException;
+  public void addElement(java.lang.Object) throws wt.util.WTException;
+  public int size();
+}
+
+Compiled from "_StringKey.java"
+public abstract class wt.fc._StringKey implements wt.fc.QueryKey,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._StringKey();
+  public java.lang.String getClassname();
+  public void setClassname(java.lang.String);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "StringKey.java"
+public final class wt.fc.StringKey extends wt.fc._StringKey {
+  public wt.fc.StringKey();
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public wt.query.QuerySpec appendKeyCriteria(wt.query.QuerySpec) throws wt.util.WTException;
+  public static wt.fc.StringKey newStringKey(wt.fc.Persistable) throws wt.util.WTException;
+  public static wt.fc.StringKey newStringKey(java.lang.String) throws wt.util.WTException;
+  public static wt.fc.StringKey newStringKey(wt.fc.WTReference) throws wt.util.WTException;
+  public void setClassname(java.lang.String);
+}
+
+Compiled from "_TableOfDate.java"
+public abstract class wt.fc._TableOfDate implements wt.fc.DatastoreArray {
+  public wt.fc._TableOfDate();
+}
+
+Compiled from "TableOfDate.java"
+public class wt.fc.TableOfDate extends wt.fc._TableOfDate {
+  public wt.fc.TableOfDate();
+}
+
+Compiled from "_TableOfNumber.java"
+public abstract class wt.fc._TableOfNumber implements wt.fc.DatastoreArray {
+  public wt.fc._TableOfNumber();
+}
+
+Compiled from "TableOfNumber.java"
+public class wt.fc.TableOfNumber extends wt.fc._TableOfNumber {
+  public wt.fc.TableOfNumber();
+}
+
+Compiled from "_TableOfVarchar2.java"
+public abstract class wt.fc._TableOfVarchar2 implements wt.fc.DatastoreArray {
+  public wt.fc._TableOfVarchar2();
+}
+
+Compiled from "TableOfVarchar2.java"
+public class wt.fc.TableOfVarchar2 extends wt.fc._TableOfVarchar2 {
+  public wt.fc.TableOfVarchar2();
+}
+
+Compiled from "_TheSemanticKeyTheUniquelyIdentified.java"
+public abstract class wt.fc._TheSemanticKeyTheUniquelyIdentified extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String SEMANTIC_KEY_ROLE;
+  public static final java.lang.String UNIQUELY_IDENTIFIED_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._TheSemanticKeyTheUniquelyIdentified();
+  public wt.fc.SemanticKey getSemanticKey();
+  public void setSemanticKey(wt.fc.SemanticKey) throws wt.util.WTPropertyVetoException;
+  public wt.fc.UniquelyIdentified getUniquelyIdentified();
+  public void setUniquelyIdentified(wt.fc.UniquelyIdentified) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "TheSemanticKeyTheUniquelyIdentified.java"
+public class wt.fc.TheSemanticKeyTheUniquelyIdentified extends wt.fc._TheSemanticKeyTheUniquelyIdentified implements java.io.Externalizable {
+  public wt.fc.TheSemanticKeyTheUniquelyIdentified();
+  public static wt.fc.TheSemanticKeyTheUniquelyIdentified newTheSemanticKeyTheUniquelyIdentified(wt.fc.SemanticKey, wt.fc.UniquelyIdentified) throws wt.util.WTException;
+}
+
+Compiled from "_UniquelyIdentified.java"
+public interface wt.fc._UniquelyIdentified extends wt.fc.Identified {
+}
+
+Compiled from "UniquelyIdentified.java"
+public interface wt.fc.UniquelyIdentified extends wt.fc._UniquelyIdentified {
+}
+
+Compiled from "VersionReferenceDelegate.java"
+public class wt.fc.VersionReferenceDelegate implements wt.fc.ReferenceDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc.VersionReferenceDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.WTReference getReference(wt.fc.Persistable) throws wt.util.WTException;
+}
+
+Compiled from "VersionReferenceQueryStringDelegate.java"
+public class wt.fc.VersionReferenceQueryStringDelegate implements wt.fc.QueryStringDelegate,java.io.Externalizable {
+  public static final java.lang.String QUERY_STRING_REFERENCE_TYPE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc.VersionReferenceQueryStringDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.fc.WTReference getReference(java.lang.String) throws wt.util.WTException;
+  public java.lang.String getReferenceString(wt.fc.WTReference) throws wt.util.WTException;
+}
+
+Compiled from "WTCollectionExceptionHandler.java"
+public interface wt.fc.WTCollectionExceptionHandler {
+  public abstract wt.util.WTException buildNewException(wt.fc.collections.WTCollection, java.lang.Exception) throws wt.util.WTException;
+}
+
+Compiled from "WTCollectionRetrySingleProcessor.java"
+public abstract class wt.fc.WTCollectionRetrySingleProcessor {
+  public static final java.lang.Object EXCEPTION_HANDLER_KEY;
+  public void execute(wt.fc.collections.WTCollection) throws wt.util.WTException;
+}
+
+Compiled from "WTLargeStringSet.java"
+public class wt.fc.WTLargeStringSet implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void add(java.lang.String) throws wt.util.WTException;
+  public void remove(java.lang.String) throws wt.util.WTException;
+  public boolean contains(java.lang.String);
+  public boolean isEmpty();
+  public int size();
+  public java.util.Enumeration elements();
+  public wt.fc.WTLargeStringSet();
+  public wt.fc.WTLargeStringSet(java.lang.String);
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public boolean includes(wt.fc.WTLargeStringSet);
+  public wt.fc.WTLargeStringSet union(wt.fc.WTLargeStringSet) throws wt.util.WTException;
+  public wt.fc.WTLargeStringSet minus(wt.fc.WTLargeStringSet) throws wt.util.WTException;
+  public wt.fc.WTLargeStringSet intersection(wt.fc.WTLargeStringSet) throws wt.util.WTException;
+  public int hashCode();
+}
+
+Compiled from "_WTObject.java"
+public abstract class wt.fc._WTObject implements wt.identity.DisplayIdentification,wt.fc.Persistable,java.io.Externalizable {
+  public static final java.lang.String CREATE_TIMESTAMP;
+  public static final java.lang.String MODIFY_TIMESTAMP;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.fc._WTObject();
+  public java.sql.Timestamp getCreateTimestamp();
+  public java.sql.Timestamp getModifyTimestamp();
+  public wt.fc.PersistInfo getPersistInfo();
+  public void setPersistInfo(wt.fc.PersistInfo);
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTObject.java"
+public abstract class wt.fc.WTObject extends wt.fc._WTObject {
+  public java.lang.String toString();
+  public java.lang.String getIdentity();
+  public java.lang.String getType();
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+  public wt.fc.WTObject duplicate() throws wt.util.WTException;
+  public wt.util.LocalizableMessage getDisplayType();
+  public wt.util.LocalizableMessage getDisplayIdentifier();
+  public wt.identity.DisplayIdentity getDisplayIdentity();
+  public wt.fc.WTObject();
+}
+
+Compiled from "WTObjectCounter.java"
+public final class wt.fc.WTObjectCounter {
+  public static boolean ENABLED;
+  public static final int HEAP_CHECK_PERIOD;
+  public wt.fc.WTObjectCounter();
+  public static wt.fc.WTObjectCounter getInstance();
+  public static wt.fc.WTObjectCounter getInstance(java.lang.Thread);
+  public static wt.fc.WTObjectCounter getOrCreateWTObjectCounter();
+  public static void resetWTObjectCounter(java.lang.Thread);
+  public static void resetWTObjectCounter(java.lang.Thread, wt.fc.WTObjectCounter);
+  public void increment(java.lang.Class<?>);
+  public void decrement(java.lang.Class<?>);
+  public long getLiveReferenceCount();
+  public long getMaterialized();
+  public long getFinalized();
+  public java.lang.String getThreadName();
+  public boolean triggerHeapCheck();
+  public java.lang.String toString();
+  public static javax.management.openmbean.CompositeData getSummaryAsOpenData() throws javax.management.openmbean.OpenDataException;
+  public static javax.management.openmbean.CompositeType getSummaryAsOpenDataType();
+  public javax.management.openmbean.CompositeData getAsOpenData() throws javax.management.openmbean.OpenDataException;
+  public static javax.management.openmbean.CompositeType getAsOpenDataType();
+}
+
+Compiled from "_WTReference.java"
+public interface wt.fc._WTReference extends wt.fc.ObjectMappable {
+  public static final java.lang.String OBJECT;
+  public static final java.lang.String KEY;
+  public abstract wt.fc.Persistable getObject() throws wt.util.WTRuntimeException;
+  public abstract wt.fc.QueryKey getKey();
+  public abstract void setKey(wt.fc.QueryKey);
+}
+
+Compiled from "WTReference.java"
+public interface wt.fc.WTReference extends wt.fc._WTReference {
+  public abstract wt.fc.Persistable getObject() throws wt.util.WTRuntimeException;
+  public abstract boolean equals(java.lang.Object);
+  public abstract int hashCode();
+  public abstract void refresh() throws wt.util.WTException;
+  public abstract boolean references(wt.fc.Persistable);
+  public abstract java.lang.Class getReferencedClass();
+}
+
+Compiled from "WTStringMap.java"
+public class wt.fc.WTStringMap implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String toString();
+  public wt.fc.WTStringMap();
+  public wt.fc.WTStringMap(java.lang.String) throws wt.pom.DatastoreException;
+  public void clear();
+  public boolean containsKey(java.lang.String);
+  public boolean containsValue(java.lang.String);
+  public boolean equals(java.lang.Object);
+  public java.lang.String get(java.lang.String);
+  public boolean isEmpty();
+  public java.util.Enumeration keys();
+  public java.lang.String put(java.lang.String, java.lang.String);
+  public java.lang.String remove(java.lang.String);
+  public int size();
+  public java.util.Enumeration values();
+  public int hashCode();
+}
+
+Compiled from "WTStringSet.java"
+public class wt.fc.WTStringSet implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void add(java.lang.String) throws wt.util.WTException;
+  public void remove(java.lang.String) throws wt.util.WTException;
+  public boolean contains(java.lang.String);
+  public boolean isEmpty();
+  public int size();
+  public java.util.Enumeration elements();
+  public wt.fc.WTStringSet();
+  public wt.fc.WTStringSet(java.lang.String) throws wt.pom.DatastoreException;
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public boolean includes(wt.fc.WTStringSet);
+  public wt.fc.WTStringSet union(wt.fc.WTStringSet) throws wt.util.WTException;
+  public wt.fc.WTStringSet minus(wt.fc.WTStringSet) throws wt.util.WTException;
+  public wt.fc.WTStringSet intersection(wt.fc.WTStringSet) throws wt.util.WTException;
+  public int hashCode();
+}
+

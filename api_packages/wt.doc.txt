@@ -1,0 +1,1523 @@
+// ================================================================
+// 包: wt.doc
+// 类总数: 108
+// 来源: /ptc/Windchill_11.0/Windchill/codebase/wt/doc
+// ================================================================
+
+Compiled from "CheckInDocumentDelegate.java"
+public class wt.doc.CheckInDocumentDelegate implements wt.enterprise.FormActionDelegate {
+  public wt.doc.CheckInDocumentDelegate();
+  public java.lang.Object getActionObject();
+  public void setActionObject(java.lang.Object) throws wt.util.WTPropertyVetoException;
+  public java.util.Properties processAction(java.util.Properties, wt.content.ContentHTTPStream, java.util.Locale) throws java.lang.Exception;
+}
+
+Compiled from "CreateDocumentDelegate.java"
+public class wt.doc.CreateDocumentDelegate implements wt.enterprise.FormActionDelegate {
+  public wt.doc.CreateDocumentDelegate();
+  public java.lang.Object getActionObject();
+  public void setActionObject(java.lang.Object) throws wt.util.WTPropertyVetoException;
+  public java.util.Properties processAction(java.util.Properties, wt.content.ContentHTTPStream, java.util.Locale) throws java.lang.Exception;
+}
+
+Compiled from "CreateRB.java"
+public final class wt.doc.CreateRB extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String CREATE_DOCUMENT_PROMPT;
+  public static final java.lang.String OK_BUTTON;
+  public static final java.lang.String CANCEL_BUTTON;
+  public static final java.lang.String FILE_LABEL;
+  public static final java.lang.String NUMBER_LABEL;
+  public static final java.lang.String NAME_LABEL;
+  public static final java.lang.String TITLE_LABEL;
+  public static final java.lang.String TYPE_LABEL;
+  public static final java.lang.String DEPARTMENT_LABEL;
+  public static final java.lang.String DESCRIPTION_LABEL;
+  public static final java.lang.String LOCATION_LABEL;
+  public static final java.lang.String LIFECYCLE_LABEL;
+  public static final java.lang.String TEAM_LABEL;
+  public static final java.lang.String FINISH_BUTTON;
+  public static final java.lang.String PREVIOUS_BUTTON;
+  public static final java.lang.String SAVE_BUTTON;
+  public static final java.lang.String REQUIRED_FIELDS;
+  public static final java.lang.String REQUIRED_FIELDS_WARNING;
+  public static final java.lang.String CREATE_DOC_PROCESSING_TITLE;
+  public static final java.lang.String CREATE_DOC_WIZARD_TITLE;
+  public static final java.lang.String NEXT_BUTTON;
+  public static final java.lang.String UPLOADING_MSG;
+  public static final java.lang.String BYTE_UPLOAD_PROGRESS_MSG;
+  public static final java.lang.String FILE_UPLOAD_PROGRESS_MSG;
+  public static final java.lang.String FILE_LIST_MSG;
+  public static final java.lang.String NONFOLDERED_MOVE_ERROR_MSG;
+  public static final java.lang.String TARGET_NOT_FOLDER_ERROR_MSG;
+  public static final java.lang.String NONDOCUMENT_MOVE_ERROR_MSG;
+  public static final java.lang.String MOVE_ERROR_TITLE;
+  public static final java.lang.String TOO_MANY_FILES_ERROR_MSG;
+  public static final java.lang.String PRIVATE_CONSTANT_0;
+  public static final java.lang.String UPDATE_DOCUMENT_ERROR_TITLE;
+  public static final java.lang.String MULTI_FILE_DOC_UPDATE_DROP_ERROR;
+  public static final java.lang.String DOC_CANNOT_BE_UPDATED_ERROR;
+  public wt.doc.CreateRB();
+}
+
+public class wt.doc.CreateRB_en extends java.util.ListResourceBundle {
+  public wt.doc.CreateRB_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.doc.CreateRB_en_GB extends java.util.ListResourceBundle {
+  public wt.doc.CreateRB_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.doc.CreateRB_en_US extends java.util.ListResourceBundle {
+  public wt.doc.CreateRB_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "CreateRB_zh_CN.java"
+public final class wt.doc.CreateRB_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String CREATE_DOCUMENT_PROMPT;
+  public static final java.lang.String OK_BUTTON;
+  public static final java.lang.String CANCEL_BUTTON;
+  public static final java.lang.String FILE_LABEL;
+  public static final java.lang.String NUMBER_LABEL;
+  public static final java.lang.String NAME_LABEL;
+  public static final java.lang.String TITLE_LABEL;
+  public static final java.lang.String TYPE_LABEL;
+  public static final java.lang.String DEPARTMENT_LABEL;
+  public static final java.lang.String DESCRIPTION_LABEL;
+  public static final java.lang.String LOCATION_LABEL;
+  public static final java.lang.String LIFECYCLE_LABEL;
+  public static final java.lang.String TEAM_LABEL;
+  public static final java.lang.String FINISH_BUTTON;
+  public static final java.lang.String PREVIOUS_BUTTON;
+  public static final java.lang.String SAVE_BUTTON;
+  public static final java.lang.String REQUIRED_FIELDS;
+  public static final java.lang.String REQUIRED_FIELDS_WARNING;
+  public static final java.lang.String CREATE_DOC_PROCESSING_TITLE;
+  public static final java.lang.String CREATE_DOC_WIZARD_TITLE;
+  public static final java.lang.String NEXT_BUTTON;
+  public static final java.lang.String UPLOADING_MSG;
+  public static final java.lang.String BYTE_UPLOAD_PROGRESS_MSG;
+  public static final java.lang.String FILE_UPLOAD_PROGRESS_MSG;
+  public static final java.lang.String FILE_LIST_MSG;
+  public static final java.lang.String NONFOLDERED_MOVE_ERROR_MSG;
+  public static final java.lang.String TARGET_NOT_FOLDER_ERROR_MSG;
+  public static final java.lang.String NONDOCUMENT_MOVE_ERROR_MSG;
+  public static final java.lang.String MOVE_ERROR_TITLE;
+  public static final java.lang.String TOO_MANY_FILES_ERROR_MSG;
+  public static final java.lang.String PRIVATE_CONSTANT_0;
+  public static final java.lang.String UPDATE_DOCUMENT_ERROR_TITLE;
+  public static final java.lang.String MULTI_FILE_DOC_UPDATE_DROP_ERROR;
+  public static final java.lang.String DOC_CANNOT_BE_UPDATED_ERROR;
+  public wt.doc.CreateRB_zh_CN();
+}
+
+Compiled from "DeleteActionDelegate.java"
+public class wt.doc.DeleteActionDelegate implements wt.enterprise.ActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String CONTEXT_SERVICE_NAME;
+  public wt.doc.DeleteActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Boolean valid(java.lang.Object);
+  public java.lang.Boolean enableable(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getContextServiceName();
+}
+
+Compiled from "DeleteDocumentDelegate.java"
+public class wt.doc.DeleteDocumentDelegate extends wt.templateutil.processor.FormTaskDelegate implements java.io.Serializable {
+  public wt.doc.DeleteDocumentDelegate();
+  public void processAction(wt.content.ContentHTTPStream) throws java.lang.Exception;
+}
+
+Compiled from "DeleteURLActionDelegate.java"
+public class wt.doc.DeleteURLActionDelegate extends wt.doc.DeleteActionDelegate implements wt.enterprise.URLActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.DeleteURLActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getActionName();
+  public void setActionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassURL();
+  public void setClassURL(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String URL(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getURLLabel(java.util.Locale);
+}
+
+Compiled from "_DepartmentList.java"
+public abstract class wt.doc._DepartmentList extends wt.fc.EnumeratedType {
+  public wt.doc._DepartmentList();
+  public static wt.doc.DepartmentList newDepartmentList(int) throws java.lang.IllegalAccessException;
+  public static wt.doc.DepartmentList toDepartmentList(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.doc.DepartmentList getDepartmentListDefault();
+  public static wt.doc.DepartmentList[] getDepartmentListSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "DepartmentList.java"
+public class wt.doc.DepartmentList extends wt.doc._DepartmentList {
+}
+
+Compiled from "DependencyViewProcessor.java"
+public class wt.doc.DependencyViewProcessor extends wt.doc.RootViewProcessor {
+  public wt.doc.DependencyViewProcessor();
+  public void dependencyView(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+}
+
+Compiled from "DisplayIdentificationWTDocumentDependencyLinkDelegate.java"
+public class wt.doc.DisplayIdentificationWTDocumentDependencyLinkDelegate extends wt.identity.DisplayIdentificationStandardDelegate implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.DisplayIdentificationWTDocumentDependencyLinkDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "DocConfigSpecProcessor.java"
+public class wt.doc.DocConfigSpecProcessor extends wt.enterprise.FormProcessor {
+  public static java.lang.String ID_SEPARATOR;
+  public wt.doc.DocConfigSpecProcessor(java.util.Properties, wt.httpgw.HTTPRequest) throws java.lang.ClassNotFoundException, wt.util.WTException, java.beans.PropertyVetoException;
+  public void generateAction(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public static void generateForm(wt.httpgw.HTTPRequest, wt.httpgw.HTTPResponse) throws wt.util.WTException, java.beans.PropertyVetoException, java.io.IOException, java.lang.reflect.InvocationTargetException, java.lang.IllegalAccessException, java.lang.ClassNotFoundException;
+  public static void invokeAction(wt.httpgw.HTTPRequest, wt.httpgw.HTTPResponse) throws java.lang.Exception;
+  public void outputFormFields(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public static void outputHiddenField(java.lang.String, java.lang.String, java.io.PrintWriter);
+  public void createSetConfigSpecLink(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void outputObjectReference(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public static void configItemSearch(wt.httpgw.HTTPRequest, wt.httpgw.HTTPResponse) throws wt.util.WTException, java.io.IOException, java.beans.PropertyVetoException, java.lang.ClassNotFoundException;
+  public void buildSearchURL(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public void printDataList(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public static java.util.Vector getTeamTemplateList() throws wt.util.WTException;
+  public static java.util.Vector getCabinetList() throws wt.util.WTException;
+  public static java.util.Vector getViewList() throws wt.util.WTException;
+  public static java.util.Vector getDataFormatList() throws wt.util.WTException;
+  public static java.util.Vector getLCTList() throws wt.util.WTException;
+  public static java.util.Vector getLegalValueList(java.lang.String) throws wt.util.WTException;
+  public java.util.Vector getValueList(java.beans.PropertyDescriptor, java.util.Locale);
+  public void outputAttributeValue(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public java.lang.String getAttributeValueString(java.lang.String, java.util.Properties, java.util.Locale);
+}
+
+Compiled from "docResource.java"
+public final class wt.doc.docResource extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String GENERAL_ERROR;
+  public static final java.lang.String NO_PERSONAL_CABINET;
+  public static final java.lang.String SUCCESS_CHECK_IN;
+  public static final java.lang.String NULL_ARGUMENT;
+  public static final java.lang.String NO_RELATIONSHIP;
+  public static final java.lang.String DOC_DISPLAY_FORMAT;
+  public static final java.lang.String SET_CONFIG_SPEC_LABEL;
+  public static final java.lang.String DEPENDSON_SUBTITLE;
+  public static final java.lang.String HASDEPENDENT_SUBTITLE;
+  public static final java.lang.String PART_REF_SUBTITLE;
+  public static final java.lang.String LINKDESCRIPTION;
+  public static final java.lang.String USES_SUBTITLE;
+  public static final java.lang.String NO_CHECKOUT_FOLDER;
+  public static final java.lang.String USEDBY_SUBTITLE;
+  public static final java.lang.String ADD_DEPENDENCY_LINK;
+  public static final java.lang.String FIND_WTDOCUMENT;
+  public static final java.lang.String SEARCH_RESULTS;
+  public static final java.lang.String LATESTVERSION;
+  public static final java.lang.String STRUCTURE_CONTENT;
+  public static final java.lang.String STRUCTURE_WALKING;
+  public static final java.lang.String INVALID_DOC_BASELINE_CONFIG_SPEC;
+  public static final java.lang.String STRUCTURE_SUBTITLE;
+  public static final java.lang.String CLASS_NOT_FOUND;
+  public static final java.lang.String INVALID_VALUE;
+  public static final java.lang.String UNABLE_TO_INSTANTIATE;
+  public static final java.lang.String NO_OBJECTS_FOR_RELATIONSHIP;
+  public static final java.lang.String VECTOR_MISMATCH;
+  public static final java.lang.String ADD_STRUCTURE_LINK;
+  public static final java.lang.String SETTING_VALUES;
+  public static final java.lang.String SETTING_PROJECT;
+  public static final java.lang.String INVALID_FOLDER;
+  public static final java.lang.String SETTING_LIFECYCLE;
+  public static final java.lang.String DOC_CREATE_ERROR;
+  public static final java.lang.String NO_RELATIONSHIP_FOR_DELETE;
+  public static final java.lang.String INVALID_DOC_TYPE;
+  public static final java.lang.String UPDATE_URL_LABEL;
+  public static final java.lang.String NO_RELATIONSHIP_FOR_UPDATE;
+  public static final java.lang.String OBJECT_WRONG_CLASS;
+  public static final java.lang.String DELEGATE_INSTANTIATION;
+  public static final java.lang.String GETCONTENT_URL_LABEL;
+  public static final java.lang.String GETCONTENT_NOTSUPPORTED;
+  public static final java.lang.String GETCONTENT_SUCCESS;
+  public static final java.lang.String NO_CHECKIN_DONE;
+  public static final java.lang.String REFERENCES_TITLE;
+  public static final java.lang.String USAGE_TITLE;
+  public static final java.lang.String FILE_REQUIRED;
+  public static final java.lang.String STRUCT_TITLE;
+  public static final java.lang.String SET_STD_CSPEC;
+  public static final java.lang.String SET_BASE_CSPEC;
+  public static final java.lang.String INCLUDE_DOCS;
+  public static final java.lang.String STATE_PROMPT;
+  public static final java.lang.String SEARCH_BUTTON;
+  public static final java.lang.String NAME_FIELD;
+  public static final java.lang.String STD_TAB;
+  public static final java.lang.String BASE_TAB;
+  public static final java.lang.String THIS_SESSION;
+  public static final java.lang.String SUCCESS_IMPORT;
+  public static final java.lang.String OKAY_BUTTON;
+  public static final java.lang.String FIND_FOR_STRUCT;
+  public static final java.lang.String RESULTS_FOR_STRUCT;
+  public static final java.lang.String ADD_SELECTED_BUTTON;
+  public static final java.lang.String WTDOCCONFIGSPEC_QTY;
+  public static final java.lang.String DOWNLOAD_PRIMARY;
+  public static final java.lang.String NO_PRIMARY_DOWNLOAD;
+  public static final java.lang.String SETTING_TEAMTEMPLATE;
+  public static final java.lang.String NULL_CLASS_PARAMETER;
+  public static final java.lang.String INVALID_CLASS_PARAMETER;
+  public static final java.lang.String SUBMIT_SUCCESS;
+  public static final java.lang.String NULL_STRING_PARAMETER;
+  public static final java.lang.String INVALID_RESOURCEKEY_PARAMETER;
+  public static final java.lang.String UPDATE_FAILED;
+  public static final java.lang.String NOT_PERMITTED;
+  public static final java.lang.String OBJECT_NOT;
+  public static final java.lang.String ERROR_INITIALIZING;
+  public static final java.lang.String SUCCESS_DELETE;
+  public static final java.lang.String NO_ACTION;
+  public static final java.lang.String NOT_MOVED;
+  public static final java.lang.String MOVE_FAILED;
+  public static final java.lang.String SUBMIT_FAILED;
+  public static final java.lang.String MOVE_URL_LABEL;
+  public static final java.lang.String SUCCESS_MOVE;
+  public static final java.lang.String MODIFY;
+  public static final java.lang.String REVISE_FAILED;
+  public static final java.lang.String REVISE_SUCCESS;
+  public static final java.lang.String REVISE_URL_LABEL;
+  public static final java.lang.String CHECKED_OUT;
+  public static final java.lang.String UNDOCHECKOUT_URL_LABEL;
+  public static final java.lang.String FAILED_UNDOCHECKOUT;
+  public static final java.lang.String SUCCESS_UNDO_CHECKOUT;
+  public static final java.lang.String NOT_CHECKED_OUT;
+  public static final java.lang.String RENAME_URL_LABEL;
+  public static final java.lang.String RENAME_FAILURE;
+  public static final java.lang.String RENAME_SUCCESS;
+  public static final java.lang.String DELETE;
+  public static final java.lang.String DELETE_FAILED;
+  public static final java.lang.String DELETE_URL_LABEL;
+  public static final java.lang.String RENAME_NO_CHANGE;
+  public static final java.lang.String WANT_TO_DELETE_DOCUMENT;
+  public static final java.lang.String QUESTION_MARK;
+  public static final java.lang.String CREATE;
+  public static final java.lang.String ERROR_FINDING_USES;
+  public static final java.lang.String ERROR_STRUCTURE_ORDER;
+  public static final java.lang.String MISSING_USAGE_LINK;
+  public static final java.lang.String CHECKED_OUT_TO_OTHER;
+  public static final java.lang.String CHECKED_OUT_ERROR;
+  public static final java.lang.String ON_CHECKOUT_ERROR;
+  public static final java.lang.String ON_CHECKIN_ERROR;
+  public static final java.lang.String NO_DOCUMENT_FOR_REMOVE_REFERENCES;
+  public static final java.lang.String SETTING_ENABLED;
+  public static final java.lang.String ENABLEFLAG_ON_REVISE;
+  public static final java.lang.String TEMPLATE_SELECTION;
+  public static final java.lang.String DUPNAME_PROHIBITED;
+  public static final java.lang.String LATESTVER_ITER;
+  public static final java.lang.String ENABLED_LABEL;
+  public static final java.lang.String MISSING_REQUIRED_FIELD;
+  public static final java.lang.String LONG_NAME_ERROR;
+  public static final java.lang.String NUMBER_UNIQUENESS_EXCEPTION;
+  public static final java.lang.String DELETE_FAILED_MESSAGE;
+  public static final java.lang.String SELECT_A_TYPE;
+  public static final java.lang.String DOC_VERSION_HAS_CHANGED;
+  public static final java.lang.String NO_DOC_VERSION_FOUND;
+  public static final java.lang.String ERROR_DOC_DUP_NAME_CONTEXT;
+  public static final java.lang.String ERROR_DOC_DUP_NAME_FOLDER;
+  public static final java.lang.String CAN_NOT_DELETE_REFERENCED_BY;
+  public wt.doc.docResource();
+}
+
+public class wt.doc.docResource_en extends java.util.ListResourceBundle {
+  public wt.doc.docResource_en();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.doc.docResource_en_GB extends java.util.ListResourceBundle {
+  public wt.doc.docResource_en_GB();
+  public java.lang.Object[][] getContents();
+}
+
+public class wt.doc.docResource_en_US extends java.util.ListResourceBundle {
+  public wt.doc.docResource_en_US();
+  public java.lang.Object[][] getContents();
+}
+
+Compiled from "docResource_zh_CN.java"
+public final class wt.doc.docResource_zh_CN extends wt.util.resource.WTListResourceBundle {
+  public static final java.lang.String GENERAL_ERROR;
+  public static final java.lang.String NO_PERSONAL_CABINET;
+  public static final java.lang.String SUCCESS_CHECK_IN;
+  public static final java.lang.String NULL_ARGUMENT;
+  public static final java.lang.String NO_RELATIONSHIP;
+  public static final java.lang.String DOC_DISPLAY_FORMAT;
+  public static final java.lang.String SET_CONFIG_SPEC_LABEL;
+  public static final java.lang.String DEPENDSON_SUBTITLE;
+  public static final java.lang.String HASDEPENDENT_SUBTITLE;
+  public static final java.lang.String PART_REF_SUBTITLE;
+  public static final java.lang.String LINKDESCRIPTION;
+  public static final java.lang.String USES_SUBTITLE;
+  public static final java.lang.String NO_CHECKOUT_FOLDER;
+  public static final java.lang.String USEDBY_SUBTITLE;
+  public static final java.lang.String ADD_DEPENDENCY_LINK;
+  public static final java.lang.String FIND_WTDOCUMENT;
+  public static final java.lang.String SEARCH_RESULTS;
+  public static final java.lang.String LATESTVERSION;
+  public static final java.lang.String STRUCTURE_CONTENT;
+  public static final java.lang.String STRUCTURE_WALKING;
+  public static final java.lang.String INVALID_DOC_BASELINE_CONFIG_SPEC;
+  public static final java.lang.String STRUCTURE_SUBTITLE;
+  public static final java.lang.String CLASS_NOT_FOUND;
+  public static final java.lang.String INVALID_VALUE;
+  public static final java.lang.String UNABLE_TO_INSTANTIATE;
+  public static final java.lang.String NO_OBJECTS_FOR_RELATIONSHIP;
+  public static final java.lang.String VECTOR_MISMATCH;
+  public static final java.lang.String ADD_STRUCTURE_LINK;
+  public static final java.lang.String SETTING_VALUES;
+  public static final java.lang.String SETTING_PROJECT;
+  public static final java.lang.String INVALID_FOLDER;
+  public static final java.lang.String SETTING_LIFECYCLE;
+  public static final java.lang.String DOC_CREATE_ERROR;
+  public static final java.lang.String NO_RELATIONSHIP_FOR_DELETE;
+  public static final java.lang.String INVALID_DOC_TYPE;
+  public static final java.lang.String UPDATE_URL_LABEL;
+  public static final java.lang.String NO_RELATIONSHIP_FOR_UPDATE;
+  public static final java.lang.String OBJECT_WRONG_CLASS;
+  public static final java.lang.String DELEGATE_INSTANTIATION;
+  public static final java.lang.String GETCONTENT_URL_LABEL;
+  public static final java.lang.String GETCONTENT_NOTSUPPORTED;
+  public static final java.lang.String GETCONTENT_SUCCESS;
+  public static final java.lang.String NO_CHECKIN_DONE;
+  public static final java.lang.String REFERENCES_TITLE;
+  public static final java.lang.String USAGE_TITLE;
+  public static final java.lang.String FILE_REQUIRED;
+  public static final java.lang.String STRUCT_TITLE;
+  public static final java.lang.String SET_STD_CSPEC;
+  public static final java.lang.String SET_BASE_CSPEC;
+  public static final java.lang.String INCLUDE_DOCS;
+  public static final java.lang.String STATE_PROMPT;
+  public static final java.lang.String SEARCH_BUTTON;
+  public static final java.lang.String NAME_FIELD;
+  public static final java.lang.String STD_TAB;
+  public static final java.lang.String BASE_TAB;
+  public static final java.lang.String THIS_SESSION;
+  public static final java.lang.String SUCCESS_IMPORT;
+  public static final java.lang.String OKAY_BUTTON;
+  public static final java.lang.String FIND_FOR_STRUCT;
+  public static final java.lang.String RESULTS_FOR_STRUCT;
+  public static final java.lang.String ADD_SELECTED_BUTTON;
+  public static final java.lang.String WTDOCCONFIGSPEC_QTY;
+  public static final java.lang.String DOWNLOAD_PRIMARY;
+  public static final java.lang.String NO_PRIMARY_DOWNLOAD;
+  public static final java.lang.String SETTING_TEAMTEMPLATE;
+  public static final java.lang.String NULL_CLASS_PARAMETER;
+  public static final java.lang.String INVALID_CLASS_PARAMETER;
+  public static final java.lang.String SUBMIT_SUCCESS;
+  public static final java.lang.String NULL_STRING_PARAMETER;
+  public static final java.lang.String INVALID_RESOURCEKEY_PARAMETER;
+  public static final java.lang.String UPDATE_FAILED;
+  public static final java.lang.String NOT_PERMITTED;
+  public static final java.lang.String OBJECT_NOT;
+  public static final java.lang.String ERROR_INITIALIZING;
+  public static final java.lang.String SUCCESS_DELETE;
+  public static final java.lang.String NO_ACTION;
+  public static final java.lang.String NOT_MOVED;
+  public static final java.lang.String MOVE_FAILED;
+  public static final java.lang.String SUBMIT_FAILED;
+  public static final java.lang.String MOVE_URL_LABEL;
+  public static final java.lang.String SUCCESS_MOVE;
+  public static final java.lang.String MODIFY;
+  public static final java.lang.String REVISE_FAILED;
+  public static final java.lang.String REVISE_SUCCESS;
+  public static final java.lang.String REVISE_URL_LABEL;
+  public static final java.lang.String CHECKED_OUT;
+  public static final java.lang.String UNDOCHECKOUT_URL_LABEL;
+  public static final java.lang.String FAILED_UNDOCHECKOUT;
+  public static final java.lang.String SUCCESS_UNDO_CHECKOUT;
+  public static final java.lang.String NOT_CHECKED_OUT;
+  public static final java.lang.String RENAME_URL_LABEL;
+  public static final java.lang.String RENAME_FAILURE;
+  public static final java.lang.String RENAME_SUCCESS;
+  public static final java.lang.String DELETE;
+  public static final java.lang.String DELETE_FAILED;
+  public static final java.lang.String DELETE_URL_LABEL;
+  public static final java.lang.String RENAME_NO_CHANGE;
+  public static final java.lang.String WANT_TO_DELETE_DOCUMENT;
+  public static final java.lang.String QUESTION_MARK;
+  public static final java.lang.String CREATE;
+  public static final java.lang.String ERROR_FINDING_USES;
+  public static final java.lang.String ERROR_STRUCTURE_ORDER;
+  public static final java.lang.String MISSING_USAGE_LINK;
+  public static final java.lang.String CHECKED_OUT_TO_OTHER;
+  public static final java.lang.String CHECKED_OUT_ERROR;
+  public static final java.lang.String ON_CHECKOUT_ERROR;
+  public static final java.lang.String ON_CHECKIN_ERROR;
+  public static final java.lang.String NO_DOCUMENT_FOR_REMOVE_REFERENCES;
+  public static final java.lang.String SETTING_ENABLED;
+  public static final java.lang.String ENABLEFLAG_ON_REVISE;
+  public static final java.lang.String TEMPLATE_SELECTION;
+  public static final java.lang.String DUPNAME_PROHIBITED;
+  public static final java.lang.String LATESTVER_ITER;
+  public static final java.lang.String ENABLED_LABEL;
+  public static final java.lang.String MISSING_REQUIRED_FIELD;
+  public static final java.lang.String LONG_NAME_ERROR;
+  public static final java.lang.String NUMBER_UNIQUENESS_EXCEPTION;
+  public static final java.lang.String DELETE_FAILED_MESSAGE;
+  public static final java.lang.String SELECT_A_TYPE;
+  public static final java.lang.String DOC_VERSION_HAS_CHANGED;
+  public static final java.lang.String NO_DOC_VERSION_FOUND;
+  public static final java.lang.String ERROR_DOC_DUP_NAME_CONTEXT;
+  public static final java.lang.String ERROR_DOC_DUP_NAME_FOLDER;
+  public static final java.lang.String CAN_NOT_DELETE_REFERENCED_BY;
+  public wt.doc.docResource_zh_CN();
+}
+
+Compiled from "_Document.java"
+public interface wt.doc._Document extends java.io.Serializable,wt.org.electronicIdentity.ElectronicallySignable {
+}
+
+Compiled from "Document.java"
+public interface wt.doc.Document extends wt.doc._Document {
+}
+
+Compiled from "DocumentConfigSpecNodeExpander.java"
+public class wt.doc.DocumentConfigSpecNodeExpander implements wt.visitor.NodeExpander,java.io.Serializable {
+  public wt.doc.WTDocumentConfigSpec getWTDocumentConfigSpec();
+  public void setWTDocumentConfigSpec(wt.doc.WTDocumentConfigSpec) throws wt.util.WTPropertyVetoException;
+  public wt.doc.DocumentConfigSpecNodeExpander(wt.doc.WTDocumentConfigSpec) throws wt.util.WTPropertyVetoException;
+  public void expandNode(wt.fc.Persistable, java.util.Vector, java.util.Vector) throws wt.util.WTException;
+}
+
+Compiled from "DocumentContentProcessing.java"
+public class wt.doc.DocumentContentProcessing {
+  public static final java.lang.String GETCONTENT;
+  public static final java.lang.String POSTCREATE;
+  public static final java.lang.String POSTUPDATE;
+  public static final java.lang.String PRECHECKIN;
+  public wt.doc.DocumentContentProcessing();
+  public static java.lang.String postCreate(wt.doc.DocumentFormData, wt.clients.util.ReferenceHolder) throws wt.util.WTException;
+  public static java.lang.String postUpdate(wt.doc.DocumentFormData, wt.clients.util.ReferenceHolder) throws wt.util.WTException;
+  public static java.lang.String preCheckin(wt.doc.DocumentFormData, wt.clients.util.ReferenceHolder) throws wt.util.WTException;
+  public static java.lang.String getContent(wt.doc.DocumentFormData, wt.content.FormatContentHolder) throws wt.util.WTException;
+  public static java.lang.String runContentProcess(java.lang.String, wt.doc.DocumentFormData, wt.clients.util.ReferenceHolder) throws wt.util.WTException;
+  public static java.lang.String runContentProcess(java.lang.String, wt.doc.DocumentFormData, wt.content.FormatContentHolder) throws wt.util.WTException;
+}
+
+Compiled from "DocumentContentStructureVisitor.java"
+public class wt.doc.DocumentContentStructureVisitor extends wt.visitor.VisitorAdapter implements java.io.Serializable {
+  public java.util.Vector getStructure();
+  public boolean visit(wt.fc.Persistable, wt.fc.Link, wt.fc.Persistable, int, boolean) throws wt.util.WTException;
+  public wt.doc.DocumentContentStructureVisitor();
+}
+
+Compiled from "DocumentDelegate.java"
+public interface wt.doc.DocumentDelegate {
+  public abstract wt.content.FormatContentHolder createDocument(wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder postCreateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder updateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder postUpdateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder checkinDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder checkOutDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+}
+
+Compiled from "DocumentFactory.java"
+public class wt.doc.DocumentFactory implements wt.services.applicationcontext.ApplicationContextChild,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.DocumentFactory();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static wt.content.FormatContentHolder createDocument(java.lang.String, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public static wt.content.FormatContentHolder postCreateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public static wt.content.FormatContentHolder updateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public static wt.content.FormatContentHolder postUpdateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public static wt.content.FormatContentHolder checkinDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public static wt.content.FormatContentHolder checkOutDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public wt.services.applicationcontext.ApplicationContext getApplicationContext();
+  public void setApplicationContext(wt.services.applicationcontext.ApplicationContext) throws wt.util.WTPropertyVetoException;
+  public wt.services.applicationcontext.ApplicationContextServices getApplicationContextServices();
+}
+
+Compiled from "DocumentFormData.java"
+public class wt.doc.DocumentFormData implements java.io.Serializable {
+  public java.util.Hashtable getDocumentAttributes();
+  public void setDocumentAttributes(java.util.Hashtable) throws wt.util.WTPropertyVetoException;
+  public wt.doc.DocumentFormData(java.util.Hashtable) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getDocumentAttributes(java.lang.String);
+  public void setDocumentAttribute(java.lang.String, java.lang.String);
+  public void setDocumentAttribute(wt.clients.util.http.HTTPUploadDownloadTask);
+  public wt.clients.util.http.HTTPUploadDownloadTask getTask();
+}
+
+Compiled from "DocumentIconDelegate.java"
+public class wt.doc.DocumentIconDelegate extends wt.content.FormatIconDelegate implements java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public wt.enterprise.RevisionControlledIconDelegate getRevisionControlledIconDelegate();
+  public void setRevisionControlledIconDelegate(wt.enterprise.RevisionControlledIconDelegate) throws wt.util.WTPropertyVetoException;
+  public wt.doc.DocumentIconDelegate();
+  public wt.util.IconSelector getStandardIconSelector() throws wt.util.WTException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public wt.util.IconSelector getOpenIconSelector() throws wt.util.WTException, java.lang.IllegalAccessException, java.lang.reflect.InvocationTargetException;
+  public java.lang.String getToolTip(java.util.Locale) throws wt.util.WTException;
+}
+
+Compiled from "_DocumentMaster.java"
+public interface wt.doc._DocumentMaster extends wt.doc.Document {
+}
+
+Compiled from "DocumentMaster.java"
+public interface wt.doc.DocumentMaster extends wt.doc._DocumentMaster {
+}
+
+Compiled from "DocumentReferenceTable.java"
+public class wt.doc.DocumentReferenceTable extends wt.templateutil.table.WTHtmlTable implements java.io.Serializable {
+  public wt.doc.DocumentReferenceTable();
+  public java.lang.String printRow(int, java.lang.Object, java.util.Properties);
+}
+
+Compiled from "DocumentStructureNavigatorFactory.java"
+public class wt.doc.DocumentStructureNavigatorFactory implements java.io.Externalizable {
+  public static final int DEPTH_FIRST_NAVIGATOR;
+  public static final int BREADTH_FIRST_NAVIGATOR;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.DocumentStructureNavigatorFactory();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static wt.visitor.Navigator newDocumentNavigator(wt.doc.WTDocumentConfigSpec, int) throws wt.util.WTPropertyVetoException;
+  public static wt.visitor.Navigator newNavigator(wt.vc.config.ConfigSpec, int) throws wt.util.WTPropertyVetoException;
+  public static wt.visitor.Navigator newDocumentNavigator(wt.vc.config.ConfigSpec, int) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "DocumentStructureProcessor.java"
+public class wt.doc.DocumentStructureProcessor extends wt.enterprise.BasicTemplateProcessor {
+  public static final java.lang.String ID_SEPARATOR;
+  public static final java.lang.String DISPLAY_SEPARATOR;
+  public static final java.lang.String SINGLE_SEPARATOR;
+  public static final java.lang.String LIST_SEPARATOR;
+  public static final java.lang.String LINK_ATTRIBUTE;
+  public static final java.lang.String DEFAULT_ACTION;
+  public static final java.lang.String DEFAULT_TEMPLATE;
+  public static final java.lang.String LINE_BREAK;
+  public static final java.lang.String CODED_NAME;
+  public static final java.lang.String NULL_STRING;
+  public static final java.lang.String NODE_COUNT;
+  public static final java.lang.String PAGE_ID;
+  public static final java.lang.String CONTEXT_ACTION;
+  public wt.doc.DocumentStructureProcessor();
+  public void handleRequest(wt.httpgw.HTTPRequest, wt.httpgw.HTTPResponse) throws wt.util.WTException;
+  public wt.htmlutil.HTMLTemplate getTemplate(java.util.Vector) throws wt.util.WTException;
+  public void setContextObj(java.lang.Object);
+  public void displayDocumentStructure(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+  public static void outputHiddenField(java.lang.String, java.lang.String, java.io.PrintWriter);
+  public static java.lang.String getHiddenFieldHTML(java.lang.String, java.lang.String);
+  public void outputGoToPageFunction(java.io.PrintWriter, java.lang.String) throws wt.util.WTException;
+  public void outputSubmitFunction(java.io.PrintWriter, java.lang.String);
+  public void outputScriptStart(java.io.PrintWriter, java.lang.String);
+  public void outputScriptEnd(java.io.PrintWriter);
+  public static wt.fc.Persistable getObjectFromReference(java.lang.String) throws wt.util.WTException;
+  public void outputConfigSpec(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public void outputConfigSpecLink(java.util.Properties, java.util.Locale, java.io.OutputStream);
+  public java.lang.String getConfigSpecLink(java.util.Properties, java.util.Locale);
+}
+
+Compiled from "DocumentStructureVisitor.java"
+public class wt.doc.DocumentStructureVisitor extends wt.visitor.VisitorAdapter implements java.io.Serializable {
+  public java.util.Vector getStructure();
+  public boolean visit(wt.fc.Persistable, wt.fc.Link, wt.fc.Persistable, int, boolean) throws wt.util.WTException;
+  public wt.doc.DocumentStructureVisitor();
+}
+
+Compiled from "_DocumentType.java"
+public abstract class wt.doc._DocumentType extends wt.fc.EnumeratedType {
+  public wt.doc._DocumentType();
+  public static wt.doc.DocumentType newDocumentType(int) throws java.lang.IllegalAccessException;
+  public static wt.doc.DocumentType toDocumentType(java.lang.String) throws wt.util.WTInvalidParameterException;
+  public static wt.doc.DocumentType getDocumentTypeDefault();
+  public static wt.doc.DocumentType[] getDocumentTypeSet();
+  public wt.fc.EnumeratedType[] getValueSet();
+}
+
+Compiled from "DocumentType.java"
+public class wt.doc.DocumentType extends wt.doc._DocumentType {
+}
+
+Compiled from "_DocumentVersion.java"
+public interface wt.doc._DocumentVersion extends wt.doc.Document {
+}
+
+Compiled from "DocumentVersion.java"
+public interface wt.doc.DocumentVersion extends wt.doc._DocumentVersion {
+}
+
+Compiled from "DocUsesViewProcessor.java"
+public class wt.doc.DocUsesViewProcessor extends wt.doc.RootViewProcessor {
+  public wt.doc.DocUsesViewProcessor();
+  public void docUsesView(java.util.Properties, java.util.Locale, java.io.OutputStream) throws wt.util.WTException;
+}
+
+Compiled from "GetContentActionDelegate.java"
+public class wt.doc.GetContentActionDelegate implements wt.enterprise.ActionDelegate,java.io.Externalizable {
+  public static final java.lang.String CONTEXT_SERVICE_NAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.GetContentActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Boolean valid(java.lang.Object);
+  public java.lang.Boolean enableable(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getContextServiceName();
+}
+
+Compiled from "GetContentDelegate.java"
+public class wt.doc.GetContentDelegate implements wt.enterprise.FormActionDelegate {
+  public wt.doc.GetContentDelegate();
+  public java.lang.Object getActionObject();
+  public void setActionObject(java.lang.Object) throws wt.util.WTPropertyVetoException;
+  public java.util.Properties processAction(java.util.Properties, wt.content.ContentHTTPStream, java.util.Locale) throws java.lang.Exception;
+  public java.lang.String initiateStructuredContentDownloadHtml(wt.doc.WTDocument, java.lang.String, java.lang.String) throws wt.util.WTException, java.beans.PropertyVetoException, java.io.IOException;
+}
+
+Compiled from "GetContentURLActionDelegate.java"
+public class wt.doc.GetContentURLActionDelegate extends wt.doc.GetContentActionDelegate implements wt.enterprise.URLActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.GetContentURLActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getActionName();
+  public void setActionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassURL();
+  public void setClassURL(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String URL(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getURLLabel(java.util.Locale);
+}
+
+Compiled from "InputTextCellComponent.java"
+public class wt.doc.InputTextCellComponent extends wt.templateutil.components.HTMLTableCellComponent implements java.io.Serializable {
+  public wt.doc.InputTextCellComponent();
+  public void init(java.lang.String, java.lang.Object, wt.templateutil.components.HTMLComponentFactory, java.lang.String, java.util.Properties);
+}
+
+Compiled from "InputTextComponent.java"
+public class wt.doc.InputTextComponent extends wt.templateutil.components.DefaultBusinessComponent implements java.io.Serializable {
+  public static java.lang.String COMMENT;
+  public static java.lang.String SEPARATOR;
+  public static java.lang.String NO_OID;
+  public static boolean VERBOSE;
+  public wt.doc.InputTextComponent();
+  public void init(java.lang.String, java.lang.Object, wt.templateutil.components.HTMLComponentFactory, java.lang.String, java.util.Properties);
+  public java.lang.String show(java.lang.Object, java.util.Properties, java.io.OutputStream, java.util.Locale);
+}
+
+Compiled from "LoadDoc.java"
+public class wt.doc.LoadDoc {
+  public static boolean VERBOSE;
+  public wt.doc.LoadDoc();
+  public static boolean createGeneral(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean createDocumentRetainContent(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean beginCreateWTDocument(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean endCreateWTDocument(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean beginCreateWTDocumentRetainContent(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean endCreateWTDocumentRetainContent(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean addToDocumentStructure(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static boolean addDocumentDependency(java.util.Hashtable, java.util.Hashtable, java.util.Vector);
+  public static wt.doc.WTDocument getDocument() throws wt.util.WTException;
+  public static wt.doc.WTDocument getDocument(java.lang.String) throws wt.util.WTException;
+  public static wt.doc.WTDocument getDocument(java.lang.String, java.lang.String) throws wt.util.WTException;
+  public static wt.doc.WTDocument getDocument(java.lang.String, java.lang.String, java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "_MasterIteration.java"
+public abstract class wt.doc._MasterIteration extends wt.fc.ForeignKeyLink implements java.io.Externalizable {
+  public static final java.lang.String MASTER_ROLE;
+  public static final java.lang.String ITERATION_ROLE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._MasterIteration();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "MasterIteration.java"
+public class wt.doc.MasterIteration extends wt.doc._MasterIteration implements java.io.Externalizable {
+  public wt.doc.MasterIteration();
+  public static wt.doc.MasterIteration newMasterIteration(wt.doc.WTDocumentMaster, wt.doc.WTDocument) throws wt.util.WTException;
+}
+
+Compiled from "MoveActionDelegate.java"
+public class wt.doc.MoveActionDelegate implements wt.enterprise.ActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String CONTEXT_SERVICE_NAME;
+  public wt.doc.MoveActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Boolean valid(java.lang.Object);
+  public java.lang.Boolean enableable(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getContextServiceName();
+}
+
+Compiled from "MoveDocumentDelegate.java"
+public class wt.doc.MoveDocumentDelegate extends wt.templateutil.processor.FormTaskDelegate implements java.io.Serializable {
+  public wt.doc.MoveDocumentDelegate();
+  public void processAction(wt.content.ContentHTTPStream) throws java.lang.Exception;
+}
+
+Compiled from "MoveURLActionDelegate.java"
+public class wt.doc.MoveURLActionDelegate extends wt.doc.MoveActionDelegate implements wt.enterprise.URLActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.MoveURLActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getActionName();
+  public void setActionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassURL();
+  public void setClassURL(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String URL(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getURLLabel(java.util.Locale);
+}
+
+Compiled from "RenameActionDelegate.java"
+public class wt.doc.RenameActionDelegate implements wt.enterprise.ActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String CONTEXT_SERVICE_NAME;
+  public wt.doc.RenameActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Boolean valid(java.lang.Object);
+  public java.lang.Boolean enableable(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getContextServiceName();
+}
+
+Compiled from "RenameDocumentDelegate.java"
+public class wt.doc.RenameDocumentDelegate extends wt.templateutil.processor.FormTaskDelegate implements java.io.Serializable {
+  public wt.doc.RenameDocumentDelegate();
+  public void processAction(wt.content.ContentHTTPStream) throws java.lang.Exception;
+}
+
+Compiled from "RenameURLActionDelegate.java"
+public class wt.doc.RenameURLActionDelegate extends wt.doc.RenameActionDelegate implements wt.enterprise.URLActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.RenameURLActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getActionName();
+  public void setActionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassURL();
+  public void setClassURL(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String URL(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getURLLabel(java.util.Locale);
+}
+
+Compiled from "ReviseActionDelegate.java"
+public class wt.doc.ReviseActionDelegate implements wt.enterprise.ActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String CONTEXT_SERVICE_NAME;
+  public wt.doc.ReviseActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Boolean valid(java.lang.Object);
+  public java.lang.Boolean enableable(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getContextServiceName();
+  public static boolean isReviseValid(java.lang.Object);
+}
+
+Compiled from "ReviseDocumentDelegate.java"
+public class wt.doc.ReviseDocumentDelegate extends wt.templateutil.processor.FormTaskDelegate implements java.io.Serializable {
+  public wt.doc.ReviseDocumentDelegate();
+  public void processAction(wt.content.ContentHTTPStream) throws java.lang.Exception;
+}
+
+Compiled from "ReviseURLActionDelegate.java"
+public class wt.doc.ReviseURLActionDelegate extends wt.doc.ReviseActionDelegate implements wt.enterprise.URLActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.ReviseURLActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getActionName();
+  public void setActionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassURL();
+  public void setClassURL(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String URL(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getURLLabel(java.util.Locale);
+}
+
+Compiled from "RootViewProcessor.java"
+public abstract class wt.doc.RootViewProcessor extends wt.templateutil.processor.DefaultTemplateProcessor {
+  public wt.doc.RootViewProcessor();
+}
+
+Compiled from "SetDocConfigSpecDelegate.java"
+public class wt.doc.SetDocConfigSpecDelegate implements wt.enterprise.FormActionDelegate {
+  public static final java.lang.String RETURN_TEMPLATE;
+  public static final java.lang.String RETURN_ACTION;
+  public static final java.lang.String RETURN_TEMPLATE_KEY;
+  public static final java.lang.String RETURN_ACTION_KEY;
+  public static final java.lang.String RETURN_OID_KEY;
+  public static final java.lang.String ENCODED_CONFIG_SPEC_KEY;
+  public wt.doc.SetDocConfigSpecDelegate();
+  public java.lang.Object getActionObject();
+  public void setActionObject(java.lang.Object) throws wt.util.WTPropertyVetoException;
+  public java.util.Properties processAction(java.util.Properties, wt.content.ContentHTTPStream, java.util.Locale) throws java.lang.Exception;
+  public wt.doc.WTDocumentConfigSpec getConfigSpec();
+  public void setConfigSpec(wt.vc.config.ConfigSpec) throws wt.util.WTPropertyVetoException;
+  public wt.doc.SetDocConfigSpecDelegate$ConfigSpecHolder createConfigSpecHolder(java.util.Properties);
+  public static java.lang.String getEncodedConfigSpec(wt.vc.config.ConfigSpec) throws java.io.IOException;
+  public static java.lang.String getClassDisplayName(java.lang.Class);
+}
+
+Compiled from "StandardWTDocumentService.java"
+public class wt.doc.StandardWTDocumentService extends wt.services.StandardManager implements wt.doc.WTDocumentService,java.io.Serializable {
+  public wt.doc.StandardWTDocumentService();
+  public java.lang.String getConceptualClassname();
+  public static wt.doc.StandardWTDocumentService newStandardWTDocumentService() throws wt.util.WTException;
+  public wt.fc.QueryResult getUsesWTDocuments(wt.doc.WTDocument, wt.doc.WTDocumentConfigSpec) throws wt.util.WTException;
+  public wt.fc.QueryResult getUsesWTDocumentUsageLinks(wt.doc.WTDocument) throws wt.util.WTException;
+  public wt.fc.QueryResult getUsesWTDocumentMasters(wt.doc.WTDocument) throws wt.util.WTException;
+  public wt.fc.QueryResult getUsedByWTDocuments(wt.doc.WTDocumentMaster) throws wt.util.WTException;
+  public wt.doc.WTDocument createOrderedUsageLinks(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public wt.doc.WTDocument orderUsageLinks(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public wt.doc.WTDocument removeOrderedUsageLinks(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public java.util.Enumeration getOrderedUsesWTDocuments(wt.doc.WTDocument, wt.vc.config.ConfigSpec) throws wt.util.WTException;
+  public java.util.Enumeration getOrderedUsesWTDocumentMasters(wt.doc.WTDocument) throws wt.util.WTException;
+  public boolean hasUses(wt.doc.WTDocument) throws wt.util.WTException;
+  public wt.fc.QueryResult getDependsOnWTDocuments(wt.doc.WTDocument) throws wt.util.WTException;
+  public wt.fc.QueryResult getDependsOnWTDocuments(wt.doc.WTDocument, boolean) throws wt.util.WTException;
+  public wt.fc.QueryResult getHasDependentWTDocuments(wt.doc.WTDocument) throws wt.util.WTException;
+  public wt.fc.QueryResult getHasDependentWTDocuments(wt.doc.WTDocument, boolean) throws wt.util.WTException;
+  public wt.doc.WTDocumentDependencyLink createDependencyLink(wt.doc.WTDocument, wt.doc.WTDocument, java.lang.String) throws wt.util.WTException;
+  public java.util.Vector createDependencyLink(wt.doc.WTDocument, java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public wt.doc.WTDocument createDependencyLink(wt.doc.WTDocument, java.util.Vector, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public java.util.Vector updateDependencyLink(java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public wt.doc.WTDocument updateDependencyLink(wt.doc.WTDocument, java.util.Vector, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public wt.doc.WTDocumentUsageLink createUsageLink(wt.doc.WTDocument, wt.doc.WTDocument) throws wt.util.WTException;
+  public java.util.Vector createUsageLink(wt.doc.WTDocument, java.util.Vector) throws wt.util.WTException;
+  public wt.doc.WTDocument createUsageLink(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public java.util.Vector getWTDocumentStructure(wt.doc.WTDocument, wt.doc.WTDocumentConfigSpec, int) throws wt.util.WTException;
+  public java.util.Vector getStructurePrimaryContent(wt.doc.WTDocument, wt.doc.WTDocumentConfigSpec, int) throws wt.util.WTException;
+  public void removeDependencyLink(java.util.Vector) throws wt.util.WTException;
+  public void removeDependencyLink(wt.doc.WTDocumentDependencyLink) throws wt.util.WTException;
+  public wt.doc.WTDocument removeDependencyLink(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public void removeUsageLink(wt.doc.WTDocument, java.util.Vector) throws wt.util.WTException;
+  public void removeUsageLink(wt.doc.WTDocument, wt.doc.WTDocumentMaster) throws wt.util.WTException;
+  public wt.content.FormatContentHolder createDocument(java.lang.String, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public wt.content.FormatContentHolder postCreateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public wt.content.FormatContentHolder updateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public wt.content.FormatContentHolder postUpdateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public wt.content.FormatContentHolder checkinDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public wt.content.FormatContentHolder checkOutDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public wt.doc.WTDocumentConfigSpec findWTDocumentConfigSpec() throws wt.util.WTException;
+  public wt.doc.WTDocumentConfigSpec saveWTDocumentConfigSpec(wt.doc.WTDocumentConfigSpec) throws wt.util.WTException;
+  public wt.doc.WTDocumentMaster changeWTDocumentMasterIdentity(wt.doc.WTDocumentMaster, java.lang.String, java.lang.String, wt.org.WTOrganization) throws wt.util.WTException, wt.util.WTPropertyVetoException, wt.pom.UniquenessException;
+  public boolean validDocTemplateIdentity(java.lang.String, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public wt.doc.WTDocument changeWTDocumentIdentity(wt.doc.WTDocument, java.lang.String, java.lang.String, wt.org.WTOrganization) throws wt.util.WTException, wt.util.WTPropertyVetoException, wt.pom.UniquenessException;
+  public java.lang.String[] validDocIdentity(java.lang.String[], java.lang.String, wt.folder.Folder) throws wt.util.WTException;
+  public java.util.ArrayList getTemplates(wt.inf.container.WTContainerRef) throws wt.util.WTException;
+  public java.util.ArrayList getTemplates(wt.inf.container.WTContainerRef, wt.admin.AdminDomainRef) throws wt.util.WTException;
+}
+
+Compiled from "UndoCheckoutActionDelegate.java"
+public class wt.doc.UndoCheckoutActionDelegate implements wt.enterprise.ActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public static final java.lang.String CONTEXT_SERVICE_NAME;
+  public wt.doc.UndoCheckoutActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Boolean valid(java.lang.Object);
+  public java.lang.Boolean enableable(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getContextServiceName();
+}
+
+Compiled from "UndoCheckoutDocumentDelegate.java"
+public class wt.doc.UndoCheckoutDocumentDelegate extends wt.templateutil.processor.FormTaskDelegate implements java.io.Serializable {
+  public wt.doc.UndoCheckoutDocumentDelegate();
+  public void processAction(wt.content.ContentHTTPStream) throws java.lang.Exception;
+}
+
+Compiled from "UndoCheckoutURLActionDelegate.java"
+public class wt.doc.UndoCheckoutURLActionDelegate extends wt.doc.UndoCheckoutActionDelegate implements wt.enterprise.URLActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.UndoCheckoutURLActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getActionName();
+  public void setActionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassURL();
+  public void setClassURL(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String URL(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getURLLabel(java.util.Locale);
+}
+
+Compiled from "UpdateActionDelegate.java"
+public class wt.doc.UpdateActionDelegate implements wt.enterprise.ActionDelegate,java.io.Externalizable {
+  public static final java.lang.String CONTEXT_SERVICE_NAME;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.UpdateActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.Boolean valid(java.lang.Object);
+  public java.lang.Boolean enableable(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getContextServiceName();
+}
+
+Compiled from "UpdateURLActionDelegate.java"
+public class wt.doc.UpdateURLActionDelegate extends wt.doc.UpdateActionDelegate implements wt.enterprise.URLActionDelegate,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.UpdateURLActionDelegate();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public java.lang.String getActionName();
+  public void setActionName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getClassURL();
+  public void setClassURL(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String URL(java.lang.Object) throws wt.util.WTException;
+  public java.lang.String getURLLabel(java.util.Locale);
+}
+
+Compiled from "WTDocumentAttributeList.java"
+public class wt.doc.WTDocumentAttributeList extends wt.query.SearchAttributeList {
+  public void setLocale(java.util.Locale);
+  public wt.doc.WTDocumentAttributeList(java.util.Locale);
+  public wt.doc.WTDocumentAttributeList();
+}
+
+Compiled from "_WTDocument.java"
+public abstract class wt.doc._WTDocument extends wt.enterprise.RevisionControlled implements wt.doc.DocumentVersion,wt.content.FormatContentHolder,wt.vc.baseline.Baselineable,wt.viewmarkup.Viewable,wt.workflow.requirement.RequirementsManageable,wt.type.Typed,wt.inf.container.WTContained,wt.enterprise.Templateable,wt.representation.Representable,wt.org.OrganizationOwnedVersion,wt.vc.OneOffVersioned,wt.ufid.Federatable,wt.esi.Releasable,wt.access.IdentityAccessControlled,wt.fc.archive.ArchiveablePrimary,wt.sandbox.Interoperable,wt.facade.persistedcollection.PersistedCollectable,wt.folder.history.Movable,wt.doc.WTDocumentTypeInterface,wt.eff.EffManagedVersion,wt.projmgmt.deliverable.VersionedSubjectOfDeliverable,java.io.Externalizable {
+  public static final java.lang.String TITLE;
+  public static final java.lang.String DESCRIPTION;
+  public static final java.lang.String DEPARTMENT;
+  public static final java.lang.String DOC_TYPE;
+  public static final java.lang.String NAME;
+  public static final java.lang.String NUMBER;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocument();
+  public java.lang.String getTitle();
+  public void setTitle(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getDescription();
+  public void setDescription(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.doc.DepartmentList getDepartment();
+  public void setDepartment(wt.doc.DepartmentList) throws wt.util.WTPropertyVetoException;
+  public wt.doc.DocumentType getDocType();
+  public void setDocType(wt.doc.DocumentType) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getNumber();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.content.ContentItem getPrimary();
+  public void setPrimary(wt.content.ContentItem) throws wt.util.WTPropertyVetoException;
+  public wt.content.DataFormatReference getFormat();
+  public void setFormat(wt.content.DataFormatReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getFormatName();
+  public java.util.Vector getContentVector();
+  public void setContentVector(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public boolean isHasContents();
+  public void setHasContents(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.content.HttpContentOperation getOperation();
+  public void setOperation(wt.content.HttpContentOperation) throws wt.util.WTPropertyVetoException;
+  public java.util.Vector getHttpVector();
+  public void setHttpVector(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public wt.type.TypeDefinitionReference getTypeDefinitionReference();
+  public void setTypeDefinitionReference(wt.type.TypeDefinitionReference) throws wt.util.WTPropertyVetoException;
+  public wt.iba.value.AttributeContainer getAttributeContainer();
+  public void setAttributeContainer(wt.iba.value.AttributeContainer);
+  public java.lang.String getContainerName();
+  public wt.inf.container.WTContainer getContainer();
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainer(wt.inf.container.WTContainer) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public wt.enterprise.TemplateInfo getTemplate();
+  public void setTemplate(wt.enterprise.TemplateInfo) throws wt.util.WTPropertyVetoException;
+  public boolean isTemplated();
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getOrganizationUniqueIdentifier();
+  public java.lang.String getOrganizationCodingSystem();
+  public java.lang.String getOrganizationName();
+  public wt.vc.OneOffVersionInfo getOneOffVersionInfo();
+  public void setOneOffVersionInfo(wt.vc.OneOffVersionInfo) throws wt.util.WTPropertyVetoException;
+  public wt.vc.OneOffVersionIdentifier getOneOffVersionIdentifier();
+  public wt.ufid.FederatableInfo getFederatableInfo();
+  public void setFederatableInfo(wt.ufid.FederatableInfo) throws wt.util.WTPropertyVetoException;
+  public wt.sandbox.InteropInfo getInteropInfo();
+  public void setInteropInfo(wt.sandbox.InteropInfo) throws wt.util.WTPropertyVetoException;
+  public wt.doc.WTDocumentTypeInfo getTypeInfoWTDocument();
+  public void setTypeInfoWTDocument(wt.doc.WTDocumentTypeInfo);
+  public java.util.Vector getEffVector();
+  public void setEffVector(java.util.Vector) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTDocument.java"
+public class wt.doc.WTDocument extends wt.doc._WTDocument {
+  public static final long R51_EXTERNALIZATION_VERSION_UID;
+  public static final long R60_EXTERNALIZATION_VERSION_UID;
+  public wt.doc.WTDocument();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getNumber();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public void setDocType(wt.doc.DocumentType) throws wt.util.WTPropertyVetoException;
+  public static wt.doc.WTDocument newWTDocument() throws wt.util.WTException;
+  public static wt.doc.WTDocument newWTDocument(wt.doc.WTDocumentMaster) throws wt.util.WTException;
+  public static wt.doc.WTDocument newWTDocument(java.lang.String, java.lang.String, wt.doc.DocumentType) throws wt.util.WTException;
+  public wt.type.TypeDefinitionInfo getTypeDefinitionInfo();
+  public java.lang.Object getValue();
+  public void setValue(java.lang.String, java.lang.String);
+  public java.lang.String getFlexTypeIdPath();
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getOrganizationUniqueIdentifier();
+  public wt.org.WTOrganization getOrganization();
+  public void setOrganization(wt.org.WTOrganization) throws wt.util.WTPropertyVetoException;
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+}
+
+Compiled from "_WTDocumentConfigSpec.java"
+public abstract class wt.doc._WTDocumentConfigSpec extends wt.enterprise.Simple implements wt.ownership.Ownable,wt.vc.config.PersistableConfigSpec,java.io.Externalizable {
+  public static final java.lang.String BASELINE_ACTIVE;
+  public static final java.lang.String STANDARD_ACTIVE;
+  public static final java.lang.String SANDBOX_ACTIVE;
+  public static final java.lang.String PROMOTION_NOTICE_ACTIVE;
+  public static final java.lang.String SANDBOX;
+  public static final java.lang.String BASELINE;
+  public static final java.lang.String STANDARD;
+  public static final java.lang.String PROMOTION_NOTICE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocumentConfigSpec();
+  public boolean isBaselineActive();
+  public void setBaselineActive(boolean);
+  public boolean isStandardActive();
+  public void setStandardActive(boolean);
+  public boolean isSandboxActive();
+  public void setSandboxActive(boolean);
+  public boolean isPromotionNoticeActive();
+  public void setPromotionNoticeActive(boolean);
+  public wt.sandbox.SandboxConfigSpec getSandbox();
+  public void setSandbox(wt.sandbox.SandboxConfigSpec);
+  public wt.vc.config.BaselineConfigSpec getBaseline();
+  public void setBaseline(wt.vc.config.BaselineConfigSpec);
+  public wt.doc.WTDocumentStandardConfigSpec getStandard();
+  public void setStandard(wt.doc.WTDocumentStandardConfigSpec);
+  public wt.maturity.PromotionNoticeConfigSpec getPromotionNotice();
+  public void setPromotionNotice(wt.maturity.PromotionNoticeConfigSpec);
+  public wt.ownership.Ownership getOwnership();
+  public void setOwnership(wt.ownership.Ownership);
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTDocumentConfigSpec.java"
+public class wt.doc.WTDocumentConfigSpec extends wt.doc._WTDocumentConfigSpec {
+  public wt.doc.WTDocumentConfigSpec();
+  public void setBaselineActive(boolean);
+  public void setStandardActive(boolean);
+  public void setSandboxActive(boolean);
+  public void setPromotionNoticeActive(boolean);
+  public wt.vc.config.ConfigSpec getActive();
+  public static wt.doc.WTDocumentConfigSpec newWTDocumentConfigSpec() throws wt.util.WTException;
+  public static wt.doc.WTDocumentConfigSpec newWTDocumentConfigSpec(wt.vc.config.BaselineConfigSpec) throws wt.util.WTException;
+  public static wt.doc.WTDocumentConfigSpec newWTDocumentConfigSpec(wt.doc.WTDocumentStandardConfigSpec) throws wt.util.WTException;
+  public static wt.doc.WTDocumentConfigSpec newWTDocumentConfigSpec(wt.vc.config.BaselineConfigSpec, wt.doc.WTDocumentStandardConfigSpec) throws wt.util.WTException;
+  public static wt.doc.WTDocumentConfigSpec newWTDocumentConfigSpec(wt.sandbox.SandboxConfigSpec) throws wt.util.WTException;
+  public static wt.doc.WTDocumentConfigSpec newWTDocumentConfigSpec(wt.maturity.PromotionNoticeConfigSpec) throws wt.util.WTException;
+  public wt.fc.WTObject duplicate() throws wt.util.WTException;
+  public wt.query.QuerySpec appendSearchCriteria(wt.query.QuerySpec) throws wt.util.WTException, wt.query.QueryException;
+  public wt.fc.QueryResult process(wt.fc.QueryResult) throws wt.util.WTException;
+  public java.lang.Object getRelationalConfigSpec() throws wt.util.WTException;
+}
+
+Compiled from "_WTDocumentDependencyLink.java"
+public abstract class wt.doc._WTDocumentDependencyLink extends wt.vc.struct.IteratedDescribeLink implements java.io.Externalizable {
+  public static final java.lang.String LINK_DESCRIPTION;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocumentDependencyLink();
+  public java.lang.String getLinkDescription();
+  public void setLinkDescription(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.doc.WTDocument getDescribes();
+  public void setDescribes(wt.doc.WTDocument) throws wt.util.WTPropertyVetoException;
+  public wt.doc.WTDocument getDescribedBy();
+  public void setDescribedBy(wt.doc.WTDocument) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public wt.vc.Iterated getDescribedBy();
+  public wt.vc.Iterated getDescribes();
+}
+
+Compiled from "WTDocumentDependencyLink.java"
+public class wt.doc.WTDocumentDependencyLink extends wt.doc._WTDocumentDependencyLink {
+  public static final java.lang.String HAS_DEPENDENT_ROLE;
+  public static final java.lang.String DEPENDS_ON_ROLE;
+  public wt.doc.WTDocumentDependencyLink();
+  public wt.doc.WTDocument getDependsOn();
+  public wt.doc.WTDocument getHasDependent();
+  public static wt.doc.WTDocumentDependencyLink newWTDocumentDependencyLink(wt.doc.WTDocument, wt.doc.WTDocument, java.lang.String) throws wt.util.WTException;
+  public static wt.doc.WTDocumentDependencyLink newWTDocumentDependencyLink(wt.doc.WTDocument, wt.doc.WTDocument) throws wt.util.WTException;
+}
+
+Compiled from "WTDocumentDependencyLinkRIEHandler.java"
+public class wt.doc.WTDocumentDependencyLinkRIEHandler extends wt.vc.struct.AbstractStructLinkRIEHandler {
+  public wt.doc.WTDocumentDependencyLinkRIEHandler();
+  public int buildMessage(wt.fc.collections.WTValuedMap, java.lang.Object[], int) throws wt.util.WTException;
+}
+
+Compiled from "WTDocumentFormTaskDelegate.java"
+public class wt.doc.WTDocumentFormTaskDelegate extends wt.templateutil.processor.FormTaskDelegate implements java.io.Serializable {
+  public wt.doc.WTDocumentFormTaskDelegate();
+  public void processAction(wt.content.ContentHTTPStream) throws java.lang.Exception;
+  public java.lang.String switchSlashes(java.lang.String);
+}
+
+Compiled from "WTDocumentGetConfigSpecForDelegate.java"
+public class wt.doc.WTDocumentGetConfigSpecForDelegate implements wt.vc.config.GetConfigSpecForDelegate2 {
+  public wt.doc.WTDocumentGetConfigSpecForDelegate();
+  public java.util.List<wt.vc.config.ConfigSpec> getConfigSpecFor(wt.filter.NavCriteriaContext) throws wt.util.WTException;
+  public final java.util.List<wt.vc.config.ConfigSpec> getSandboxConfigSpecFor(wt.filter.NavCriteriaContext) throws wt.util.WTException;
+}
+
+Compiled from "WTDocumentHelper.java"
+public class wt.doc.WTDocumentHelper implements java.io.Externalizable {
+  public static final wt.doc.WTDocumentService service;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.WTDocumentHelper();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public static java.lang.String replaceSpecialChars(java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "_WTDocumentIDSeq.java"
+public abstract class wt.doc._WTDocumentIDSeq implements wt.fc.DatastoreSequence {
+  public wt.doc._WTDocumentIDSeq();
+}
+
+Compiled from "WTDocumentIDSeq.java"
+public class wt.doc.WTDocumentIDSeq extends wt.doc._WTDocumentIDSeq {
+  public wt.doc.WTDocumentIDSeq();
+}
+
+Compiled from "_WTDocumentMaster.java"
+public abstract class wt.doc._WTDocumentMaster extends wt.enterprise.Master implements wt.doc.DocumentMaster,wt.fc.UniquelyIdentified,wt.ufid.Federatable,wt.iba.value.IBAHolder,wt.inf.container.WTContained,wt.org.OrganizationOwnedMaster,wt.inf.container.WTContainedIdentified,wt.representation.RepresentableMaster,wt.type.TypeManaged,wt.projmgmt.deliverable.MasteredSubjectOfDeliverable,java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String NUMBER;
+  public static final java.lang.String DOC_TYPE;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocumentMaster();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getNumber();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.doc.DocumentType getDocType();
+  public void setDocType(wt.doc.DocumentType) throws wt.util.WTPropertyVetoException;
+  public wt.ufid.FederatableInfo getFederatableInfo();
+  public void setFederatableInfo(wt.ufid.FederatableInfo) throws wt.util.WTPropertyVetoException;
+  public wt.iba.value.AttributeContainer getAttributeContainer();
+  public void setAttributeContainer(wt.iba.value.AttributeContainer);
+  public java.lang.String getContainerName();
+  public wt.inf.container.WTContainer getContainer();
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainer(wt.inf.container.WTContainer) throws wt.util.WTPropertyVetoException, wt.util.WTException;
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getOrganizationUniqueIdentifier();
+  public java.lang.String getOrganizationCodingSystem();
+  public java.lang.String getOrganizationName();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTDocumentMaster.java"
+public class wt.doc.WTDocumentMaster extends wt.doc._WTDocumentMaster {
+  public static final long R51_EXTERNALIZATION_VERSION_UID;
+  public wt.doc.WTDocumentMaster();
+  public void setDocType(wt.doc.DocumentType) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getIdentity();
+  public void checkAttributes() throws wt.fc.InvalidAttributeException;
+  public wt.fc.IdentificationObject getIdentificationObject() throws wt.util.WTException;
+  public static wt.doc.WTDocumentMaster newWTDocumentMaster() throws wt.util.WTException;
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public java.lang.String getOrganizationUniqueIdentifier();
+  public wt.org.WTOrganization getOrganization();
+  public void setOrganization(wt.org.WTOrganization) throws wt.util.WTPropertyVetoException;
+}
+
+Compiled from "_WTDocumentMasterIdentity.java"
+public abstract class wt.doc._WTDocumentMasterIdentity extends wt.fc.IdentificationObject implements wt.org.OrganizationOwnedIdentificationObjectNamespace,wt.inf.container.WTContainerNamespace,java.io.Externalizable {
+  public static final java.lang.String NAME;
+  public static final java.lang.String NUMBER;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocumentMasterIdentity();
+  public java.lang.String getName();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getNumber();
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainedIdentified getContainedIdentified();
+  public void setContainedIdentified(wt.inf.container.WTContainedIdentified) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getNamespaceReference();
+  public void setNamespaceReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+}
+
+Compiled from "WTDocumentMasterIdentity.java"
+public class wt.doc.WTDocumentMasterIdentity extends wt.doc._WTDocumentMasterIdentity {
+  public static final java.lang.String NUMBER;
+  public static final java.lang.String NAME;
+  public wt.doc.WTDocumentMasterIdentity();
+  public void setName(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public void setNumber(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public static wt.doc.WTDocumentMasterIdentity newWTDocumentMasterIdentity(wt.doc.WTDocumentMaster) throws wt.util.WTException;
+  public java.lang.String getIdentity();
+}
+
+Compiled from "_WTDocumentMasterKey.java"
+public abstract class wt.doc._WTDocumentMasterKey extends wt.fc.SemanticKey implements wt.org.OrganizationOwnedIdentificationObjectNamespace,wt.inf.container.WTContainerNamespace,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocumentMasterKey();
+  public wt.org.WTPrincipalReference getOrganizationReference();
+  public void setOrganizationReference(wt.org.WTPrincipalReference) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainedIdentified getContainedIdentified();
+  public void setContainedIdentified(wt.inf.container.WTContainedIdentified) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getContainerReference();
+  public void setContainerReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public wt.inf.container.WTContainerRef getNamespaceReference();
+  public void setNamespaceReference(wt.inf.container.WTContainerRef) throws wt.util.WTPropertyVetoException;
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTDocumentMasterKey.java"
+public class wt.doc.WTDocumentMasterKey extends wt.doc._WTDocumentMasterKey {
+  public wt.doc.WTDocumentMasterKey();
+  public static wt.doc.WTDocumentMasterKey newWTDocumentMasterKey(java.lang.String) throws wt.util.WTException;
+}
+
+Compiled from "WTDocumentRedirectTaskDelegate.java"
+public class wt.doc.WTDocumentRedirectTaskDelegate extends wt.templateutil.processor.FormTaskDelegate {
+  public static final java.lang.String PARAM_DELIMITER;
+  public wt.doc.WTDocumentRedirectTaskDelegate();
+  public void processAction(wt.content.ContentHTTPStream) throws java.lang.Exception;
+}
+
+Compiled from "WTDocumentService.java"
+public interface wt.doc.WTDocumentService {
+  public abstract wt.fc.QueryResult getUsesWTDocuments(wt.doc.WTDocument, wt.doc.WTDocumentConfigSpec) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getUsesWTDocumentUsageLinks(wt.doc.WTDocument) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getUsesWTDocumentMasters(wt.doc.WTDocument) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getUsedByWTDocuments(wt.doc.WTDocumentMaster) throws wt.util.WTException;
+  public abstract wt.doc.WTDocument createOrderedUsageLinks(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract wt.doc.WTDocument orderUsageLinks(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract wt.doc.WTDocument removeOrderedUsageLinks(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract java.util.Enumeration getOrderedUsesWTDocuments(wt.doc.WTDocument, wt.vc.config.ConfigSpec) throws wt.util.WTException;
+  public abstract java.util.Enumeration getOrderedUsesWTDocumentMasters(wt.doc.WTDocument) throws wt.util.WTException;
+  public abstract boolean hasUses(wt.doc.WTDocument) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getDependsOnWTDocuments(wt.doc.WTDocument) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getDependsOnWTDocuments(wt.doc.WTDocument, boolean) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getHasDependentWTDocuments(wt.doc.WTDocument) throws wt.util.WTException;
+  public abstract wt.fc.QueryResult getHasDependentWTDocuments(wt.doc.WTDocument, boolean) throws wt.util.WTException;
+  public abstract wt.doc.WTDocumentDependencyLink createDependencyLink(wt.doc.WTDocument, wt.doc.WTDocument, java.lang.String) throws wt.util.WTException;
+  public abstract java.util.Vector createDependencyLink(wt.doc.WTDocument, java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public abstract wt.doc.WTDocument createDependencyLink(wt.doc.WTDocument, java.util.Vector, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract java.util.Vector updateDependencyLink(java.util.Vector, java.util.Vector) throws wt.util.WTException;
+  public abstract wt.doc.WTDocument updateDependencyLink(wt.doc.WTDocument, java.util.Vector, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract wt.doc.WTDocumentUsageLink createUsageLink(wt.doc.WTDocument, wt.doc.WTDocument) throws wt.util.WTException;
+  public abstract java.util.Vector createUsageLink(wt.doc.WTDocument, java.util.Vector) throws wt.util.WTException;
+  public abstract wt.doc.WTDocument createUsageLink(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract java.util.Vector getWTDocumentStructure(wt.doc.WTDocument, wt.doc.WTDocumentConfigSpec, int) throws wt.util.WTException;
+  public abstract java.util.Vector getStructurePrimaryContent(wt.doc.WTDocument, wt.doc.WTDocumentConfigSpec, int) throws wt.util.WTException;
+  public abstract void removeDependencyLink(java.util.Vector) throws wt.util.WTException;
+  public abstract void removeDependencyLink(wt.doc.WTDocumentDependencyLink) throws wt.util.WTException;
+  public abstract wt.doc.WTDocument removeDependencyLink(wt.doc.WTDocument, java.util.Vector, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract void removeUsageLink(wt.doc.WTDocument, java.util.Vector) throws wt.util.WTException;
+  public abstract void removeUsageLink(wt.doc.WTDocument, wt.doc.WTDocumentMaster) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder createDocument(java.lang.String, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder postCreateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder updateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder postUpdateDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder checkinDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.content.FormatContentHolder checkOutDocument(wt.content.FormatContentHolder, wt.doc.DocumentFormData) throws wt.util.WTException;
+  public abstract wt.doc.WTDocumentConfigSpec findWTDocumentConfigSpec() throws wt.util.WTException;
+  public abstract wt.doc.WTDocumentConfigSpec saveWTDocumentConfigSpec(wt.doc.WTDocumentConfigSpec) throws wt.util.WTException;
+  public abstract wt.doc.WTDocumentMaster changeWTDocumentMasterIdentity(wt.doc.WTDocumentMaster, java.lang.String, java.lang.String, wt.org.WTOrganization) throws wt.util.WTException, wt.util.WTPropertyVetoException, wt.pom.UniquenessException;
+  public abstract boolean validDocTemplateIdentity(java.lang.String, java.lang.String, java.lang.String) throws wt.util.WTException;
+  public abstract wt.doc.WTDocument changeWTDocumentIdentity(wt.doc.WTDocument, java.lang.String, java.lang.String, wt.org.WTOrganization) throws wt.util.WTException, wt.util.WTPropertyVetoException, wt.pom.UniquenessException;
+  public abstract java.lang.String[] validDocIdentity(java.lang.String[], java.lang.String, wt.folder.Folder) throws wt.util.WTException;
+  public abstract java.util.ArrayList getTemplates(wt.inf.container.WTContainerRef) throws wt.util.WTException;
+  public abstract java.util.ArrayList getTemplates(wt.inf.container.WTContainerRef, wt.admin.AdminDomainRef) throws wt.util.WTException;
+}
+
+Compiled from "_WTDocumentStandardConfigSpec.java"
+public abstract class wt.doc._WTDocumentStandardConfigSpec implements wt.vc.config.ConfigSpec,wt.fc.ObjectMappable,java.io.Externalizable {
+  public static final java.lang.String IN_USE;
+  public static final java.lang.String LIFE_CYCLE;
+  public static final java.lang.String LIFE_CYCLE_STATE;
+  public static final java.lang.String WORKING_INCLUDED;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocumentStandardConfigSpec();
+  public wt.vc.config.InUseConfigSpec getInUse();
+  public void setInUse(wt.vc.config.InUseConfigSpec);
+  public wt.vc.config.LifeCycleConfigSpec getLifeCycle();
+  public void setLifeCycle(wt.vc.config.LifeCycleConfigSpec);
+  public wt.lifecycle.State getLifeCycleState();
+  public boolean isWorkingIncluded();
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTDocumentStandardConfigSpec.java"
+public class wt.doc.WTDocumentStandardConfigSpec extends wt.doc._WTDocumentStandardConfigSpec {
+  public wt.doc.WTDocumentStandardConfigSpec();
+  public static wt.doc.WTDocumentStandardConfigSpec newWTDocumentStandardConfigSpec() throws wt.util.WTException;
+  public static wt.doc.WTDocumentStandardConfigSpec newWTDocumentStandardConfigSpec(wt.lifecycle.State) throws wt.util.WTException;
+  public static wt.doc.WTDocumentStandardConfigSpec newWTDocumentStandardConfigSpec(wt.lifecycle.State, boolean) throws wt.util.WTException;
+  public static wt.doc.WTDocumentStandardConfigSpec newWTDocumentStandardConfigSpec(boolean) throws wt.util.WTException;
+  public void setLifeCycleState(wt.lifecycle.State) throws wt.util.WTPropertyVetoException;
+  public void setWorkingIncluded(boolean) throws wt.util.WTPropertyVetoException;
+  public wt.query.QuerySpec appendSearchCriteria(wt.query.QuerySpec) throws wt.util.WTException, wt.query.QueryException;
+  public wt.fc.QueryResult process(wt.fc.QueryResult) throws wt.util.WTException;
+  public wt.vc.config.RelationalConfigSpecBridge getRelationalConfigSpec() throws wt.util.WTException;
+  public java.lang.Object getRelationalConfigSpec() throws wt.util.WTException;
+}
+
+Compiled from "_WTDocumentTypeInfo.java"
+public abstract class wt.doc._WTDocumentTypeInfo implements wt.fc.ObjectMappable,java.io.Externalizable {
+  public static final java.lang.String PTC_STR_1;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocumentTypeInfo();
+  public java.lang.String getPtc_str_1();
+  public void setPtc_str_1(java.lang.String) throws wt.util.WTPropertyVetoException;
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTDocumentTypeInfo.java"
+public class wt.doc.WTDocumentTypeInfo extends wt.doc._WTDocumentTypeInfo {
+  public static final int STRING_COLUMN_SIZE;
+  public wt.doc.WTDocumentTypeInfo();
+  public static wt.doc.WTDocumentTypeInfo newWTDocumentTypeInfo() throws wt.util.WTException;
+}
+
+Compiled from "_WTDocumentTypeInterface.java"
+public interface wt.doc._WTDocumentTypeInterface {
+  public static final java.lang.String TYPE_INFO_WTDOCUMENT;
+  public abstract wt.doc.WTDocumentTypeInfo getTypeInfoWTDocument();
+  public abstract void setTypeInfoWTDocument(wt.doc.WTDocumentTypeInfo);
+}
+
+Compiled from "WTDocumentTypeInterface.java"
+public interface wt.doc.WTDocumentTypeInterface extends wt.doc._WTDocumentTypeInterface {
+}
+
+Compiled from "_WTDocumentUsageLink.java"
+public abstract class wt.doc._WTDocumentUsageLink extends wt.vc.struct.IteratedUsageLink implements com.ptc.core.meta.type.mgmt.server.impl.association.AssociationConstrainable,wt.type.Typed,wt.doc.WTDocumentUsageLinkTypeInterface,java.io.Externalizable {
+  public static final java.lang.String STRUCTURE_ORDER;
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocumentUsageLink();
+  public int getStructureOrder();
+  public void setStructureOrder(int) throws wt.util.WTPropertyVetoException;
+  public wt.type.TypeDefinitionReference getTypeDefinitionReference();
+  public void setTypeDefinitionReference(wt.type.TypeDefinitionReference) throws wt.util.WTPropertyVetoException;
+  public wt.iba.value.AttributeContainer getAttributeContainer();
+  public void setAttributeContainer(wt.iba.value.AttributeContainer);
+  public wt.doc.WTDocumentUsageLinkTypeInfo getTypeInfoWTDocumentUsageLink();
+  public void setTypeInfoWTDocumentUsageLink(wt.doc.WTDocumentUsageLinkTypeInfo);
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public java.lang.String getType();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTDocumentUsageLink.java"
+public class wt.doc.WTDocumentUsageLink extends wt.doc._WTDocumentUsageLink {
+  public wt.doc.WTDocumentUsageLink();
+  public static wt.doc.WTDocumentUsageLink newWTDocumentUsageLink(wt.doc.WTDocument, wt.doc.WTDocumentMaster) throws wt.util.WTException;
+  public wt.type.TypeDefinitionInfo getTypeDefinitionInfo();
+  public java.lang.Object getValue();
+  public void setValue(java.lang.String, java.lang.String);
+  public java.lang.String getFlexTypeIdPath();
+}
+
+Compiled from "WTDocumentUsageLinkComparator.java"
+public class wt.doc.WTDocumentUsageLinkComparator implements java.util.Comparator,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc.WTDocumentUsageLinkComparator();
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public int compare(java.lang.Object, java.lang.Object);
+}
+
+Compiled from "_WTDocumentUsageLinkTypeInfo.java"
+public abstract class wt.doc._WTDocumentUsageLinkTypeInfo implements wt.fc.ObjectMappable,java.io.Externalizable {
+  public static final long EXTERNALIZATION_VERSION_UID;
+  public wt.doc._WTDocumentUsageLinkTypeInfo();
+  public java.lang.String toString();
+  public java.lang.String getConceptualClassname();
+  public wt.introspection.ClassInfo getClassInfo() throws wt.introspection.WTIntrospectionException;
+  public void writeExternal(java.io.ObjectOutput) throws java.io.IOException;
+  public void readExternal(java.io.ObjectInput) throws java.io.IOException, java.lang.ClassNotFoundException;
+  public void writeExternal(wt.pds.PersistentStoreIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+  public void readExternal(wt.pds.PersistentRetrieveIfc) throws java.sql.SQLException, wt.pom.DatastoreException;
+}
+
+Compiled from "WTDocumentUsageLinkTypeInfo.java"
+public class wt.doc.WTDocumentUsageLinkTypeInfo extends wt.doc._WTDocumentUsageLinkTypeInfo {
+  public static final int STRING_COLUMN_SIZE;
+  public wt.doc.WTDocumentUsageLinkTypeInfo();
+  public static wt.doc.WTDocumentUsageLinkTypeInfo newWTDocumentUsageLinkTypeInfo() throws wt.util.WTException;
+}
+
+Compiled from "_WTDocumentUsageLinkTypeInterface.java"
+public interface wt.doc._WTDocumentUsageLinkTypeInterface {
+  public static final java.lang.String TYPE_INFO_WTDOCUMENT_USAGE_LINK;
+  public abstract wt.doc.WTDocumentUsageLinkTypeInfo getTypeInfoWTDocumentUsageLink();
+  public abstract void setTypeInfoWTDocumentUsageLink(wt.doc.WTDocumentUsageLinkTypeInfo);
+}
+
+Compiled from "WTDocumentUsageLinkTypeInterface.java"
+public interface wt.doc.WTDocumentUsageLinkTypeInterface extends wt.doc._WTDocumentUsageLinkTypeInterface {
+}
+
